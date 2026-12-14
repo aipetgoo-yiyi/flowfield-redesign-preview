@@ -1,0 +1,2331 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>流域科技 Flowfield · 高端纸质名片方案 A/B + NFC 碰碰卡 3D 工艺展示</title>
+  <style>
+    :root {
+      --bg-stage: #F2F7F4;
+      --bg-white: #FFFFFF;
+      --cotton-paper: #FAF8F3;
+      --ink-deep: #203A35;
+      --ink-mid: #47605A;
+      --ink-muted: #708781;
+      --mint: #54BDA4;
+      --mint-soft: #E5F5F0;
+      --coral: #FF765F;
+      --coral-soft: #FFF0ED;
+      --border-light: rgba(32, 58, 53, 0.10);
+      --border-mid: rgba(32, 58, 53, 0.16);
+      --shadow-sm: 0 4px 14px rgba(32, 58, 53, 0.06);
+      --shadow-md: 0 16px 38px rgba(32, 58, 53, 0.10);
+      --shadow-card: 0 24px 48px rgba(20, 42, 37, 0.16), 0 4px 14px rgba(20, 42, 37, 0.08);
+      --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Inter", "Segoe UI", sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      font-family: var(--font-sans);
+      background: var(--bg-stage);
+      color: var(--ink-deep);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* ===== Unified Top Demo Switcher Bar ===== */
+    .demo-topbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(32, 58, 53, 0.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      padding: 8px 16px;
+    }
+
+    .demo-topbar-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .demo-topbar-tag {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.72);
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+    }
+
+    .demo-topbar-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 0 3px rgba(84, 189, 164, 0.25);
+    }
+
+    .demo-nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .demo-nav-link {
+      text-decoration: none;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.82);
+      padding: 5px 12px;
+      border-radius: 999px;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .demo-nav-link:hover {
+      color: #FFFFFF;
+      background: rgba(255, 255, 255, 0.10);
+    }
+
+    .demo-nav-link.active {
+      background: var(--mint);
+      color: #132824;
+      font-weight: 600;
+    }
+
+    /* ===== Main Container ===== */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 28px 24px 72px;
+    }
+
+    /* ===== Hero Header ===== */
+    .page-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #176654;
+      background: var(--mint-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-deep);
+      line-height: 1.22;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      font-size: 14px;
+      color: var(--ink-mid);
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    .hero-action-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn-flip-all {
+      appearance: none;
+      border: none;
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 11px 18px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 8px 20px rgba(32, 58, 53, 0.18);
+      transition: transform 0.16s, background 0.18s;
+      font-family: var(--font-sans);
+    }
+
+    .btn-flip-all:hover { background: #162B27; transform: translateY(-1px); }
+    .btn-flip-all:active { transform: scale(0.98); }
+
+    .btn-goto-digital {
+      text-decoration: none;
+      background: var(--bg-white);
+      color: var(--ink-deep);
+      border: 1.5px solid var(--border-mid);
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 12px;
+      transition: all 0.18s;
+    }
+
+    .btn-goto-digital:hover {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+
+    /* ===== Live Interactive Studio Dock ===== */
+    .control-dock {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 20px;
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px 28px;
+    }
+
+    .dock-block-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .dock-block-title span.note {
+      font-weight: 500;
+      color: var(--ink-muted);
+      font-size: 11px;
+    }
+
+    /* Tagline Switcher */
+    .tagline-options {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .tagline-btn {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      border: 1.5px solid var(--border-light);
+      background: #FAFCFB;
+      border-radius: 12px;
+      padding: 9px 13px;
+      cursor: pointer;
+      transition: all 0.18s;
+      font-family: var(--font-sans);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .tagline-btn:hover {
+      border-color: rgba(84, 189, 164, 0.55);
+      background: #F1F9F6;
+    }
+
+    .tagline-btn.active {
+      background: var(--ink-deep);
+      border-color: var(--ink-deep);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(32, 58, 53, 0.16);
+    }
+
+    .tagline-main {
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+
+    .tagline-en {
+      font-size: 10px;
+      font-family: var(--font-mono);
+      opacity: 0.72;
+      margin-top: 2px;
+    }
+
+    .tagline-badge {
+      flex-shrink: 0;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #166553;
+    }
+
+    .tagline-btn.active .tagline-badge {
+      background: rgba(84, 189, 164, 0.22);
+      color: #96E8D3;
+    }
+
+    /* Right side of dock: View Mode + Member Live Preview */
+    .dock-right-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill-btn {
+      appearance: none;
+      border: 1.5px solid var(--border-light);
+      background: var(--bg-stage);
+      color: var(--ink-deep);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.16s;
+      font-family: var(--font-sans);
+    }
+
+    .pill-btn:hover {
+      border-color: var(--mint);
+      background: var(--mint-soft);
+    }
+
+    .pill-btn.active {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      border-color: var(--ink-deep);
+    }
+
+    .custom-preview-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.25fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .mini-input {
+      width: 100%;
+      border: 1.5px solid var(--border-light);
+      background: #FAFCFB;
+      border-radius: 9px;
+      padding: 7px 10px;
+      font-size: 12px;
+      color: var(--ink-deep);
+      font-family: var(--font-sans);
+      outline: none;
+    }
+
+    .mini-input:focus {
+      border-color: var(--mint);
+      background: #FFFFFF;
+    }
+
+    /* ===== 3D Physical Card Showcase Stage ===== */
+    .cards-stage {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .cards-stage.focus-single {
+      grid-template-columns: minmax(0, 680px);
+      justify-content: center;
+    }
+
+    .showcase-pod {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBF9 100%);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 22px 22px 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .showcase-pod.full-span {
+      grid-column: 1 / -1;
+    }
+
+    .showcase-pod.hidden {
+      display: none;
+    }
+
+    .pod-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .pod-kicker {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #176654;
+      margin-bottom: 4px;
+    }
+
+    .pod-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      line-height: 1.3;
+    }
+
+    .pod-spec-line {
+      font-size: 12px;
+      color: var(--ink-mid);
+      margin-top: 3px;
+    }
+
+    .pod-price-pill {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--mint-soft);
+      color: #155D4D;
+      border: 1px solid rgba(84, 189, 164, 0.35);
+    }
+
+    .pod-price-pill.vip {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      border-color: var(--ink-deep);
+    }
+
+    .pod-price-pill.nfc {
+      background: #E9F1EF;
+      color: var(--ink-deep);
+    }
+
+    /* 3D Card Table Surface */
+    .card-table-surface {
+      background: radial-gradient(circle at 50% 35%, #FFFFFF 0%, #E7F0EC 100%);
+      border-radius: 16px;
+      padding: 28px 20px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      border: 1px solid rgba(32, 58, 53, 0.07);
+      min-height: 316px;
+    }
+
+    .card-table-surface.dark-surface {
+      background: radial-gradient(circle at 50% 30%, #EFF5F2 0%, #DCE7E2 100%);
+    }
+
+    /* 3D Scene & Exact 85x55mm Proportion */
+    .card-3d-scene {
+      width: 100%;
+      max-width: 416px;
+      aspect-ratio: 85 / 55;
+      perspective: 1400px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .card-tilt-wrap {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      will-change: transform;
+    }
+
+    .card-flipper {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.72s cubic-bezier(0.22, 0.85, 0.32, 1);
+    }
+
+    .card-3d-scene.is-flipped .card-flipper {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .card-face-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Dynamic Lighting Sheen Layer */
+    .card-sheen {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+      background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255, 255, 255, 0.34), transparent 62%);
+    }
+
+    .card-3d-scene:hover .card-sheen {
+      opacity: 1;
+    }
+
+    /* ===== PLAN A: 600g Dutch White Card + Mint #54BDA4 Edge ===== */
+    .plan-a-face {
+      background: #FFFFFF;
+      color: var(--ink-deep);
+      border: 1.5px solid rgba(84, 189, 164, 0.55);
+      /* Painted mint edge thickness illusion */
+      box-shadow:
+        0 4px 0 0 #54BDA4,
+        0 5px 0 0 #3FA68E,
+        var(--shadow-card);
+      padding: 8.5% 8.5% 8%;
+    }
+
+    .plan-a-logo {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      align-self: flex-start;
+    }
+
+    .plan-a-front-bottom {
+      margin-top: auto;
+    }
+
+    .plan-a-tagline {
+      font-size: clamp(13px, 1.5vw, 15.5px);
+      font-weight: 700;
+      color: var(--ink-deep);
+      letter-spacing: 0.01em;
+      line-height: 1.4;
+      margin-bottom: 5px;
+    }
+
+    .plan-a-subline {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.10em;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+    }
+
+    /* Plan A Back (Swiss Left-Aligned Grid) */
+    .card-back-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+
+    .card-person-name {
+      font-size: clamp(15px, 1.8vw, 18px);
+      font-weight: 800;
+      color: var(--ink-deep);
+      letter-spacing: 0.02em;
+      line-height: 1.2;
+    }
+
+    .card-person-en {
+      font-weight: 600;
+      font-size: 0.72em;
+      color: var(--ink-muted);
+      margin-left: 6px;
+    }
+
+    .card-person-role {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-mid);
+      margin-top: 3px;
+    }
+
+    .mint-hairline {
+      width: 44px;
+      height: 2px;
+      background: var(--mint);
+      margin-top: 10px;
+      border-radius: 99px;
+    }
+
+    .silver-hairline {
+      width: 44px;
+      height: 1.5px;
+      background: linear-gradient(90deg, #A3B0AC, #CFD8D5);
+      margin-top: 9px;
+      border-radius: 99px;
+    }
+
+    .card-back-bottom {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    .contact-spec-list {
+      font-family: var(--font-mono);
+      font-size: 9.8px;
+      line-height: 1.72;
+      color: var(--ink-deep);
+    }
+
+    .contact-spec-list .k {
+      display: inline-block;
+      width: 24px;
+      color: var(--ink-muted);
+      font-weight: 700;
+    }
+
+    .contact-city {
+      font-family: var(--font-sans);
+      font-size: 9px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+
+    .card-qr-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .card-qr-frame {
+      padding: 4px;
+      background: #FFFFFF;
+      border-radius: 6px;
+      border: 1px solid rgba(32, 58, 53, 0.12);
+      line-height: 0;
+    }
+
+    .card-qr-label {
+      font-size: 8px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      margin-top: 4px;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    /* ===== PLAN B: 600g German Gmund Cotton Paper + Blind Deboss + Deep Green Edge ===== */
+    .plan-b-face {
+      background-color: var(--cotton-paper);
+      background-image:
+        radial-gradient(rgba(32, 58, 53, 0.032) 1px, transparent 0),
+        radial-gradient(rgba(160, 148, 125, 0.045) 1px, transparent 0);
+      background-size: 9px 9px, 15px 15px;
+      background-position: 0 0, 4px 4px;
+      color: var(--ink-deep);
+      border: 1.5px solid rgba(32, 58, 53, 0.28);
+      /* Deep forest green #203A35 edge thickness illusion */
+      box-shadow:
+        0 4.5px 0 0 #203A35,
+        0 5.5px 0 0 #132521,
+        var(--shadow-card);
+      padding: 8.5% 8.5% 7.5%;
+    }
+
+    .plan-b-center-lockup {
+      margin: auto 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    /* Hyper-realistic Blind Deboss Icon Well */
+    .deboss-icon-well {
+      width: 66px;
+      height: 66px;
+      border-radius: 17px;
+      background: #F1EFE8;
+      box-shadow:
+        inset 3px 3px 6px rgba(32, 48, 42, 0.22),
+        inset -2px -2px 5px rgba(255, 255, 255, 0.95),
+        1px 1px 0 rgba(255, 255, 255, 0.9);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .deboss-wordmark {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .deboss-wordmark-en {
+      font-size: 25px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-deep);
+      line-height: 1.05;
+      /* Letterpress subtle impression */
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.85), 0 -0.5px 0 rgba(18, 36, 32, 0.25);
+    }
+
+    .deboss-wordmark-zh {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      color: var(--ink-mid);
+      margin-top: 4px;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .plan-b-front-bottom {
+      text-align: center;
+    }
+
+    .plan-b-tagline {
+      font-size: clamp(11.5px, 1.3vw, 13px);
+      font-weight: 700;
+      color: var(--ink-deep);
+      letter-spacing: 0.03em;
+      text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .plan-b-colophon-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      letter-spacing: 0.14em;
+      color: var(--ink-muted);
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(32, 58, 53, 0.10);
+      margin-bottom: 10px;
+    }
+
+    .p0-vector-chip {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #6B5B45;
+      background: rgba(235, 229, 215, 0.85);
+      border: 1px solid rgba(107, 91, 69, 0.18);
+      padding: 2px 7px;
+      border-radius: 999px;
+      z-index: 4;
+    }
+
+    /* ===== NFC TAP CARD: Matte Deep Forest Green PVC (NTAG215) ===== */
+    .nfc-face {
+      background:
+        radial-gradient(circle at 80% 18%, rgba(84, 189, 164, 0.18), transparent 48%),
+        linear-gradient(145deg, #1E3833 0%, #23403A 55%, #162B27 100%);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 3.5px 0 0 #0F1E1B,
+        0 4.5px 0 0 #54BDA4,
+        var(--shadow-card);
+      padding: 8% 8.5%;
+    }
+
+    .nfc-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nfc-chip-badge {
+      font-family: var(--font-mono);
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      color: rgba(255, 255, 255, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .nfc-wave-indicator {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--mint);
+      background: rgba(84, 189, 164, 0.14);
+      border: 1px solid rgba(84, 189, 164, 0.35);
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .nfc-center-brand {
+      margin: auto 0;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nfc-icon-box {
+      width: 50px;
+      height: 50px;
+      border-radius: 13px;
+      border: 2px solid rgba(255, 255, 255, 0.88);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.04);
+      flex-shrink: 0;
+    }
+
+    .nfc-brand-en {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #FFFFFF;
+      line-height: 1.1;
+    }
+
+    .nfc-brand-zh {
+      font-size: 11px;
+      letter-spacing: 0.36em;
+      color: rgba(255, 255, 255, 0.72);
+      margin-top: 3px;
+    }
+
+    .nfc-bottom-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 9px;
+      color: rgba(255, 255, 255, 0.62);
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      padding-top: 9px;
+    }
+
+    .nfc-back-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      height: 100%;
+    }
+
+    .nfc-back-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+    }
+
+    .nfc-back-qr-panel {
+      background: #FFFFFF;
+      padding: 8px;
+      border-radius: 11px;
+      text-align: center;
+      flex-shrink: 0;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .nfc-back-qr-cap {
+      font-size: 8.5px;
+      font-weight: 700;
+      color: var(--ink-deep);
+      margin-top: 4px;
+    }
+
+    /* Card Interaction Hint Footer */
+    .card-flip-caption {
+      margin-top: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-mid);
+      flex-wrap: wrap;
+    }
+
+    .side-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--bg-white);
+      border: 1px solid var(--border-mid);
+      color: var(--ink-deep);
+    }
+
+    .inline-flip-btn {
+      appearance: none;
+      border: 1px solid var(--border-mid);
+      background: var(--bg-white);
+      color: var(--ink-deep);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+      transition: all 0.16s;
+    }
+
+    .inline-flip-btn:hover {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      border-color: var(--ink-deep);
+    }
+
+    /* NFC Pod Horizontal Split on Desktop */
+    .nfc-pod-body {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nfc-notes-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .nfc-note-card {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-light);
+      border-radius: 13px;
+      padding: 12px 13px;
+    }
+
+    .nfc-note-card h4 {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      margin-bottom: 4px;
+    }
+
+    .nfc-note-card p {
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: var(--ink-mid);
+    }
+
+    /* ===== Macro Cross-Section & Edge Painting Loupe ===== */
+    .section-block {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-radius: 22px;
+      padding: 26px 26px 28px;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 26px;
+    }
+
+    .block-header {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .block-eyebrow {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #176654;
+      margin-bottom: 4px;
+    }
+
+    .block-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--ink-deep);
+    }
+
+    .block-sub {
+      font-size: 13px;
+      color: var(--ink-mid);
+      margin-top: 3px;
+    }
+
+    .macro-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .macro-card {
+      background: var(--bg-stage);
+      border: 1px solid var(--border-light);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .macro-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .macro-top h3 {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-deep);
+    }
+
+    .macro-toggle {
+      display: inline-flex;
+      background: var(--bg-white);
+      border: 1px solid var(--border-mid);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .macro-toggle button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-mid);
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: var(--font-sans);
+    }
+
+    .macro-toggle button.active {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+    }
+
+    /* Cross-section diagram box */
+    .loupe-diagram {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .slab-visual {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .slab-stack {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-radius: 6px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(32, 58, 53, 0.10);
+      border: 1px solid rgba(32, 58, 53, 0.14);
+    }
+
+    .slab-layer {
+      padding: 8px 12px;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .slab-white { background: #FFFFFF; color: var(--ink-deep); }
+    .slab-cotton { background: #FAF7F0; color: var(--ink-deep); }
+    .slab-glue { background: #E9EFEC; color: var(--ink-muted); padding: 4px 12px; font-size: 10px; }
+    .slab-mint-core { background: var(--mint); color: #102622; }
+
+    .edge-paint-strip {
+      width: 24px;
+      align-self: stretch;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      writing-mode: vertical-rl;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      flex-shrink: 0;
+    }
+
+    .edge-mint {
+      background: linear-gradient(180deg, #5FD0B5, #47B298);
+      color: #0E2520;
+      box-shadow: 0 4px 14px rgba(84, 189, 164, 0.35);
+    }
+
+    .edge-deep {
+      background: linear-gradient(180deg, #274741, #182F2A);
+      color: #DDF3EC;
+      box-shadow: 0 4px 14px rgba(32, 58, 53, 0.32);
+    }
+
+    .deck-preview {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border-light);
+    }
+
+    .deck-bars {
+      width: 92px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .deck-bar-mint {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--mint);
+      border-top: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .deck-bar-deep {
+      height: 4px;
+      border-radius: 2px;
+      background: var(--ink-deep);
+      border-top: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .deck-caption {
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-mid);
+    }
+
+    /* ===== Spec Comparison Table ===== */
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+    }
+
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 680px;
+    }
+
+    .spec-table th {
+      background: var(--ink-deep);
+      color: #FFFFFF;
+      text-align: left;
+      padding: 13px 15px;
+      font-weight: 700;
+      font-size: 12.5px;
+    }
+
+    .spec-table th.hl-mint {
+      background: #1B483F;
+      border-bottom: 3px solid var(--mint);
+    }
+
+    .spec-table td {
+      padding: 13px 15px;
+      border-bottom: 1px solid var(--border-light);
+      vertical-align: top;
+      line-height: 1.55;
+      color: var(--ink-deep);
+    }
+
+    .spec-table tr:last-child td { border-bottom: none; }
+    .spec-table tr:nth-child(even) td { background: #FAFDFB; }
+    .spec-table td:first-child { font-weight: 700; color: var(--ink-mid); width: 150px; }
+
+    /* ===== Pantone Swatches ===== */
+    .pantone-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .swatch-card {
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      overflow: hidden;
+      background: #FFFFFF;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .swatch-color {
+      height: 82px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .swatch-body {
+      padding: 12px 13px 14px;
+    }
+
+    .swatch-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      margin-bottom: 3px;
+    }
+
+    .swatch-pantone {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #176654;
+      margin-bottom: 5px;
+    }
+
+    .swatch-note {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-muted);
+    }
+
+    /* ===== Pre-Print P0 Vectorization Alert Banner ===== */
+    .p0-alert {
+      background: linear-gradient(135deg, #FFF5F2 0%, #FFFFFF 100%);
+      border: 1.5px solid rgba(255, 118, 95, 0.45);
+      border-left: 5px solid var(--coral);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 26px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .p0-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--coral);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .p0-alert h3 {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      margin-bottom: 6px;
+    }
+
+    .p0-alert p {
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--ink-mid);
+      max-width: 760px;
+    }
+
+    .p0-deliverables {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .p0-tag {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-deep);
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 118, 95, 0.35);
+      padding: 5px 10px;
+      border-radius: 9px;
+    }
+
+    /* ===== Interactive 6-Point Print Factory Pitfall Checklist ===== */
+    .checklist-progress {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      font-weight: 700;
+      color: #166553;
+      background: var(--mint-soft);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .pitfall-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .pitfall-item {
+      appearance: none;
+      width: 100%;
+      text-align: left;
+      background: #FAFCFB;
+      border: 1.5px solid var(--border-light);
+      border-radius: 14px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.18s;
+      font-family: var(--font-sans);
+    }
+
+    .pitfall-item:hover {
+      border-color: rgba(84, 189, 164, 0.55);
+      background: #F2FAF7;
+    }
+
+    .pitfall-item.checked {
+      background: #EDF8F4;
+      border-color: var(--mint);
+    }
+
+    .pitfall-check {
+      width: 22px;
+      height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--border-mid);
+      background: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: transparent;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.16s;
+    }
+
+    .pitfall-item.checked .pitfall-check {
+      background: var(--mint);
+      border-color: var(--mint);
+      color: #102622;
+    }
+
+    .pitfall-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink-deep);
+      margin-bottom: 4px;
+    }
+
+    .pitfall-desc {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-mid);
+    }
+
+    /* Footer */
+    .page-footer {
+      text-align: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+      padding-top: 12px;
+      border-top: 1px solid var(--border-light);
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 1024px) {
+      .control-dock { grid-template-columns: 1fr; }
+      .cards-stage { grid-template-columns: 1fr; }
+      .nfc-pod-body { grid-template-columns: 1fr; }
+      .macro-grid { grid-template-columns: 1fr; }
+      .pantone-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pitfall-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .demo-topbar-tag { display: none; }
+      .demo-topbar-inner { justify-content: center; }
+      .demo-nav-link { font-size: 11.5px; padding: 4px 9px; }
+
+      .container { padding: 18px 14px 48px; }
+      .control-dock { padding: 15px; }
+      .custom-preview-inputs { grid-template-columns: 1fr; }
+      .showcase-pod { padding: 16px 14px 18px; }
+      .card-table-surface { padding: 18px 10px 16px; min-height: 248px; }
+      .plan-a-logo { height: 22px; }
+      .deboss-icon-well { width: 52px; height: 52px; border-radius: 13px; }
+      .deboss-wordmark-en { font-size: 20px; }
+      .deboss-wordmark-zh { font-size: 10px; }
+      .nfc-notes-grid { grid-template-columns: 1fr; }
+      .pantone-grid { grid-template-columns: 1fr; }
+      .section-block { padding: 18px 15px 20px; }
+      .contact-spec-list { font-size: 8.8px; line-height: 1.58; }
+      .card-person-name { font-size: 14px; }
+      .card-person-role { font-size: 9.5px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Unified Top Demo Switcher -->
+  <header class="demo-topbar">
+    <div class="demo-topbar-inner">
+      <div class="demo-topbar-tag">
+        <span class="demo-topbar-dot"></span>
+        <span>流域科技 Flowfield · 品牌重塑高保真交互演示</span>
+      </div>
+      <nav class="demo-nav-links" aria-label="Demo 导航">
+        <a class="demo-nav-link" href="index.html">🌐 新版官网 Demo</a>
+        <a class="demo-nav-link" href="card-digital.html">📱 电子名片 Demo</a>
+        <a class="demo-nav-link active" href="card-print.html" aria-current="page">💳 纸质名片与 NFC 工艺 Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero Header -->
+    <section class="page-hero">
+      <div>
+        <div class="hero-eyebrow">85 × 55 mm · Swiss Grid · 3D Physical Craft Preview</div>
+        <h1 class="hero-title">纸质名片方案 A/B + 随身 NFC 碰碰卡 3D 工艺展台</h1>
+        <p class="hero-sub">
+          点击任意名片即可平滑 <strong>3D 翻面（正面 ↔ 背面）</strong>，移动鼠标体验纸面光影与无色压凹触感。正面 3 秒看懂业务、留白率 ≥ 65%；背面极简瑞士网格 + 单一短链二维码直达电子名片看 9:16 样片。
+        </p>
+      </div>
+      <div class="hero-action-group">
+        <button type="button" class="btn-flip-all" id="btnFlipAll" onclick="toggleFlipAll()">
+          <span>🔄</span><span id="btnFlipAllTxt">全部翻至背面</span>
+        </button>
+        <a href="card-digital.html" class="btn-goto-digital">📱 体验扫码后的电子名片 →</a>
+      </div>
+    </section>
+
+    <!-- Live Interactive Control Dock -->
+    <section class="control-dock" aria-label="名片实时预览控制台">
+      <!-- Left: 3 Front Tagline Candidates -->
+      <div>
+        <div class="dock-block-title">
+          <span>① 正面 3 组“去 AI 味”人味短句一键切换对比</span>
+          <span class="note">实时同步至方案 A &amp; 方案 B 正面</span>
+        </div>
+        <div class="tagline-options" id="taglineOptions"></div>
+      </div>
+
+      <!-- Right: View Filter + Member Live Name/Title Preview -->
+      <div class="dock-right-stack">
+        <div>
+          <div class="dock-block-title">
+            <span>② 方案展台视图切换</span>
+            <span class="note">支持并排拍板或单款聚焦</span>
+          </div>
+          <div class="chip-row" id="viewModeChips">
+            <button type="button" class="pill-btn active" data-view="all" onclick="setViewMode('all')">全部对比（A + B + NFC）</button>
+            <button type="button" class="pill-btn" data-view="planA" onclick="setViewMode('planA')">聚焦方案 A（荷兰白卡）</button>
+            <button type="button" class="pill-btn" data-view="planB" onclick="setViewMode('planB')">聚焦方案 B（纯棉压凹）</button>
+            <button type="button" class="pill-btn" data-view="nfc" onclick="setViewMode('nfc')">聚焦 NFC 碰碰卡</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="dock-block-title">
+            <span>③ 持卡人姓名 / 头衔实时预览（背面同步刷新）</span>
+          </div>
+          <div class="chip-row" id="memberPresetChips"></div>
+          <div class="custom-preview-inputs">
+            <input type="text" class="mini-input" id="inpNameZh" placeholder="中文姓名" oninput="updateCustomMember()" aria-label="中文姓名" />
+            <input type="text" class="mini-input" id="inpNameEn" placeholder="英文名" oninput="updateCustomMember()" aria-label="英文名" />
+            <input type="text" class="mini-input" id="inpTitle" placeholder="职位头衔" oninput="updateCustomMember()" aria-label="职位头衔" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3D Interactive Cards Showcase Stage -->
+    <section class="cards-stage" id="cardsStage" aria-label="3D 名片实景展台">
+      <!-- POD 1: PLAN A -->
+      <article class="showcase-pod" id="podPlanA">
+        <div class="pod-header">
+          <div>
+            <div class="pod-kicker">Plan A · 全员商务主力推荐</div>
+            <h2 class="pod-title">方案 A｜「清冽实干派」</h2>
+            <div class="pod-spec-line">600g 进口荷兰白卡双层对裱 + 薄荷绿 <code style="font-family:var(--font-mono);color:#166553;">#54BDA4</code> 侧边刷边 / 夹心</div>
+          </div>
+          <span class="pod-price-pill">110–150 元/盒（100张）</span>
+        </div>
+
+        <div class="card-table-surface">
+          <div class="card-3d-scene" id="scenePlanA" onclick="flipSingle('scenePlanA')" role="button" tabindex="0" aria-label="点击翻转方案A名片">
+            <div class="card-tilt-wrap">
+              <div class="card-flipper">
+                <!-- Plan A Front -->
+                <div class="card-face plan-a-face">
+                  <div class="card-sheen"></div>
+                  <img src="assets/card-logo.png" alt="流域科技官方Logo" class="plan-a-logo" />
+                  <div class="plan-a-front-bottom">
+                    <div class="plan-a-tagline" id="planATaglineZh">帮出海品牌把精品带货视频做出规模。</div>
+                    <div class="plan-a-subline" id="planATaglineEn">500+ VIDEOS MOQ · GLOBAL COMMERCE VIDEO</div>
+                  </div>
+                </div>
+                <!-- Plan A Back -->
+                <div class="card-face card-face-back plan-a-face">
+                  <div class="card-sheen"></div>
+                  <div class="card-back-top">
+                    <div>
+                      <div class="card-person-name"><span class="js-name-zh">明鉴</span><span class="card-person-en js-name-en">Mingjian</span></div>
+                      <div class="card-person-role js-role-zh">商务与 Marketing 负责人</div>
+                      <div class="mint-hairline"></div>
+                    </div>
+                  </div>
+                  <div class="card-back-bottom">
+                    <div class="contact-spec-list">
+                      <div><span class="k">M</span><span class="js-phone">+86 139 2650 8802</span></div>
+                      <div><span class="k">W</span><span class="js-wechat">mingjian_flow</span></div>
+                      <div><span class="k">E</span><span class="js-email">mingjian@flowfieldglobal.com</span></div>
+                      <div><span class="k">Web</span>flowfieldglobal.com</div>
+                      <div class="contact-city">Shenzhen · Global</div>
+                    </div>
+                    <div class="card-qr-col">
+                      <div class="card-qr-frame" id="qrPlanA"></div>
+                      <div class="card-qr-label">扫码看样片 / 存号码</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-flip-caption">
+            <span class="side-pill" id="sideLabelPlanA">当前：正面（点击卡片翻面）</span>
+            <button type="button" class="inline-flip-btn" onclick="flipSingle('scenePlanA')">翻转方案 A ↻</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- POD 2: PLAN B -->
+      <article class="showcase-pod" id="podPlanB">
+        <div class="pod-header">
+          <div>
+            <div class="pod-kicker">Plan B · 老板 / 合伙人 / 展会 VIP 高定</div>
+            <h2 class="pod-title">方案 B｜「棉纸压凹旗舰款」</h2>
+            <div class="pod-spec-line">600g 德国 Gmund 柔白纯棉纸（先压凹后对裱）+ 深墨绿 <code style="font-family:var(--font-mono);">#203A35</code> 刷边</div>
+          </div>
+          <span class="pod-price-pill vip">240–350 元/盒（100张）</span>
+        </div>
+
+        <div class="card-table-surface dark-surface">
+          <div class="card-3d-scene" id="scenePlanB" onclick="flipSingle('scenePlanB')" role="button" tabindex="0" aria-label="点击翻转方案B名片">
+            <div class="card-tilt-wrap">
+              <div class="card-flipper">
+                <!-- Plan B Front (Blind Deboss Cotton Paper) -->
+                <div class="card-face plan-b-face">
+                  <div class="card-sheen"></div>
+                  <span class="p0-vector-chip">压凹工艺 · 需 P0 矢量开版</span>
+                  <div class="plan-b-center-lockup">
+                    <!-- Enlarged 16x16mm Blind Deboss River Icon + Coral Dot Accent -->
+                    <div class="deboss-icon-well" aria-hidden="true">
+                      <svg width="46" height="46" viewBox="0 0 64 64" fill="none">
+                        <rect x="6" y="6" width="52" height="52" rx="14" stroke="#B9B5AA" stroke-width="3.6" fill="none"/>
+                        <path d="M4 42 C18 40, 22 19, 34 19 C43 19, 48 24, 60 25" stroke="#B9B5AA" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                        <path d="M34 19 C35 31, 41 40, 52 43" stroke="#B9B5AA" stroke-width="3.8" stroke-linecap="round" fill="none"/>
+                        <!-- Coral Orange <1% Spot Ink Accent -->
+                        <circle cx="34" cy="19" r="5" fill="#FF765F"/>
+                        <circle cx="53" cy="43" r="4" fill="#FAF8F3" stroke="#203A35" stroke-width="2.5"/>
+                      </svg>
+                    </div>
+                    <div class="deboss-wordmark">
+                      <div class="deboss-wordmark-en">Flowfield</div>
+                      <div class="deboss-wordmark-zh">流域科技</div>
+                    </div>
+                  </div>
+                  <div class="plan-b-front-bottom">
+                    <div class="plan-b-tagline" id="planBTaglineZh">帮出海品牌把精品带货视频做出规模。</div>
+                  </div>
+                </div>
+
+                <!-- Plan B Back (Magazine Colophon Swiss Layout) -->
+                <div class="card-face card-face-back plan-b-face">
+                  <div class="card-sheen"></div>
+                  <div>
+                    <div class="plan-b-colophon-top">
+                      <span>FLOWFIELD TECH</span>
+                      <span>GLOBAL COMMERCE VIDEO · 500+ MOQ</span>
+                    </div>
+                    <div class="card-person-name"><span class="js-name-zh">明鉴</span><span class="card-person-en js-name-en">Mingjian</span></div>
+                    <div class="card-person-role js-role-zh">商务与 Marketing 负责人</div>
+                    <div class="silver-hairline"></div>
+                  </div>
+                  <div class="card-back-bottom">
+                    <div class="contact-spec-list">
+                      <div class="js-phone">+86 139 2650 8802</div>
+                      <div class="js-email">mingjian@flowfieldglobal.com</div>
+                      <div>WeChat: <span class="js-wechat">mingjian_flow</span></div>
+                      <div>flowfieldglobal.com</div>
+                    </div>
+                    <div class="card-qr-col">
+                      <div class="card-qr-frame" id="qrPlanB"></div>
+                      <div class="card-qr-label">扫码看带货样片</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-flip-caption">
+            <span class="side-pill" id="sideLabelPlanB">当前：正面（无色深度压凹 · 点击翻面）</span>
+            <button type="button" class="inline-flip-btn" onclick="flipSingle('scenePlanB')">翻转方案 B ↻</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- POD 3: COMPANION NFC TAP CARD (NTAG215) -->
+      <article class="showcase-pod full-span" id="podNfc">
+        <div class="pod-header">
+          <div>
+            <div class="pod-kicker">Companion Icebreaker · 随身保留不送出</div>
+            <h2 class="pod-title">配套随身 NFC 碰碰卡｜深墨绿哑光磨砂 PVC（NTAG215 芯片）</h2>
+            <div class="pod-spec-line">碰面 15 秒轻贴对方手机顶部秒弹电子名片看 9:16 样片，同时递出 600g 纸质名片带回留存</div>
+          </div>
+          <span class="pod-price-pill nfc">全员标配 1 张 · 反复使用</span>
+        </div>
+
+        <div class="nfc-pod-body">
+          <div class="card-table-surface dark-surface">
+            <div class="card-3d-scene" id="sceneNfc" onclick="flipSingle('sceneNfc')" role="button" tabindex="0" aria-label="点击翻转NFC碰碰卡">
+              <div class="card-tilt-wrap">
+                <div class="card-flipper">
+                  <!-- NFC Front -->
+                  <div class="card-face nfc-face">
+                    <div class="card-sheen"></div>
+                    <div class="nfc-top-row">
+                      <span class="nfc-chip-badge">NTAG215 · P0 反白矢量示意</span>
+                      <span class="nfc-wave-indicator">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="19.5" r="1" fill="currentColor"/></svg>
+                        TAP TOP
+                      </span>
+                    </div>
+
+                    <div class="nfc-center-brand">
+                      <div class="nfc-icon-box" aria-hidden="true">
+                        <svg width="34" height="34" viewBox="0 0 64 64" fill="none">
+                          <path d="M6 42 C18 40, 22 20, 34 20 C43 20, 48 25, 58 26" stroke="#54BDA4" stroke-width="4.5" stroke-linecap="round"/>
+                          <path d="M34 20 C35 31, 41 40, 51 43" stroke="#54BDA4" stroke-width="4.5" stroke-linecap="round"/>
+                          <circle cx="34" cy="20" r="5.5" fill="#FF765F"/>
+                          <circle cx="51" cy="43" r="4" fill="#1E3833" stroke="#FFFFFF" stroke-width="2.8"/>
+                        </svg>
+                      </div>
+                      <div>
+                        <div class="nfc-brand-en">Flowfield</div>
+                        <div class="nfc-brand-zh">流域科技</div>
+                      </div>
+                    </div>
+
+                    <div class="nfc-bottom-bar">
+                      <span>0.3s TAP TO WATCH 9:16 REELS</span>
+                      <span id="nfcShortUrlFront">flowfieldglobal.com/c/m</span>
+                    </div>
+                  </div>
+
+                  <!-- NFC Back (Android Fallback QR) -->
+                  <div class="card-face card-face-back nfc-face">
+                    <div class="card-sheen"></div>
+                    <div class="nfc-back-grid">
+                      <div class="nfc-back-left">
+                        <div>
+                          <div style="font-family:var(--font-mono);font-size:9px;color:var(--mint);letter-spacing:0.1em;margin-bottom:6px;">FALLBACK QR · 安卓未开NFC兜底</div>
+                          <div style="font-size:16px;font-weight:800;"><span class="js-name-zh">明鉴</span> <span style="font-size:12px;font-weight:500;opacity:0.75;" class="js-name-en">Mingjian</span></div>
+                          <div style="font-size:10.5px;opacity:0.78;margin-top:3px;" class="js-role-zh">商务与 Marketing 负责人</div>
+                        </div>
+                        <div>
+                          <div style="font-family:var(--font-mono);font-size:10px;color:#A5E8D6;" id="nfcShortUrlBack">https://flowfieldglobal.com/c/m</div>
+                          <div style="font-size:9.5px;opacity:0.65;margin-top:3px;">服务端 302 补全 ?utm_source=nfc&amp;owner=<span id="nfcOwnerSlug">mingjian</span></div>
+                        </div>
+                      </div>
+                      <div class="nfc-back-qr-panel">
+                        <div id="qrNfcBack"></div>
+                        <div class="nfc-back-qr-cap">翻面即扫 · 零冷场</div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-flip-caption">
+              <span class="side-pill" id="sideLabelNfc">当前：正面（顶部 NFC 感应区 · 点击翻面看兜底二维码）</span>
+              <button type="button" class="inline-flip-btn" onclick="flipSingle('sceneNfc')">翻转 NFC 卡 ↻</button>
+            </div>
+          </div>
+
+          <!-- NFC Engineering Safeguards -->
+          <div class="nfc-notes-grid">
+            <div class="nfc-note-card">
+              <h4>1. 芯片容量防溢出（25B 短链）</h4>
+              <p>NTAG215 可用空间仅 <strong>504 字节</strong>，严禁烧录长 UTM 或中文 vCard。芯片仅写 <code>flowfieldglobal.com/c/m</code>，服务端 302 跳转补全归因，<strong>0.3 秒极速弹出</strong>。</p>
+            </div>
+            <div class="nfc-note-card">
+              <h4>2. 拒用纯金属防射频屏蔽</h4>
+              <p>纯金属卡会屏蔽 13.56MHz 射频导致现场社死。采用<strong>哑光磨砂深墨绿 PVC</strong>（无屏蔽、不沾指纹），触碰 iPhone 顶部背面一次成功。</p>
+            </div>
+            <div class="nfc-note-card">
+              <h4>3. 背面同印短链二维码兜底</h4>
+              <p>遇到部分默认关闭 NFC 开关的安卓手机，一秒翻面让对方直接扫码，同样直达电子名片看 9:16 精品样片，全程零冷场。</p>
+            </div>
+            <div class="nfc-note-card">
+              <h4>4. 不强跳微信防风控白屏</h4>
+              <p>坚持最稳链路：一碰直唤<strong>系统默认浏览器</strong>看样片 + 原生下载 <code>.vcf</code> 存通讯录，再在页内丝滑加微信/飞书。</p>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 8x Macro Cross-Section & Edge-Painting Loupe -->
+    <section class="section-block" aria-label="侧边厚度与刷边剖面放大视图">
+      <div class="block-header">
+        <div>
+          <div class="block-eyebrow">8× Macro Cross-Section · 触觉与厚度剖面</div>
+          <h2 class="block-title">侧边厚度与刷边 / 夹心工艺剖面放大视图</h2>
+          <p class="block-sub">600g 厚度（约 0.8–0.9mm）是拉开 10 元铜版纸名片差距的核心物理信号：正面极简克制，侧看一道品牌专色立刻建立触觉记忆。</p>
+        </div>
+      </div>
+
+      <div class="macro-grid">
+        <!-- Plan A Macro -->
+        <div class="macro-card">
+          <div class="macro-top">
+            <h3>方案 A 剖面｜600g 荷兰白卡（0.82mm）</h3>
+            <div class="macro-toggle">
+              <button type="button" class="active" id="macroEdgeBtn" onclick="setPlanAMacro('edge')">专色刷边版</button>
+              <button type="button" id="macroCoreBtn" onclick="setPlanAMacro('core')">三层夹心版（零渗墨）</button>
+            </div>
+          </div>
+
+          <div class="loupe-diagram" id="planAMacroView">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Plan B Macro -->
+        <div class="macro-card">
+          <div class="macro-top">
+            <h3>方案 B 剖面｜600g Gmund 纯棉纸（0.90mm）</h3>
+            <span class="pod-price-pill vip" style="font-size:11px;padding:3px 9px;">先压凹 · 后对裱</span>
+          </div>
+
+          <div class="loupe-diagram">
+            <div class="slab-visual">
+              <div class="slab-stack">
+                <div class="slab-layer slab-cotton">
+                  <span>表层 300g 德国 Gmund 柔白纯棉纸</span>
+                  <span style="color:#8A775E;font-family:var(--font-mono);">深度无色压凹 ↓</span>
+                </div>
+                <div class="slab-layer slab-glue">
+                  <span>环保高强度平压对裱层（隔离压痕）</span>
+                  <span style="font-family:var(--font-mono);">0.04mm</span>
+                </div>
+                <div class="slab-layer slab-cotton">
+                  <span>底层 300g 纯棉纸（背面绝对平整）</span>
+                  <span style="color:#176654;font-family:var(--font-mono);">QR 零顶痕 ✓</span>
+                </div>
+              </div>
+              <div class="edge-paint-strip edge-deep">深墨绿 #203A35</div>
+            </div>
+            <div class="deck-preview">
+              <div class="deck-bars" aria-hidden="true">
+                <div class="deck-bar-deep"></div>
+                <div class="deck-bar-deep"></div>
+                <div class="deck-bar-deep"></div>
+                <div class="deck-bar-deep"></div>
+                <div class="deck-bar-deep"></div>
+              </div>
+              <div class="deck-caption">
+                <strong>成叠侧视效果：</strong>纯棉柔白纸面配<strong>深墨绿 #203A35 侧边刷色</strong>，厚实沉稳，彻底规避单层重压导致的背面凸起与二维码扫码失灵。
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pre-Print P0 Vectorization Mandatory Reminder -->
+    <section class="p0-alert" aria-label="印前 P0 矢量化强制提醒">
+      <div>
+        <div class="p0-badge">⚠️ 印前 P0 强制前置动作（1 天内完成）</div>
+        <h3>严禁直接拿当前 PNG 位图送印厂开金属压凹/烫印版！</h3>
+        <p>
+          品牌库现存官方 Logo（<code>流域科技-官方Logo-深色字-透明底-1024x228.png</code>）为 4.5:1 横版位图，<strong>尚无 AI / SVG / EPS 矢量源文件，也无深底反白版</strong>。任何高端工艺（无色压凹、哑银烫印、专色精印）必须使用转曲矢量文件，否则必然边缘发虚或无法制版。
+        </p>
+        <div class="p0-deliverables">
+          <span class="p0-tag">① 1:1 重绘 AI / SVG / PDF 转曲矢量版</span>
+          <span class="p0-tag">② 拆出独立水流图标版（供方案 B 16mm 压凹）</span>
+          <span class="p0-tag">③ 补齐深底反白版（供 NFC 深墨绿卡印刷）</span>
+          <span class="p0-tag">④ 线宽 ≥ 0.2mm · 压凹小字 ≥ 7pt 防糊版</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craft Specs Comparison + Pantone Reference -->
+    <section class="section-block" aria-label="工艺材质参数与潘通专色参考">
+      <div class="block-header">
+        <div>
+          <div class="block-eyebrow">Production Spec &amp; Pantone Reference</div>
+          <h2 class="block-title">工艺材质参数对比卡 &amp; 潘通专色（Pantone）参考</h2>
+          <p class="block-sub">可直接发给印厂询价与打样，大货前请务必以实体潘通色卡对色。</p>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="margin-bottom:24px;">
+        <table class="spec-table">
+          <thead>
+            <tr>
+              <th>核对维度</th>
+              <th class="hl-mint">方案 A｜全员主力款（清冽实干派）</th>
+              <th>方案 B｜老板 / 高管高定款（棉纸压凹）</th>
+              <th>配套｜随身 NFC 碰碰卡</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>成品尺寸</td>
+              <td><strong>85 × 55 mm</strong>（欧美信用卡黄金比例，海外展会放卡包严丝合缝）</td>
+              <td><strong>85 × 55 mm</strong>（国际高定统一规格）</td>
+              <td><strong>85.5 × 54 mm</strong>（标准 CR80 智能卡）</td>
+            </tr>
+            <tr>
+              <td>纸张 / 基材</td>
+              <td><strong>600g 进口荷兰白卡双层对裱</strong>（纯白哑光、挺度极高、色彩 100% 精准）</td>
+              <td><strong>600g 德国 Gmund 柔白纯棉纸</strong>（300g×2 先压凹后对裱，温润厚重）</td>
+              <td><strong>哑光磨砂深墨绿 PVC</strong> + 原装 NTAG215 芯片（抗指纹、零金属屏蔽）</td>
+            </tr>
+            <tr>
+              <td>核心工艺</td>
+              <td><strong>薄荷绿 #54BDA4 专色刷边</strong>（或升级三层薄荷绿夹心永不渗墨）+ 正反高精度专色印</td>
+              <td>正面水流图标 16×16mm <strong>深度无色压凹</strong> + 珊瑚橙圆点专色点睛 + <strong>深墨绿 #203A35 刷边</strong></td>
+              <td>丝印/UV 反白矢量标 + 顶部 NFC 波形引导标 + 背面高对比白色兜底二维码</td>
+            </tr>
+            <tr>
+              <td>单盒参考预算</td>
+              <td>首版打样约 300 元；大货 <strong>110–150 元/盒</strong>（100张，约 1.1–1.5 元/张）</td>
+              <td>金属制版 300–450 元（可复用）；大货 <strong>240–350 元/盒</strong>（约 2.4–3.5 元/张）</td>
+              <td>单张定制约 <strong>25–45 元/张</strong>（全员每人 1 张反复用，不送出）</td>
+            </tr>
+            <tr>
+              <td>推荐配置策略</td>
+              <td>全体商务 / 项目交付 / 展会大量派发</td>
+              <td>老板、合伙人、核心高管面对面递交大客户</td>
+              <td>与方案 A / B 搭配，实现“碰一碰看样片 + 留纸质名片”双轨闭环</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Pantone Swatches -->
+      <div class="pantone-grid">
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#203A35;color:#FFFFFF;">
+            <span>#203A35</span>
+            <span>30%</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">深墨绿 · 结构权威色</div>
+            <div class="swatch-pantone">Pantone 567 U / 5535 U</div>
+            <div class="swatch-note">用于主文字、短链二维码、方案 B 刷边及 NFC 卡底色（涂布纸参考 567 C）。</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#54BDA4;color:#102622;">
+            <span>#54BDA4</span>
+            <span>5%</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">薄荷绿 · 流动识别色</div>
+            <div class="swatch-pantone">Pantone 3268 U / C</div>
+            <div class="swatch-note">用于方案 A 侧边刷边 / 夹心纸芯、Logo 曲线与背面 12mm 极细分割线。</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#FF765F;color:#FFFFFF;">
+            <span>#FF765F</span>
+            <span>&lt;2%</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">珊瑚橙 · 1% 点睛色</div>
+            <div class="swatch-pantone">Pantone 7416 U / C</div>
+            <div class="swatch-note">严守“&lt;2% 点睛原则”，仅保留于 Logo 拐点圆点，绝不在纸质名片大面积铺底。</div>
+          </div>
+        </div>
+
+        <div class="swatch-card">
+          <div class="swatch-color" style="background:#FAF8F3;color:#203A35;border-bottom:1px solid rgba(32,58,53,0.1);">
+            <span>#FFFFFF / #FAF8F3</span>
+            <span>65%+</span>
+          </div>
+          <div class="swatch-body">
+            <div class="swatch-name">纯白 / 柔白棉纸留白</div>
+            <div class="swatch-pantone">纸张本色 · 吸墨预警</div>
+            <div class="swatch-note">德国棉纸吸墨后油墨会比屏幕暗沉 <strong>10%–15%</strong>，首次大货前必须看实物打样对色。</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 6-Point Print-Factory Pitfall Checklist -->
+    <section class="section-block" aria-label="印厂实操 6 大避坑核对清单">
+      <div class="block-header">
+        <div>
+          <div class="block-eyebrow">Print-Factory QA Checklist · 发印前逐项勾选</div>
+          <h2 class="block-title">国内印厂实操 6 大避坑核对清单</h2>
+          <p class="block-sub">发单给印厂沟通时逐条点击勾选核对，避免开胶、渗墨、压穿二维码或掉粉翻车。</p>
+        </div>
+        <div class="checklist-progress" id="checklistProgress">已核对 0 / 6 项</div>
+      </div>
+
+      <div class="pitfall-grid" id="pitfallGrid"></div>
+    </section>
+
+    <footer class="page-footer">
+      流域科技 Flowfield · 纸质名片与 NFC 碰碰卡高保真工艺演示（Demo 阶段不含任何现网修改 · 线下实测打样后放行大货）
+    </footer>
+  </main>
+
+  <script>
+    // ===== Data: 3 Human-Voiced Taglines =====
+    const TAGLINES = [
+      {
+        id: 'A',
+        badge: '全员 BD 首选 · 16字',
+        zh: '帮出海品牌把精品带货视频做出规模。',
+        en: '500+ VIDEOS MOQ · GLOBAL COMMERCE VIDEO'
+      },
+      {
+        id: 'B',
+        badge: '高管 / VIP 首选 · 反差强',
+        zh: '500 条起订，每一条都按精品带货标准交付。',
+        en: 'SCALED CRAFT COMMERCE VIDEO · 500+ MOQ'
+      },
+      {
+        id: 'C',
+        badge: '极简理性派 · 零修辞',
+        zh: '规模化精品带货视频 · 500 条起订',
+        en: 'HIGH-CRAFT COMMERCE VIDEO AT 500+ SCALE'
+      }
+    ];
+
+    // ===== Data: 5 Core Members =====
+    const MEMBERS = [
+      { id: 'biaoge', shortPath: 'b', nameZh: '标哥', nameEn: 'Biao', title: '联合创始人 & 交付负责人 · Co-Founder', phone: '+86 138 2650 8801', wechat: 'biaoge_flowfield', email: 'biao@flowfieldglobal.com' },
+      { id: 'mingjian', shortPath: 'm', nameZh: '明鉴', nameEn: 'Mingjian', title: '商务与 Marketing 负责人 · Head of BD', phone: '+86 139 2650 8802', wechat: 'mingjian_flow', email: 'mingjian@flowfieldglobal.com' },
+      { id: 'yebi', shortPath: 'y', nameZh: '也比', nameEn: 'Yebi', title: '内容与视觉总监 · Creative Director', phone: '+86 136 2650 8803', wechat: 'yebi_flowfield', email: 'yebi@flowfieldglobal.com' },
+      { id: 'leo', shortPath: 'l', nameZh: 'Leo', nameEn: 'Leo Chen', title: '跨境商业化负责人 · Head of Commerce', phone: '+86 137 2650 8804', wechat: 'leo_flowfield', email: 'leo@flowfieldglobal.com' },
+      { id: 'yeadon', shortPath: 'e', nameZh: '伊登', nameEn: 'Yeadon', title: 'AI 工程与规模化负责人 · Head of AI Ops', phone: '+86 135 2650 8805', wechat: 'yeadon_flow', email: 'yeadon@flowfieldglobal.com' }
+    ];
+
+    // ===== Data: 6 Print Factory Pitfalls =====
+    const PITFALLS = [
+      {
+        title: '1. 严禁直接用 PNG 印压凹 / 烫印',
+        desc: '必须提供 AI / EPS / PDF 矢量转曲文件；烫印线条 ≥ 0.2mm、压凹小字 ≥ 7pt，防止 600g 厚纸断线糊版。'
+      },
+      {
+        title: '2. 防国产双白卡胶粘冒充进口荷兰白卡',
+        desc: '明确询问印厂：是否为原厂进口荷兰白卡 + 环保平压对裱？避免潮湿天边缘开胶、切面发黄。'
+      },
+      {
+        title: '3. 严禁“触感纸 / 棉纸 + 局部 UV”工艺打架',
+        desc: '触感涂层排斥 UV 油墨一刮掉粉，棉纸吸墨发灰。方案 A 专注“刷边/夹心+专色”，方案 B 专注“无色压凹+活版”。'
+      },
+      {
+        title: '4. 防刷边油墨过稀渗入正面成“脏框”',
+        desc: '要求采用浓稠专用边缘油墨，或直接升级方案 A 为“白卡 + 薄荷绿特种纸芯 + 白卡”三层夹心对裱，永不渗墨。'
+      },
+      {
+        title: '5. 防正面深度压凹顶破背面二维码',
+        desc: '方案 B 必须要求“先表层 300g 压凹、再与底层 300g 对裱”，且正反面坐标错开，确保背面二维码绝对平整秒扫。'
+      },
+      {
+        title: '6. 拒绝只看效果图直出大货，必须先付费打样',
+        desc: '首次先打样 1 份（150–300 元），真手验收厚度、潘通色差、压凹阴影及 iPhone/安卓双机扫码与 NFC 识别后再印大货。'
+      }
+    ];
+
+    // ===== State =====
+    let selectedTaglineIdx = 0;
+    let selectedMemberIdx = 1; // 明鉴
+    let currentViewMode = 'all';
+    let planAMacroMode = 'edge'; // 'edge' | 'core'
+    let checkedPitfalls = new Set();
+
+    // ===== Stylized Brand QR Generator =====
+    function buildQrSvg(seedStr, size = 66) {
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) {
+        hash = ((hash << 5) - hash) + seedStr.charCodeAt(i);
+        hash |= 0;
+      }
+      const grid = 21;
+      const cell = size / grid;
+      let rects = '';
+      function finder(r, c) {
+        rects += `<rect x="${c * cell}" y="${r * cell}" width="${7 * cell}" height="${7 * cell}" rx="1.2" fill="#203A35"/>`;
+        rects += `<rect x="${(c + 1) * cell}" y="${(r + 1) * cell}" width="${5 * cell}" height="${5 * cell}" rx="0.8" fill="#FFFFFF"/>`;
+        rects += `<rect x="${(c + 2) * cell}" y="${(r + 2) * cell}" width="${3 * cell}" height="${3 * cell}" rx="0.4" fill="#203A35"/>`;
+      }
+      finder(0, 0);
+      finder(0, grid - 7);
+      finder(grid - 7, 0);
+      for (let r = 0; r < grid; r++) {
+        for (let c = 0; c < grid; c++) {
+          if ((r < 8 && c < 8) || (r < 8 && c >= grid - 8) || (r >= grid - 8 && c < 8)) continue;
+          const v = Math.abs((hash + r * 29 + c * 13 + r * c * 5) % 9);
+          if (v < 4) {
+            rects += `<rect x="${c * cell + 0.25}" y="${r * cell + 0.25}" width="${cell - 0.5}" height="${cell - 0.5}" rx="0.4" fill="#203A35"/>`;
+          }
+        }
+      }
+      return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="短链二维码">${rects}</svg>`;
+    }
+
+    // ===== Render Tagline Options =====
+    function renderTaglines() {
+      const wrap = document.getElementById('taglineOptions');
+      wrap.innerHTML = TAGLINES.map((t, i) => `
+        <button type="button" class="tagline-btn ${i === selectedTaglineIdx ? 'active' : ''}" onclick="selectTagline(${i})">
+          <div>
+            <div class="tagline-main">${t.zh}</div>
+            <div class="tagline-en">${t.en}</div>
+          </div>
+          <span class="tagline-badge">${t.badge}</span>
+        </button>
+      `).join('');
+
+      const active = TAGLINES[selectedTaglineIdx];
+      document.getElementById('planATaglineZh').textContent = active.zh;
+      document.getElementById('planATaglineEn').textContent = active.en;
+      document.getElementById('planBTaglineZh').textContent = active.zh;
+    }
+
+    function selectTagline(idx) {
+      selectedTaglineIdx = idx;
+      renderTaglines();
+      // If cards are currently flipped to back, gently flip Plan A & B to front so user sees tagline change immediately
+      ['scenePlanA', 'scenePlanB'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el.classList.contains('is-flipped')) {
+          el.classList.remove('is-flipped');
+          updateSideLabel(id);
+        }
+      });
+      syncFlipAllBtnText();
+    }
+
+    // ===== Render Member Presets & Sync Back Face =====
+    function renderMemberPresets() {
+      const wrap = document.getElementById('memberPresetChips');
+      wrap.innerHTML = MEMBERS.map((m, i) => `
+        <button type="button" class="pill-btn ${i === selectedMemberIdx ? 'active' : ''}" onclick="selectMemberPreset(${i})">${m.nameZh}</button>
+      `).join('');
+    }
+
+    function selectMemberPreset(idx) {
+      selectedMemberIdx = idx;
+      const m = MEMBERS[idx];
+      document.getElementById('inpNameZh').value = m.nameZh;
+      document.getElementById('inpNameEn').value = m.nameEn;
+      document.getElementById('inpTitle').value = m.title;
+      applyMemberToCards(m.nameZh, m.nameEn, m.title, m.phone, m.wechat, m.email, m.shortPath, m.id);
+      renderMemberPresets();
+    }
+
+    function updateCustomMember() {
+      const m = MEMBERS[selectedMemberIdx];
+      const nameZh = document.getElementById('inpNameZh').value.trim() || m.nameZh;
+      const nameEn = document.getElementById('inpNameEn').value.trim() || m.nameEn;
+      const title = document.getElementById('inpTitle').value.trim() || m.title;
+      applyMemberToCards(nameZh, nameEn, title, m.phone, m.wechat, m.email, m.shortPath, m.id);
+    }
+
+    function applyMemberToCards(nameZh, nameEn, title, phone, wechat, email, shortPath, id) {
+      document.querySelectorAll('.js-name-zh').forEach(el => { el.textContent = nameZh; });
+      document.querySelectorAll('.js-name-en').forEach(el => { el.textContent = nameEn; });
+      document.querySelectorAll('.js-role-zh').forEach(el => { el.textContent = title; });
+      document.querySelectorAll('.js-phone').forEach(el => { el.textContent = phone; });
+      document.querySelectorAll('.js-wechat').forEach(el => { el.textContent = wechat; });
+      document.querySelectorAll('.js-email').forEach(el => { el.textContent = email; });
+
+      document.getElementById('nfcShortUrlFront').textContent = `flowfieldglobal.com/c/${shortPath}`;
+      document.getElementById('nfcShortUrlBack').textContent = `https://flowfieldglobal.com/c/${shortPath}`;
+      document.getElementById('nfcOwnerSlug').textContent = id;
+
+      document.getElementById('qrPlanA').innerHTML = buildQrSvg('planA:' + id + nameZh, 64);
+      document.getElementById('qrPlanB').innerHTML = buildQrSvg('planB:' + id + nameZh, 62);
+      document.getElementById('qrNfcBack').innerHTML = buildQrSvg('nfc:' + id + nameZh, 74);
+    }
+
+    // ===== View Mode Switcher =====
+    function setViewMode(mode) {
+      currentViewMode = mode;
+      document.querySelectorAll('#viewModeChips .pill-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === mode);
+      });
+      const stage = document.getElementById('cardsStage');
+      const podA = document.getElementById('podPlanA');
+      const podB = document.getElementById('podPlanB');
+      const podN = document.getElementById('podNfc');
+
+      if (mode === 'all') {
+        stage.classList.remove('focus-single');
+        podA.classList.remove('hidden');
+        podB.classList.remove('hidden');
+        podN.classList.remove('hidden');
+      } else {
+        stage.classList.add('focus-single');
+        podA.classList.toggle('hidden', mode !== 'planA');
+        podB.classList.toggle('hidden', mode !== 'planB');
+        podN.classList.toggle('hidden', mode !== 'nfc');
+      }
+    }
+
+    // ===== 3D Card Flip Logic =====
+    function flipSingle(sceneId) {
+      const el = document.getElementById(sceneId);
+      el.classList.toggle('is-flipped');
+      updateSideLabel(sceneId);
+      syncFlipAllBtnText();
+    }
+
+    function updateSideLabel(sceneId) {
+      const isBack = document.getElementById(sceneId).classList.contains('is-flipped');
+      if (sceneId === 'scenePlanA') {
+        document.getElementById('sideLabelPlanA').textContent = isBack
+          ? '当前：背面（瑞士左对齐网格 + 短链QR）'
+          : '当前：正面（留白 ≥ 65% · 点击卡片翻面）';
+      } else if (sceneId === 'scenePlanB') {
+        document.getElementById('sideLabelPlanB').textContent = isBack
+          ? '当前：背面（杂志版权页排版 · 零压凹顶痕）'
+          : '当前：正面（无色深度压凹 · 点击翻面）';
+      } else if (sceneId === 'sceneNfc') {
+        document.getElementById('sideLabelNfc').textContent = isBack
+          ? '当前：背面（安卓未开NFC兜底二维码）'
+          : '当前：正面（顶部 NFC 感应区 · 点击翻面看兜底二维码）';
+      }
+    }
+
+    function toggleFlipAll() {
+      const scenes = ['scenePlanA', 'scenePlanB', 'sceneNfc'];
+      const anyFront = scenes.some(id => !document.getElementById(id).classList.contains('is-flipped'));
+      scenes.forEach(id => {
+        document.getElementById(id).classList.toggle('is-flipped', anyFront);
+        updateSideLabel(id);
+      });
+      syncFlipAllBtnText();
+    }
+
+    function syncFlipAllBtnText() {
+      const scenes = ['scenePlanA', 'scenePlanB', 'sceneNfc'];
+      const allBack = scenes.every(id => document.getElementById(id).classList.contains('is-flipped'));
+      document.getElementById('btnFlipAllTxt').textContent = allBack ? '全部翻回正面' : '全部翻至背面';
+    }
+
+    // ===== 3D Mouse Tilt & Lighting Sheen =====
+    function initCardTilt() {
+      document.querySelectorAll('.card-3d-scene').forEach(scene => {
+        const tiltWrap = scene.querySelector('.card-tilt-wrap');
+        scene.addEventListener('mousemove', e => {
+          const rect = scene.getBoundingClientRect();
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
+          const rotateY = (x - 0.5) * 14;
+          const rotateX = (0.5 - y) * 12;
+          tiltWrap.style.transform = `rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg)`;
+          scene.style.setProperty('--mx', (x * 100).toFixed(1) + '%');
+          scene.style.setProperty('--my', (y * 100).toFixed(1) + '%');
+        });
+        scene.addEventListener('mouseleave', () => {
+          tiltWrap.style.transform = 'rotateX(0deg) rotateY(0deg)';
+        });
+        scene.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            flipSingle(scene.id);
+          }
+        });
+      });
+    }
+
+    // ===== Plan A Macro Cross-Section Toggle (Edge Painting vs 3-Layer Sandwich) =====
+    function setPlanAMacro(mode) {
+      planAMacroMode = mode;
+      document.getElementById('macroEdgeBtn').classList.toggle('active', mode === 'edge');
+      document.getElementById('macroCoreBtn').classList.toggle('active', mode === 'core');
+
+      const box = document.getElementById('planAMacroView');
+      if (mode === 'edge') {
+        box.innerHTML = `
+          <div class="slab-visual">
+            <div class="slab-stack">
+              <div class="slab-layer slab-white">
+                <span>表层 300g 进口荷兰白卡（洁白细腻）</span>
+                <span style="font-family:var(--font-mono);color:var(--ink-muted);">0.39mm</span>
+              </div>
+              <div class="slab-layer slab-glue">
+                <span>环保平压对裱层（防潮不开胶）</span>
+                <span style="font-family:var(--font-mono);">0.04mm</span>
+              </div>
+              <div class="slab-layer slab-white">
+                <span>底层 300g 进口荷兰白卡（挺度拉满）</span>
+                <span style="font-family:var(--font-mono);color:var(--ink-muted);">0.39mm</span>
+              </div>
+            </div>
+            <div class="edge-paint-strip edge-mint">薄荷绿 #54BDA4</div>
+          </div>
+          <div class="deck-preview">
+            <div class="deck-bars" aria-hidden="true">
+              <div class="deck-bar-mint"></div>
+              <div class="deck-bar-mint"></div>
+              <div class="deck-bar-mint"></div>
+              <div class="deck-bar-mint"></div>
+              <div class="deck-bar-mint"></div>
+            </div>
+            <div class="deck-caption">
+              <strong>专色刷边版（推荐）：</strong>侧面手工滚涂浓稠 <strong>薄荷绿 #54BDA4</strong>（Pantone 3268U），整盒叠放呈清冽薄荷绿光带，需确认印厂刀口平整防渗墨。
+            </div>
+          </div>
+        `;
+      } else {
+        box.innerHTML = `
+          <div class="slab-visual">
+            <div class="slab-stack">
+              <div class="slab-layer slab-white">
+                <span>表层 250g 进口荷兰白卡</span>
+                <span style="font-family:var(--font-mono);color:var(--ink-muted);">0.30mm</span>
+              </div>
+              <div class="slab-layer slab-mint-core">
+                <span>夹层：薄荷绿 #54BDA4 原浆特种纸芯（永不渗墨！）</span>
+                <span style="font-family:var(--font-mono);">0.26mm</span>
+              </div>
+              <div class="slab-layer slab-white">
+                <span>底层 250g 进口荷兰白卡</span>
+                <span style="font-family:var(--font-mono);color:var(--ink-muted);">0.30mm</span>
+              </div>
+            </div>
+            <div class="edge-paint-strip edge-mint">天然夹心线</div>
+          </div>
+          <div class="deck-preview">
+            <div class="deck-bars" aria-hidden="true">
+              <div class="deck-bar-mint" style="height:2px;margin:1px 0;background:#54BDA4;border-top:2px solid #FFF;border-bottom:2px solid #FFF;"></div>
+              <div class="deck-bar-mint" style="height:2px;margin:1px 0;background:#54BDA4;border-top:2px solid #FFF;border-bottom:2px solid #FFF;"></div>
+              <div class="deck-bar-mint" style="height:2px;margin:1px 0;background:#54BDA4;border-top:2px solid #FFF;border-bottom:2px solid #FFF;"></div>
+              <div class="deck-bar-mint" style="height:2px;margin:1px 0;background:#54BDA4;border-top:2px solid #FFF;border-bottom:2px solid #FFF;"></div>
+            </div>
+            <div class="deck-caption">
+              <strong>三层夹心升级版（零渗墨终极解法）：</strong>以原浆薄荷绿特种纸做中芯，裁切后侧面天然呈现“白—薄荷绿—白”三明治精致细线，<strong>100% 杜绝油墨渗透脏框</strong>。
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    // ===== Render 6-Point Print Pitfalls Checklist =====
+    function renderPitfalls() {
+      const grid = document.getElementById('pitfallGrid');
+      grid.innerHTML = PITFALLS.map((p, i) => {
+        const isChecked = checkedPitfalls.has(i);
+        return `
+          <button type="button" class="pitfall-item ${isChecked ? 'checked' : ''}" onclick="togglePitfall(${i})" aria-pressed="${isChecked}">
+            <span class="pitfall-check">✓</span>
+            <div>
+              <div class="pitfall-title">${p.title}</div>
+              <div class="pitfall-desc">${p.desc}</div>
+            </div>
+          </button>
+        `;
+      }).join('');
+      document.getElementById('checklistProgress').textContent = `已核对 ${checkedPitfalls.size} / ${PITFALLS.length} 项`;
+    }
+
+    function togglePitfall(idx) {
+      if (checkedPitfalls.has(idx)) checkedPitfalls.delete(idx);
+      else checkedPitfalls.add(idx);
+      renderPitfalls();
+    }
+
+    // ===== Init =====
+    renderTaglines();
+    selectMemberPreset(1);
+    setPlanAMacro('edge');
+    renderPitfalls();
+    initCardTilt();
+  </script>
+</body>
+</html>

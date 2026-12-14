@@ -1,0 +1,240 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <!-- ======================================================================
+       1. Core Bilingual Homepages (CN Primary + EN Global)
+       ====================================================================== -->
+  <url>
+    <loc>https://flowfieldglobal.com/</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- ======================================================================
+       2. High-Intent Commercial SEO Solution Pages (BoFu Landing Pages)
+       ====================================================================== -->
+  <url>
+    <loc>https://flowfieldglobal.com/solutions/tiktok-shop-500-videos</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/tiktok-shop-500-videos" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/tiktok-shop-500-videos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/tiktok-shop-500-videos" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/solutions/tiktok-shop-500-videos</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/tiktok-shop-500-videos" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/tiktok-shop-500-videos" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/tiktok-shop-500-videos" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/solutions/amazon-shoppable-video-scale</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/amazon-shoppable-video-scale" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/amazon-shoppable-video-scale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/amazon-shoppable-video-scale" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/solutions/amazon-shoppable-video-scale</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/amazon-shoppable-video-scale" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/amazon-shoppable-video-scale" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/amazon-shoppable-video-scale" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/solutions/dtc-meta-creative-testing</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/dtc-meta-creative-testing" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/dtc-meta-creative-testing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/dtc-meta-creative-testing" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/solutions/dtc-meta-creative-testing</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/dtc-meta-creative-testing" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/dtc-meta-creative-testing" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/dtc-meta-creative-testing" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/solutions/us-eu-compliance-review</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/us-eu-compliance-review" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/us-eu-compliance-review" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/us-eu-compliance-review" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/solutions/us-eu-compliance-review</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/solutions/us-eu-compliance-review" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/solutions/us-eu-compliance-review" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/solutions/us-eu-compliance-review" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+
+  <!-- ======================================================================
+       3. Comparison & Core Methodology Pages (High AI Citation Potential)
+       ====================================================================== -->
+  <url>
+    <loc>https://flowfieldglobal.com/compare/ai-batch-vs-traditional-shoot</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/compare/ai-batch-vs-traditional-shoot" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/compare/ai-batch-vs-traditional-shoot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/compare/ai-batch-vs-traditional-shoot" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/compare/ai-batch-vs-traditional-shoot</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/compare/ai-batch-vs-traditional-shoot" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/compare/ai-batch-vs-traditional-shoot" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/compare/ai-batch-vs-traditional-shoot" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/methodology/500-video-matrix</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/methodology/500-video-matrix" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/methodology/500-video-matrix" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/methodology/500-video-matrix" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/en/methodology/500-video-matrix</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/methodology/500-video-matrix" />
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/methodology/500-video-matrix" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/methodology/500-video-matrix" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+
+  <!-- ======================================================================
+       4. Desensitized Cross-Category Case Studies (Long-Tail Vertical SEO)
+       ====================================================================== -->
+  <url>
+    <loc>https://flowfieldglobal.com/cases/menswear-500</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/cases/menswear-500" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/cases/menswear-500" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/cases/menswear-500" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/cases/water-vapor-fireplace</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/cases/water-vapor-fireplace" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/cases/water-vapor-fireplace" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/cases/water-vapor-fireplace" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/cases/german-linen-curtains</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/cases/german-linen-curtains" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/cases/german-linen-curtains" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/cases/german-linen-curtains" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/cases/pet-care-matrix</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/cases/pet-care-matrix" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/cases/pet-care-matrix" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/cases/pet-care-matrix" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/cases/compression-socks</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/cases/compression-socks" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/cases/compression-socks" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/cases/compression-socks" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <!-- ======================================================================
+       5. GEO Deep Insights, Whitepapers & Team E-E-A-T Authority Pages
+       ====================================================================== -->
+  <url>
+    <loc>https://flowfieldglobal.com/insights/us-eu-tiktok-aigc-compliance-guide</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/insights/us-eu-tiktok-aigc-compliance-guide" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/insights/us-eu-tiktok-aigc-compliance-guide" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/insights/us-eu-tiktok-aigc-compliance-guide" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/insights/low-follower-koc-video-framework</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/insights/low-follower-koc-video-framework" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/insights/low-follower-koc-video-framework" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/insights/low-follower-koc-video-framework" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://flowfieldglobal.com/about/team</loc>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://flowfieldglobal.com/about/team" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://flowfieldglobal.com/en/about/team" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://flowfieldglobal.com/en/about/team" />
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+
+</urlset>

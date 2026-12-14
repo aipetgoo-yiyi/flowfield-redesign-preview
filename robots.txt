@@ -1,0 +1,110 @@
+# Flowfield 流域科技 (https://flowfieldglobal.com/) — 2026 GEO & SEO Robots Policy
+# Strategy: Visibility-First for Traditional Search Engines & Major AI Search / LLM Crawlers
+# AI Context Files:
+#   - https://flowfieldglobal.com/llms.txt
+#   - https://flowfieldglobal.com/llms-full.txt
+
+# ----------------------------------------------------------------------------
+# 1. Default Rule for All Standard Web Crawlers
+# ----------------------------------------------------------------------------
+User-agent: *
+Allow: /
+Allow: /llms.txt
+Allow: /llms-full.txt
+Disallow: /api/
+Disallow: /admin/
+Disallow: /private/
+Disallow: /internal/
+Disallow: /tmp/
+Disallow: /drafts/
+
+# ----------------------------------------------------------------------------
+# 2. Traditional Global & Chinese Search Engines (Explicit Allow)
+# ----------------------------------------------------------------------------
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Video
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: Sogou web spider
+Allow: /
+
+User-agent: YisouSpider
+Allow: /
+
+User-agent: 360Spider
+Allow: /
+
+# ----------------------------------------------------------------------------
+# 3. AI Search Indexers & Live User-Action Fetchers (Critical for GEO Citations)
+# ----------------------------------------------------------------------------
+# OpenAI ChatGPT Search & Live Retrieval
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+# Perplexity AI Search & Live Retrieval
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+# Anthropic Claude Search & Live Retrieval
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+# ----------------------------------------------------------------------------
+# 4. Foundation Model & Ecosystem Crawlers (Brand Entity Memory Visibility)
+# ----------------------------------------------------------------------------
+# OpenAI Model Training
+User-agent: GPTBot
+Allow: /
+
+# Anthropic Model Training
+User-agent: ClaudeBot
+Allow: /
+
+# Google Gemini / Vertex AI Control Token
+User-agent: Google-Extended
+Allow: /
+
+# ByteDance / Doubao (豆包) Ecosystem
+User-agent: Bytespider
+Allow: /
+
+# DeepSeek Ecosystem
+User-agent: DeepSeek
+Allow: /
+
+# Apple Intelligence Control Token
+User-agent: Applebot-Extended
+Allow: /
+
+# Meta AI
+User-agent: Meta-ExternalAgent
+Allow: /
+
+# Amazon Alexa / Rufus / AI Shopping Ecosystem
+User-agent: Amazonbot
+Allow: /
+
+# ----------------------------------------------------------------------------
+# 5. Sitemap Discovery
+# ----------------------------------------------------------------------------
+Sitemap: https://flowfieldglobal.com/sitemap.xml

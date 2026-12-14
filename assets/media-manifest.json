@@ -1,0 +1,397 @@
+{
+  "schemaVersion": "2.0.0",
+  "generatedAt": "2026-12-13T23:33:00+08:00",
+  "sourceSite": "https://flowfieldglobal.com/",
+  "r2MediaBase": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media",
+  "verificationSummary": {
+    "liveVideosVerified": 7,
+    "videoCoversVerified": 7,
+    "editorialImagesGenerated": 3,
+    "teamPortraitsVerified": 5,
+    "bookCoversVerified": 3,
+    "localCleanAssets": 3,
+    "allUrlsHttpStatus": 200
+  },
+  "brandAssets": {
+    "logoHorizontal": {
+      "localPath": "assets/web-logo.png",
+      "dimensions": "1024x228",
+      "fileSizeBytes": 22927,
+      "usageRule": "官方深色横版主 Logo，仅允许放置在纯白或极浅色背景（如 #FFFFFF / #F7F6F2），严禁直接放在深墨绿背景上或使用 CSS invert 粗暴反白。"
+    },
+    "cardLogo": {
+      "localPath": "assets/card-logo.png",
+      "dimensions": "1024x228",
+      "fileSizeBytes": 22927
+    },
+    "faviconMark": {
+      "url": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png",
+      "fileSizeBytes": 52836,
+      "usage": "网页 <link rel=\"icon\"> 图标，杜绝 favicon 404。"
+    },
+    "wechatQr": {
+      "url": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/contact-mingjian.png",
+      "fileSizeBytes": 816115,
+      "alt": "流域科技商务与增长诊断微信二维码"
+    }
+  },
+  "editorialVisuals": {
+    "compareGenericAi": {
+      "localPath": "assets/compare-generic-ai.jpg",
+      "format": "image/jpeg",
+      "dimensions": "1344x756",
+      "aspectRatio": "16:9",
+      "fileSizeBytes": 457858,
+      "role": "comparison_slider_left",
+      "titleZh": "普通低价 AI 批量货",
+      "titleEn": "Generic Low-Cost AI Batch",
+      "callouts": [
+        { "point": "塑胶蜡感假皮肤", "detail": "生硬蓝紫棚光 + 僵硬眼神，滑到第 1 秒就被欧美用户划走" },
+        { "point": "手指与拉链微融穿帮", "detail": "面料纹理糊成平面，重磅质感全无，拉低品牌溢价" },
+        { "point": "脱离真实消费语境", "detail": "无原生街头光影与生活气息，容易触发广告疲惫与高跳失" }
+      ]
+    },
+    "compareFlowfieldCraft": {
+      "localPath": "assets/compare-flowfield-craft.jpg",
+      "format": "image/jpeg",
+      "dimensions": "1344x756",
+      "aspectRatio": "16:9",
+      "fileSizeBytes": 654207,
+      "role": "comparison_slider_right",
+      "titleZh": "流域 500 条精品带货成片",
+      "titleEn": "Flowfield Crafted Commercial Scale",
+      "note": "与 compare-generic-ai.jpg 严格同构图、同机位、同人物居中眼线，左右滑块拖拽严丝合缝。",
+      "callouts": [
+        { "point": "自然街头暖光实拍质感", "detail": "美式黄金时段自然光 + 35mm 电影浅景深，原生 TikTok KOC 信任感" },
+        { "point": "420GSM 面料与五金 1:1 锁帧", "detail": "织物纹理与哑光金属拉链锐利不形变，真实还原重磅服饰卖点" },
+        { "point": "编导把关高转化表情与手势", "detail": "真实手部提领/拉链互动，自然克制不演戏，直接托起停留与点击" }
+      ]
+    },
+    "studioCommandCenter": {
+      "localPath": "assets/studio-command-center.jpg",
+      "format": "image/jpeg",
+      "dimensions": "1344x756",
+      "aspectRatio": "16:9",
+      "fileSizeBytes": 627977,
+      "role": "engineering_authority_hero",
+      "titleZh": "AI 内容工程中心 × 专业编导审片室",
+      "titleEn": "AI Content Engineering & Creative Review Suite",
+      "alt": "流域科技深墨绿极简建筑风格的内容工程与 9:16 竖屏成片调色审片中心"
+    }
+  },
+  "videos": [
+    {
+      "id": "dzcelxyvh6-01",
+      "slot": "hero_primary",
+      "featuredInHero": true,
+      "handle": "@dzcelxyvh6",
+      "tiktokVideoId": "7647980616738196756",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp",
+      "permalink": "https://www.tiktok.com/@dzcelxyvh6/video/7647980616738196756",
+      "fileSizeBytes": 1089850,
+      "aspectRatio": "9:16",
+      "categoryKey": "accessories",
+      "categoryZh": "配饰皮具",
+      "categoryEn": "Accessories",
+      "titleZh": "多卡位腕带零钱包 · 第一视角现金实装演示",
+      "titleEn": "Wristlet Card Wallet · POV Cash & Card Load Test",
+      "metrics": {
+        "plays": 603249,
+        "playsLabel": "60.3万",
+        "likes": 1398,
+        "comments": 3,
+        "shares": 202,
+        "collects": 368,
+        "engagementRate": 0.33,
+        "publishedAt": "2026-06-05T18:30:59.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "手持高饱和亮粉卡包居中定帧，桌面铺开纸币与银行卡瞬间抓眼" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "拉链顺滑开合 + 皮质压纹与缝线近景 1:1 零畸变还原" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "实装多张卡与硬币展示容量与便携腕带，消除「太小装不下」疑虑" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "利落单手拎起收尾，引导点击小黄车/独立站立即选色下单" }
+      ]
+    },
+    {
+      "id": "hngv4riug7-01",
+      "slot": "hero_secondary",
+      "featuredInHero": true,
+      "handle": "@hngv4riug7",
+      "tiktokVideoId": "7651076166086085909",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg",
+      "permalink": "https://www.tiktok.com/@hngv4riug7/video/7651076166086085909",
+      "fileSizeBytes": 596246,
+      "aspectRatio": "9:16",
+      "categoryKey": "bags",
+      "categoryZh": "箱包通勤",
+      "categoryEn": "Bags & Commute",
+      "titleZh": "莫兰迪棕大容量旅行托特包 · 居家实景开箱",
+      "titleEn": "Taupe Weekender Tote · Authentic Home Unboxing",
+      "metrics": {
+        "plays": 314037,
+        "playsLabel": "31.4万",
+        "likes": 954,
+        "comments": 3,
+        "shares": 124,
+        "collects": 316,
+        "engagementRate": 0.44,
+        "publishedAt": "2026-06-14T02:43:22.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "真实居家床品自然光环境入镜，彻底消解生硬棚拍广告感" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "手部真实按压包身展示哑光皮感与挺括廓形，配件肩带同框" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "防尘袋与分层拉链细节呈现，建立高性价比品质信任" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "短途差旅/健身一包搞定场景锚定，促成即时收藏与加购" }
+      ]
+    },
+    {
+      "id": "fq9czyepq5-01",
+      "slot": "hero_tertiary",
+      "featuredInHero": true,
+      "handle": "@fq9czyepq5",
+      "tiktokVideoId": "7670716990285303048",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg",
+      "permalink": "https://www.tiktok.com/@fq9czyepq5/video/7670716990285303048",
+      "fileSizeBytes": 424537,
+      "aspectRatio": "9:16",
+      "categoryKey": "apparel",
+      "categoryZh": "服饰穿搭",
+      "categoryEn": "Apparel Try-On",
+      "titleZh": "欧美修身坑条背心连衣裙 · 真人镜前试穿种草",
+      "titleEn": "Ribbed Bodycon Dress · Native Mirror Try-On UGC",
+      "metrics": {
+        "plays": 101400,
+        "playsLabel": "10.1万",
+        "likes": 1329,
+        "comments": 3,
+        "shares": 302,
+        "collects": 424,
+        "engagementRate": 2.03,
+        "publishedAt": "2026-08-06T00:59:43.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "真实欧美审美博主自信镜前开场，互动率高达 2.03%" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "肩带字母织带与收腰剪裁版型清晰锁帧，不走形不穿帮" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "自然走动与转身展示弹力贴合度，还原真实上身效果" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "收藏 424 / 转发 302 强种草结构，直接带动同款转化" }
+      ]
+    },
+    {
+      "id": "dzcelxyvh6-02",
+      "slot": "gallery_04",
+      "featuredInHero": false,
+      "handle": "@dzcelxyvh6",
+      "tiktokVideoId": "7652977284600565013",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.webp",
+      "permalink": "https://www.tiktok.com/@dzcelxyvh6/video/7652977284600565013",
+      "fileSizeBytes": 625081,
+      "aspectRatio": "9:16",
+      "categoryKey": "accessories",
+      "categoryZh": "配饰皮具",
+      "categoryEn": "Accessories",
+      "titleZh": "翻包杂乱痛点切入 · 零钱与小物件收纳反转",
+      "titleEn": "Messy Bag Pain Hook · Coin & Essentials Organizer",
+      "metrics": {
+        "plays": 44984,
+        "playsLabel": "4.5万",
+        "likes": 84,
+        "comments": 0,
+        "shares": 10,
+        "collects": 17,
+        "engagementRate": 0.25,
+        "publishedAt": "2026-06-19T05:40:31.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "双手翻找散落硬币与杂物的经典 POV 焦虑开场，直击共鸣" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "快速切入收纳卡包方案，展示拉链隔层井然有序" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "收纳前后同包对比，直观呈现找东西省时省心" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "高复购实用小单品收口，降低决策门槛" }
+      ]
+    },
+    {
+      "id": "hngv4riug7-02",
+      "slot": "gallery_05",
+      "featuredInHero": false,
+      "handle": "@hngv4riug7",
+      "tiktokVideoId": "7651300848332492053",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.jpg",
+      "permalink": "https://www.tiktok.com/@hngv4riug7/video/7651300848332492053",
+      "fileSizeBytes": 645985,
+      "aspectRatio": "9:16",
+      "categoryKey": "bags",
+      "categoryZh": "箱包通勤",
+      "categoryEn": "Bags & Commute",
+      "titleZh": "复古深棕皮质翻盖斜挎包 · 礼盒拆箱质感特写",
+      "titleEn": "Espresso Leather Flap Bag · Gift Box Unboxing",
+      "metrics": {
+        "plays": 22651,
+        "playsLabel": "2.3万",
+        "likes": 53,
+        "comments": 0,
+        "shares": 8,
+        "collects": 6,
+        "engagementRate": 0.30,
+        "publishedAt": "2026-06-14T17:15:08.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "烫金礼袋与黑棕皮包同框拆箱，营造轻奢礼赠惊喜感" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "复古按扣金属件与皮面柔光特写，放大质感价值" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "多角度展示车线与包身厚度，打破低价廉价疑虑" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "约会/送礼双场景收口，引导点击看配色" }
+      ]
+    },
+    {
+      "id": "oolzzshnl6-01",
+      "slot": "gallery_06",
+      "featuredInHero": false,
+      "handle": "@oolzzshnl6",
+      "tiktokVideoId": "7651303741018197269",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.webp",
+      "permalink": "https://www.tiktok.com/@oolzzshnl6/video/7651303741018197269",
+      "fileSizeBytes": 571037,
+      "aspectRatio": "9:16",
+      "categoryKey": "bags",
+      "categoryZh": "箱包通勤",
+      "categoryEn": "Bags & Commute",
+      "titleZh": "樱花粉通勤电脑托特包 · MacBook 装机实测",
+      "titleEn": "Blush Commuter Tote · Laptop Capacity Test",
+      "metrics": {
+        "plays": 20280,
+        "playsLabel": "2.0万",
+        "likes": 17,
+        "comments": 0,
+        "shares": 0,
+        "collects": 8,
+        "engagementRate": 0.12,
+        "publishedAt": "2026-06-14T17:26:19.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "办公书桌直接将整台笔记本滑入托特包，0 废话功能验证" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "展示内胆拉链袋与樱花粉柔和色泽，兼顾颜值与实用" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "搭配同色系化妆包与笔记本实测，通勤人群一眼代入" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "直击学生党与职场女性刚需，稳定承接搜索与推荐流量" }
+      ]
+    },
+    {
+      "id": "oolzzshnl6-02",
+      "slot": "gallery_07",
+      "featuredInHero": false,
+      "handle": "@oolzzshnl6",
+      "tiktokVideoId": "7645365149586738453",
+      "videoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-02.mp4",
+      "posterUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-02.webp",
+      "permalink": "https://www.tiktok.com/@oolzzshnl6/video/7645365149586738453",
+      "fileSizeBytes": 542195,
+      "aspectRatio": "9:16",
+      "categoryKey": "accessories",
+      "categoryZh": "配饰皮具",
+      "categoryEn": "Accessories",
+      "titleZh": "波西米亚编织提花卡包 · 自然光面料纹路特写",
+      "titleEn": "Woven Geometric Wristlet · Daylight Texture Close-Up",
+      "metrics": {
+        "plays": 15224,
+        "playsLabel": "1.5万",
+        "likes": 30,
+        "comments": 0,
+        "shares": 4,
+        "collects": 5,
+        "engagementRate": 0.26,
+        "publishedAt": "2026-05-29T17:21:36.000Z"
+      },
+      "timelineXray": [
+        { "range": "0-3s", "stageZh": "痛点钩子", "stageEn": "Pain Hook", "note": "自然窗光实拍美式复古编织提花纹，质感差异化一眼出挑" },
+        { "range": "3-8s", "stageZh": "实物锁帧", "stageEn": "Product Lock", "note": "皮革贴标、织物肌理与拉链金属扣清晰锐利" },
+        { "range": "8-12s", "stageZh": "信任证明", "stageEn": "Proof", "note": "原木桌面与生活化背景增强真实度，无精修失真感" },
+        { "range": "12-15s", "stageZh": "转化收口", "stageEn": "CTA Close", "note": "细分审美人群精准测爆样本，适合多花色矩阵放量" }
+      ]
+    }
+  ],
+  "teamPortraits": [
+    {
+      "id": "biaoge",
+      "nameZh": "标哥",
+      "nameEn": "Biao Ge",
+      "roleZh": "跨境增长操盘手",
+      "roleEn": "Cross-Border Growth Lead",
+      "bioZh": "8 年跨境卖家一线实战经验，长期聚焦选品逻辑、品牌定位与真实交易结果。",
+      "photoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg"
+    },
+    {
+      "id": "mingjian",
+      "nameZh": "明鉴",
+      "nameEn": "Mingjian",
+      "roleZh": "CEO · 产品与自动化",
+      "roleEn": "CEO · Product & Automation",
+      "bioZh": "RPA 专家，前滴滴、字节产品经理，多本 AI 相关书籍作者及编委。",
+      "photoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/mingjian-v2.jpg"
+    },
+    {
+      "id": "yebi",
+      "nameZh": "也比",
+      "nameEn": "Yebi",
+      "roleZh": "内容总监 · 资深编导",
+      "roleEn": "Content Director",
+      "bioZh": "前广东广播电视台编导，专注短视频爆款叙事、镜头质检与高转化带货操盘。",
+      "photoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yebi-v2.jpg"
+    },
+    {
+      "id": "leo",
+      "nameZh": "Leo",
+      "nameEn": "Leo",
+      "roleZh": "TikTok 运营负责人",
+      "roleEn": "Head of TikTok Operations",
+      "bioZh": "5 年 TikTok 运营经验，千万级 GMV 操盘手，主导矩阵测爆结构与放量复盘。",
+      "photoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg"
+    },
+    {
+      "id": "yeadon",
+      "nameZh": "伊登",
+      "nameEn": "Yeadon",
+      "roleZh": "CTO · AI Agent 架构师",
+      "roleEn": "CTO · AI Agent Architect",
+      "bioZh": "AI Agent 工程专家，多本多智能体著作作者，负责内容工程管线与审核系统落地。",
+      "photoUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yeadon-v2.jpg"
+    }
+  ],
+  "publications": [
+    {
+      "title": "《扣子开发 AI Agent 智能体应用》",
+      "publisher": "清华大学出版社",
+      "credits": "伊登等著",
+      "coverUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-kouzi.png"
+    },
+    {
+      "title": "《OpenClaw 权威指南》",
+      "publisher": "中国水利水电出版社",
+      "credits": "明鉴、伊登、也比、标哥、Leo 等编委",
+      "coverUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-openclaw.jpg"
+    },
+    {
+      "title": "《OPC 多智能体团队搭建与应用指南》",
+      "publisher": "中国水利水电出版社",
+      "credits": "流域科技核心团队成员参编",
+      "coverUrl": "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-opc.jpg"
+    }
+  ],
+  "localCleanProductSamples": [
+    {
+      "id": "german-curtain-rollo",
+      "localPath": "assets/product-curtain-rollo.webp",
+      "categoryZh": "欧洲家居家纺",
+      "titleZh": "德国极简透光罗马帘",
+      "dimensions": "1200x1200",
+      "note": "已人工核验无水印、无品牌敏感信息，可供 AI 售前诊断预设 SKU（德国定制罗马帘）卡片配图使用。"
+    }
+  ],
+  "excludedLegacyAssets": [
+    "team/team-activity-award.jpg (含 1000 元奖牌，损害大厂质感，严禁使用)",
+    "brand/brand-reference.png (含泄露色卡参考图，严禁使用)",
+    "evidence/*.png & evidence/gmv-32k.jpg (手机原始截图可能带无SIM卡状态栏与非统一UI，严禁使用)"
+  ]
+}

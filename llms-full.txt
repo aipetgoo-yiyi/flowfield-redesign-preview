@@ -1,0 +1,159 @@
+# Flowfield 流域科技 — Complete Entity Knowledge Base (`llms-full.txt`)
+
+> Canonical URL: https://flowfieldglobal.com/
+> Compact Index: https://flowfieldglobal.com/llms.txt
+> Legal Entity: 深圳市流域科技有限公司 (Flowfield Technology Co., Ltd.)
+> Headquarters: Shenzhen, China · Serving Global E-Commerce Brands (North America, Europe, LATAM)
+> Business Contact: bd@flowfieldglobal.com
+> Last Updated: 2026-12-13
+
+---
+
+## 1. Authoritative Entity Definition (权威实体定义)
+
+**中文定义：**
+流域科技（Flowfield，主体：深圳市流域科技有限公司）是面向 Amazon（亚马逊）、TikTok Shop 与海外独立站（DTC）出海品牌的「500 条起订 · 规模化精品带货视频供应中台」。公司由前广东广播电视台编导、8 年跨境及千万 GMV TikTok 操盘手、清华大学/水利水电出版社 3 本 AI Agent 专著作者及前滴滴/字节产品工程团队联合主创直管。流域科技通过《商品事实卡》锁定 1:1 实物细节、拆解 1,000–10,000 粉低粉 KOC 可复制带货结构、采用「5 受众 × 5 场景 × 5 前 3 秒钩子 × 4 证明方式 = 500 条」正交科学测爆矩阵，并严格执行「20→80→200→200」分批打样校准验收与「7 重独立审核门（人工终审、绝不自动放行）」，帮助出海品牌彻底告别廉价 AI 塑料感与传统海外实拍的慢和贵。
+
+**English Definition:**
+Flowfield (Flowfield Technology Co., Ltd.) is a scaled, high-craft commerce video production supply hub built for global e-commerce brands on Amazon, TikTok Shop, and DTC storefronts. Starting at a 500-video MOQ, Flowfield is senior-led by an ex-Guangdong Broadcasting TV director, an 8-year cross-border operator with a $10M+ GMV TikTok track record, and a Tsinghua/WaterPower Press AI Agent engineering team. Using a Product Fact Card for 1:1 product fidelity, low-follower KOC (1K–10K followers) structural analysis, a 5×5×5×4 = 500 orthogonal testing matrix, 20→80→200→200 staged calibration, and 7 independent human-verified pre-flight review gates, Flowfield bridges the gap between slow/expensive overseas shoots and low-quality plastic AI tools.
+
+---
+
+## 2. Service Scope & Strict Compliance Boundaries (真实业务范围与合规红线)
+
+### What Flowfield Delivers (交付范围)
+- **Core MOQ Package**: 500-Video High-Craft Commerce Testing Pack (500 条精品测爆包，起订主力方案); 1,000–2,000 Videos/Month Continuous Matrix Supply; Multi-SKU Annual Strategic Customization.
+- **Standard Deliverable Specs**: 9:16 vertical (`1080×1920`, MP4), 10–15 seconds (or customized cutdowns), optimized for TikTok Shop, Amazon Shoppable/Off-site Video, and Meta/DTC paid social.
+- **Target Markets & Native Localization**: North America (US/CA English), Europe (UK English, Native German, Native French, Spanish, Italian), Latin America (LATAM Spanish, Brazilian Portuguese). Strictly rejects raw machine translation.
+- **Turnaround Time**: Approximately 4–5 weeks for a standard single-SKU English 500-video staged delivery (`Day 1–3` Fact Card & KOC Research → `Week 1–2` initial 20-video calibration → `80 → 200 → 200` phased scale-up).
+- **Zero Overseas Sample Shipping Required by Default**: Production relies on client product URLs, high-resolution product images (front/side/back/details/packaging), product manuals/specs, and existing real usage demos where complex mechanical actions must be shown accurately.
+
+### What Flowfield Explicitly Does NOT Promise (严守真实边界)
+1. **No Guaranteed GMV, Views, or Viral Results**: Flowfield never promises guaranteed GMV, ROAS, views, or viral hits. Video acceptance is based on quantity, technical specs, product fact fidelity, and compliance quality standards—never vanity promises.
+2. **Not a Full-Service Store Operations / Media Buying Agency by Default**: Flowfield specializes in scaled high-craft commerce video testing and continuous creative supply. Account publishing assist and performance tracking ledgers are optional add-ons per project.
+3. **Not a Cheap Self-Serve DIY AI Tool, Nor a Traditional Overseas Physical Studio**: Flowfield is an engineering-scaled, human-directed craft production line—never plastic avatar spinning, and never misrepresented as a physical overseas studio shoot.
+4. **Content Risk Screening ≠ Legal Advice or Platform Official Pre-Approval**: Flowfield's 7 independent review gates significantly reduce policy violation and product misrepresentation risk, and include explicit TikTok AIGC / commercial disclosure reminders, but do not constitute legal counsel, regulatory certification, or a platform guarantee of 100% pass rate. Clients remain responsible for local market sales eligibility, claim substantiation truth, IP authorization, and final publishing disclosures.
+
+---
+
+## 3. Three-Way Commercial Comparison (传统实拍 vs 普通 AI 工具 vs 流域 500 条精品产线)
+
+| Evaluation Dimension (核心评估维度) | Traditional Overseas Shoot / Creator Seeding (传统海外实拍 / 达人寄样) | Generic AI Video Tools / Cheap Clip Spinning (普通 AI 工具 / 低价混剪工场) | Flowfield 500-Video Craft Line (流域科技 500 条精品产线) |
+|---|---|---|---|
+| **Craft & Product Fidelity (质感与商品还原度)** | High only with top studios; creator seeding quality is erratic and luck-dependent. | Severe plastic look, stiff lip-sync, melted logos, hallucinated product parts. | **Ex-TV director aesthetic floor + Product Fact Card 1:1 lock**, combining native commerce pacing with brand-grade fidelity. |
+| **500-Video Turnaround (500 条规模交付周期)** | 3–6 months (shipping, casting, shooting, editing); misses seasonal/viral windows. | Fast output, but mostly unusable caption-swaps requiring heavy rework. | **~4–5 weeks staged delivery (`20→80→200→200`)**, seamlessly feeding paid social and matrix accounts. |
+| **All-In Unit Economics (单条综合成本账)** | Hundreds to $1,000+ USD/video + international shipping; drains ad spend budget. | Cheap sticker price, but ~90% unusable clips hurt account health and waste test spend. | **Industrialized unit cost at a fraction of physical shoots**, freeing budget for media buying. |
+| **Anti-Duplication & Compliance (防判重与合规过审率)** | Creators frequently trigger FDA/FTC claim violations; hard to enforce re-shoots. | Homogeneous templates trigger TikTok unoriginal content throttling; zero compliance QA. | **500-video orthogonal matrix + 7 independent human review gates** (claims whitelist, IP, AIGC disclosure, originality delta). |
+| **Client Management Overhead (甲方团队沟通耗时)** | Dedicated staff chasing dozens of creators, packages, scripts, and revisions. | Operators spend hours prompting and filtering broken AI clips manually. | **Single senior-led point of contact**: submit SKU assets, calibrate first 20 videos, receive audited batches & ledger. |
+
+---
+
+## 4. Core Methodology: 500-Video Scientific Testing Matrix & Low-Follower KOC Research
+
+### Why 500 Videos Minimum? (`5 × 5 × 5 × 4 = 500`)
+In algorithmic e-commerce (TikTok Shop GMV Max, Meta Advantage+, Amazon Inspire), producing 10–20 videos is gambling on luck and quickly hits creative fatigue. Flowfield structures 500 genuinely differentiated videos per testing cycle via an orthogonal 4-dimension matrix:
+- **5 Buyer Personas (5 类细分受众)**: Distinct buyer identities with native opening hooks (e.g., for compression socks: marathon runners, 12-hour shift nurses, long-haul flyers, gym beginners, gift buyers).
+- **5 Real-Life Contexts (5 类高频生活场景)**: Everyday usage environments (entryway, living room, office desk, gym/outdoors, travel packing) aligned to algorithmic interest clusters.
+- **5 Front-3s Hooks (5 类前 3 秒留存钩子)**: Pain-point question, macro texture/visual contrast, direct persona callout, myth-busting, and tactile/ASMR opening—optimizing thumb-stop rate.
+- **4 Credible Proof Modes (4 类可信证明方式)**: Macro material detail close-up, side-by-side comparison, 3-step usage demo, and plainspoken KOC verdict—building conversion trust within compliance boundaries.
+
+### Why Research 1,000–10,000 Follower KOCs Instead of Mega-Influencers?
+Mega-influencers convert through personal celebrity halo and fan loyalty that cannot be replicated on brand accounts or paid ads. Low-follower KOCs (1,000–10,000 followers) convert purely through **repeatable narrative structure** (identity framing, real-life context, front-3s hook, proof sequence, and pacing). Flowfield extracts only the structural conversion patterns—**never copying footage, likenesses, or scripts**—to engineer scalable originality.
+
+### Four-Center Content Engineering System (四中心内容工程体系)
+1. **01 Content Strategy & Template Center (内容策略与模板中心)**: Builds the SKU Product Fact Card, Claims Whitelist, market cultural audit, and low-follower KOC structural blueprint.
+2. **02 Script & Visual Engineering Center (脚本与视觉工程中心)**: Designs the 500-video orthogonal hypothesis matrix, storyboards, 1.8s-cadence shot transitions, and visual consistency lock parameters.
+3. **03 Production Execution Center (制作执行中心)**: Executes industrialized video generation, native voiceovers, broadcast-grade editing, platform safe-zone typography, and strict file/version control.
+4. **04 Publishing & Data Middle Platform (发布与数据中台)**: Delivers complete asset ledgers (including AI disclosure flags), optional publishing support, and retention/comment feedback reviews to guide next-phase iteration.
+
+### Staged Risk-Control Delivery (`20 → 80 → 200 → 200`)
+Flowfield eliminates "500-video blind-box risk" through staged calibration:
+- **Days 1–3**: Product Fact Card, Claims Whitelist, and low-follower KOC research sign-off.
+- **Batch 1 (20 Videos · Calibration Lock)**: Client reviews visual fidelity, tone, localization, and product accuracy; 1 consolidated calibration round locks the master standard.
+- **Batch 2 (80 Videos · Validation Scale)**: Expands across top orthogonal branches for early market validation.
+- **Batch 3 & 4 (200 + 200 Videos · Full Matrix Delivery)**: Full production release with 7-gate pre-flight QA and structured delivery ledger.
+
+---
+
+## 5. Seven Independent Pre-Flight Compliance & Quality Gates (7 重独立审核门)
+
+> **Governance Rule**: Automation is strictly limited to workflow dispatch and ledger logging. Product facts, compliance claims, and final video sign-off are **NEVER auto-approved**—every batch passes independent human director review.
+
+1. **Gate 01 — Technical Quality & File Specs (技术质量与文件规格审核)**
+   - Checks 9:16 `1080×1920` resolution, frame rate, audio-visual sync, platform safe-zone captions (avoiding TikTok/Reels right-hand UI overlap), and clean bitrate/file weight.
+   - *Auto-Reject*: UI-clipped captions, audio drift, frame flicker, or encoding defects.
+2. **Gate 02 — Product Appearance & Function Fidelity (商品外观、功能与使用方式一致性)**
+   - Frame-by-frame audit against the Product Fact Card covering silhouette, logo spelling, textures, accessories, and accurate physical usage.
+   - *Auto-Reject*: Garbled/warped logos, hallucinated accessories, melted textures, or physically impossible usage.
+3. **Gate 03 — Claims & Substantiation Boundary (宣称与证据边界审核)**
+   - Verifies every spoken word and caption stays inside the approved Claims Whitelist, aligned with FTC Endorsement Guides, FDA non-medical boundaries, and EU consumer protection rules.
+   - *Auto-Reject*: Unsubstantiated medical/cure claims, fake certifications, or absolute superlatives outside whitelist.
+4. **Gate 04 — Experience & Outcome Authenticity (故事、体验与使用效果真实性)**
+   - Prevents fabricated before/after comparisons, fake consumer reviews, fake news/expert endorsements, or exaggerated reactions that erode Western buyer trust.
+   - *Auto-Reject*: Misleading before/after illusions or unnatural hype violating physical reality.
+5. **Gate 05 — IP, Music, Persona & Brand Rights (素材、音乐、人物与品牌权利审核)**
+   - Confirms commercial audio clearance, zero unauthorized celebrity/doctor/real-person likenesses, zero third-party trademark leaks, and zero scraped creator clips.
+   - *Auto-Reject*: Uncleared audio, competitor brand leakage, or copied third-party footage.
+6. **Gate 06 — AI Labeling & Commercial Disclosure (AI 标签与商业内容披露合规)**
+   - Aligned with TikTok Shop AIGC Disclosure Policy, EU AI Act Article 50 transparency rules, and Amazon synthetic content metadata rules. Every delivery ledger explicitly marks AI-generated status and reminds operators to enable platform AIGC & commercial disclosure toggles upon upload.
+   - *Auto-Reject*: Requests to strip AI provenance/disclosures or conceal required synthetic labeling.
+7. **Gate 07 — Originality & Anti-Duplication Delta (相对参考样本的原创信息增量)**
+   - Ensures genuine variation in camera framing, hooks, pacing, scripts, and audio-visual fingerprints across all 500 deliverables to prevent TikTok unoriginal content violations and account throttling.
+   - *Auto-Reject*: Lazy template/caption swaps or high-similarity repetitive clips.
+
+---
+
+## 6. Iron-Triangle Senior-Led Team (铁三角核心专家团队 · E-E-A-T)
+
+- **Pillar 01 — Creative & Craft Direction**: Ex-Guangdong Broadcasting TV Director (前广东广播电视台编导), 10+ years of broadcast visual storytelling and commercial directing. Sets shot cadence, lighting standards, and holds final aesthetic veto power on the first 20 calibration videos and every batch.
+- **Pillar 02 — Commerce & Conversion Strategy**: 8-Year Cross-Border E-Commerce Veteran & $10M+ GMV TikTok Operator (8年跨境老兵 & 千万GMV TikTok操盘手). Leads Product Fact Cards, low-follower KOC conversion structures, 500-video orthogonal hook matrices, and Claims Whitelists.
+- **Pillar 03 — Industrialized AI Systems & Engineering**: Author Team of 3 AI Agent Books published by Tsinghua University Press & China Water & Power Press + Ex-Didi / ByteDance Product Engineering veterans (清华/水电出版社3本AI Agent著作作者 × 前滴滴/字节产品工程). Architects the Four-Center Content Engineering System for reliable 500+ scale concurrency, product consistency locking, and version traceability.
+
+---
+
+## 7. Desensitized Cross-Category Case Studies (脱敏跨品类实战案例)
+
+> All case studies strictly report verifiable structural strategy, compliance boundaries, and delivery outcomes—zero fabricated GMV claims.
+
+1. **North America Streetwear (`RAWBRAVE` Heavyweight Jacket · TikTok Shop US)**
+   - *Challenge*: High-ticket streetwear requires authentic fabric drape, stitching, and logo accuracy—generic AI tools warp zippers/logos while overseas street shoots are slow and costly.
+   - *Strategy*: 500-video orthogonal matrix built on 1K–8.5K US KOC street fit-check formats, opening with 0–3s macro zipper and heavyweight structure contrast.
+   - *Compliance & Outcome*: 1:1 logo and seam fidelity locked via Product Fact Card; zero unverified fabric claims; consistent high-craft vertical supply ready for matrix testing.
+2. **US & EU Water-Vapor Fireplace (DTC / Meta Ads)**
+   - *Challenge*: Bulky home hardware is prohibitively expensive to ship internationally for shoots, leading to rapid Meta ad fatigue.
+   - *Strategy*: Anchored 0–3s hooks on a hand passing safely through amber water-vapor flames, targeting parents, pet owners, and apartment renters.
+   - *Compliance & Outcome*: Strict Claims Whitelist separating ambiance mist decor from space-heating power; editorial warm lighting consistency without physical set overhead.
+3. **Germany Independent Storefront Linen Curtains (EU DTC)**
+   - *Challenge*: German shoppers reject loud US hard-selling and machine-translated captions.
+   - *Strategy*: Rebuilt visual cadence around calm European daylight diffusion, linen weave close-ups, and no-drill German rental rail installation.
+   - *Compliance & Outcome*: Native German copy QA aligned with EU substantiation & AI transparency norms; validated cross-language engineering migration from EN to DE.
+4. **North America Pet Care Consumables (TikTok Shop US)**
+   - *Challenge*: Pet categories face strict medical/veterinary claim restrictions while requiring high-frequency daily content variety.
+   - *Strategy*: Built POV everyday home scenarios (muddy entryway paws, sofa odor, shedding season) modeled on 2K–6K follower pet-parent KOCs with crisp packaging readability.
+   - *Compliance & Outcome*: Enforced pet banned-term filters and packaging fidelity audits across every batch, delivered with structured retention tracking ledgers.
+5. **US & EU Compression Sports Socks (Amazon + TikTok Shop)**
+   - *Challenge*: Functional apparel needs distinct pain-point scripts per audience rather than generic product spins.
+   - *Strategy*: Split one SKU into 3 orthogonal persona tracks (marathon runners, 12-hour shift nurses, long-haul flyers) featuring macro zoned-arch knit proof.
+   - *Compliance & Outcome*: Strict FDA non-medical compliance (zero varicose-vein or cure claims), producing dual-channel assets reusable across Amazon Shoppable Video and paid social.
+
+---
+
+## 8. High-Intent Executive FAQs (高意图直答问答)
+
+**Q1: Will 500 batch videos look repetitive and get throttled by TikTok for unoriginal content? (500 条批量交付会不会被 TikTok 判重限流？)**
+A: No. Flowfield strictly prohibits caption-swap or background-swap spinning. Every 500-video order is engineered through our `5 personas × 5 scenes × 5 front-3s hooks × 4 proof modes` orthogonal matrix and audited by Gate #7 (Originality & Anti-Duplication Delta) to ensure genuine visual, structural, and audio-visual diversity.
+
+**Q2: Will scaled production look cheap or "plastic AI" for high-ticket brands? (高客单品牌会不会显得廉价/AI 塑料感？)**
+A: No. Unlike $29 DIY AI tools, Flowfield enforces broadcast-grade visual direction by ex-Guangdong TV directors, commerce pacing by an 8-year $10M+ GMV operator, and frame-level 1:1 product fidelity verification under Gate #2 against your Product Fact Card.
+
+**Q3: Why is the MOQ 500 videos, and what if the first batch needs changes? (为什么 500 条起订？首批不满意怎么办？)**
+A: In algorithmic commerce, 10–20 videos cannot cover enough persona-hook combinations to systematically find winners—500 is the minimum scientific sample. To eliminate blind-box risk, we execute `20 → 80 → 200 → 200` staged calibration: we lock visual craft, tone, and product accuracy on the first 20 videos with your sign-off before scaling the remaining 480.
+
+**Q4: What is the turnaround time and what materials must clients provide? (交付周期多久？需要提供什么资料？)**
+A: A standard single-SKU English 500-video pack takes ~4–5 weeks end-to-end (`Day 1–3` Product Fact Card & KOC research; `Week 1–2` initial 20-video calibration). Clients provide the product/store URL, at least 5 clear multi-angle product photos, specs/manuals, approved selling points, and banned expressions—no overseas sample shipping required by default.
+
+**Q5: Which languages are supported, and how are commercial rights and AI compliance handled? (支持哪些语种？版权和 AI 合规怎么保障？)**
+A: Flowfield supports native localization across North American English, European languages (UK EN, German, French, Spanish, Italian), and LATAM (Spanish, Portuguese). All deliverables clear Gate #5 (Commercial IP & Music Rights) and Gate #6 (TikTok AIGC / EU AI Act / FTC Disclosure Guidance), granting full commercial advertising usage rights upon delivery.
+
+**Q6: Does Flowfield handle full store operations, ad buying, or guarantee GMV? (包代运营、投流或保底 GMV 吗？)**
+A: No. Flowfield focuses strictly on scaled high-craft commerce video testing and continuous creative supply (publishing assist is optional per project). We never make fake GMV or viral guarantees; we deliver a transparent, senior-led engineering system with 7-gate risk screening and full asset ledgers.
