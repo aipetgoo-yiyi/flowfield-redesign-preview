@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>流域科技 Flowfield｜纸质名片与 NFC 实体卡方案</title>
+  <link rel="icon" type="image/png" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <style>
+    :root {
+      --bg: #09090C;
+      --card: #121318;
+      --border: rgba(255,255,255,0.09);
+      --text: #F4F5F7;
+      --muted: #98A0AD;
+      --mint: #54BDA4;
+      --white: #FFFFFF;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background-color: var(--bg);
+      background-image: radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
+      background-size: 16px 16px;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 36px 24px 80px; }
+    .top {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      padding-bottom: 24px; border-bottom: 1px solid var(--border); margin-bottom: 36px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-weight: 600; font-size: 15px; }
+    .brand img { width: 26px; height: 26px; object-fit: contain; }
+    .nav-links { display: flex; gap: 10px; flex-wrap: wrap; }
+    .pill {
+      padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none;
+      border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.04); transition: .2s;
+    }
+    .pill:hover { border-color: rgba(84,189,164,0.5); background: rgba(84,189,164,0.1); }
+    .pill.primary { background: var(--white); color: #09090C; border-color: var(--white); }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.18;
+      background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,0.68));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    .lead { color: var(--muted); font-size: 15px; max-width: 720px; margin-bottom: 36px; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin-bottom: 40px; }
+    @media (max-width: 860px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .plan-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px; overflow: hidden;
+      display: flex; flex-direction: column;
+    }
+    .plan-card.rec { border-color: rgba(84,189,164,0.45); box-shadow: 0 24px 64px rgba(0,0,0,0.5); }
+    .photo-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; }
+    .photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease; }
+    .plan-card:hover .photo-box img { transform: scale(1.03); }
+    .badge {
+      position: absolute; top: 14px; left: 14px; font-size: 11.5px; font-weight: 700;
+      padding: 5px 11px; border-radius: 999px; background: rgba(9,9,12,0.78); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,0.16); color: var(--white);
+    }
+    .badge.mint { background: rgba(84,189,164,0.92); color: #061411; border: none; }
+
+    .plan-body { padding: 24px; display: flex; flex-direction: column; gap: 16px; flex: 1; }
+    .plan-title { font-size: 21px; font-weight: 700; color: var(--white); }
+    .plan-sub { font-size: 13.5px; color: var(--muted); }
+
+    .spec-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .spec-list { grid-template-columns: 1fr; } }
+    .spec-item {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 12px; padding: 10px 12px;
+    }
+    .spec-k { font-size: 11px; color: var(--mint); font-weight: 600; margin-bottom: 3px; }
+    .spec-v { font-size: 13px; color: #E2E6EC; }
+
+    /* Interactive 85x55mm Front/Back Typography Spec */
+    .layout-sec {
+      background: var(--card); border: 1px solid var(--border); border-radius: 24px;
+      padding: 28px; margin-bottom: 32px;
+    }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+    .sec-head h2 { font-size: 22px; font-weight: 700; }
+    .toggle-group { display: flex; gap: 8px; flex-wrap: wrap; }
+    .t-btn {
+      padding: 7px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+      border: 1px solid var(--border); background: transparent; color: var(--muted);
+    }
+    .t-btn.active { background: var(--white); color: #09090C; border-color: var(--white); }
+
+    .cards-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+    @media (max-width: 780px) { .cards-pair { grid-template-columns: 1fr; } }
+
+    .flat-wrap { display: flex; flex-direction: column; gap: 10px; }
+    .flat-label { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.04em; }
+
+    .flat-card {
+      aspect-ratio: 85 / 55; border-radius: 14px; padding: 26px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      position: relative; overflow: hidden; transition: all .3s ease;
+    }
+    /* Obsidian Theme */
+    .theme-obsidian .flat-card {
+      background: linear-gradient(145deg, #15171D, #0C0D11);
+      color: #F4F5F7;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.55), 0 4px 0 #54BDA4;
+    }
+    /* Cotton Theme */
+    .theme-cotton .flat-card {
+      background: linear-gradient(145deg, #FAF8F3, #F1EFE8);
+      color: #162B27;
+      border: 1px solid rgba(32,58,53,0.14);
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45), 0 4px 0 #203A35;
+    }
+
+    .fc-logo { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; }
+    .fc-logo img { width: 22px; height: 22px; object-fit: contain; }
+    .fc-slogan { font-size: 17px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.38; }
+    .fc-en { font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.58; margin-top: 6px; }
+
+    .fc-back-top { display: flex; justify-content: space-between; align-items: flex-start; }
+    .fc-name { font-size: 20px; font-weight: 700; letter-spacing: -0.02em; }
+    .fc-role { font-size: 11.5px; opacity: 0.72; margin-top: 2px; }
+    .fc-line { width: 28px; height: 2px; background: var(--mint); margin-top: 10px; }
+
+    .fc-back-bot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
+    .fc-info { font-size: 11px; line-height: 1.72; opacity: 0.86; font-variant-numeric: tabular-nums; }
+    .fc-qrs { display: flex; align-items: flex-end; gap: 10px; flex-shrink: 0; }
+    .fc-qr-col { display: flex; flex-direction: column; align-items: center; }
+    .fc-qr {
+      width: 60px; height: 60px; border-radius: 7px; padding: 4px; background: #FFFFFF;
+      flex-shrink: 0; display: flex; align-items: center; justify-content: center;
+    }
+    .fc-qr svg { width: 52px; height: 52px; }
+    .fc-qr-tip { font-size: 8.5px; opacity: 0.68; text-align: center; margin-top: 4px; white-space: nowrap; }
+
+    @media (max-width: 600px) {
+      .layout-sec { padding: 18px 16px; }
+      .flat-card {
+        aspect-ratio: auto;
+        min-height: 210px;
+        padding: 18px 18px;
+        gap: 18px;
+        overflow: visible;
+      }
+      .fc-slogan { font-size: 14.5px; line-height: 1.42; }
+      .fc-en { font-size: 9px; letter-spacing: 0.08em; }
+      .fc-name { font-size: 17px; }
+      .fc-info { font-size: 10.5px; line-height: 1.65; }
+      .fc-qr { width: 50px; height: 50px; padding: 3px; }
+      .fc-qr svg { width: 44px; height: 44px; }
+      .fc-qr-tip { font-size: 8px; }
+    }
+
+    /* Print & NFC Checklist */
+    .check-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 860px) { .check-grid { grid-template-columns: 1fr; } }
+    .check-box {
+      background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 20px;
+    }
+    .check-box h3 { font-size: 15px; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+    .check-box p { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="v4-arcads.html">
+        <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield" />
+        <span>Flowfield 流域科技 · 实体名片与 NFC 方案</span>
+      </a>
+      <nav class="nav-links">
+        <a class="pill primary" href="v4-cards-hub.html">看 5 人定制电子名片 →</a>
+        <a class="pill" href="v4-arcads.html">对照 V4 暗黑官网</a>
+      </nav>
+    </header>
+
+    <h1>纸质名片 + 随身 NFC 实体卡方案</h1>
+    <p class="lead">与 V4.1 暗黑影院官网共享同一套视觉基因：正面 3 秒看懂业务（500 条起订精品带货 + 广电级剧情带货），背面瑞士网格 + 扫码直达电子名片看实拍成片。先拍板选哪一款材质，再出矢量转曲印刷稿。</p>
+
+    <!-- 2 Photorealistic Studio Mockups -->
+    <section class="grid-2">
+      <article class="plan-card rec">
+        <div class="photo-box">
+          <img src="assets/card-mockup-obsidian.jpg" alt="方案 A 暗黑曜石旗舰款实物效果" />
+          <span class="badge mint">主推 · 100% 同频 V4 官网</span>
+        </div>
+        <div class="plan-body">
+          <div>
+            <div class="plan-title">方案 A｜暗黑曜石 · 薄荷刷边旗舰款</div>
+            <div class="plan-sub">最契合新版暗黑 AI 演播室官网气场，递出瞬间与 99% 传统白底名片拉开代差。</div>
+          </div>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">纸张与厚度</div><div class="spec-v">600g 进口哑黑纯棉卡双层对裱（0.8mm+）</div></div>
+            <div class="spec-item"><div class="spec-k">核心工艺</div><div class="spec-v">哑银/白金精烫 + 侧边薄荷绿 #54BDA4 刷边</div></div>
+            <div class="spec-item"><div class="spec-k">配套 NFC 碰碰卡</div><div class="spec-v">同色深墨黑哑光磨砂 PVC（NTAG215 芯片）</div></div>
+            <div class="spec-item"><div class="spec-k">国内印厂参考价</div><div class="spec-v">220 – 320 元/盒（100 张）｜NFC 约 25 元/张</div></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="plan-card">
+        <div class="photo-box">
+          <img src="assets/card-mockup-cotton.jpg" alt="方案 B 德国纯棉白卡压凹款实物效果" />
+          <span class="badge">备选 · 建筑级极简耐脏款</span>
+        </div>
+        <div class="plan-body">
+          <div>
+            <div class="plan-title">方案 B｜德国纯棉白卡 · 无色压凹款</div>
+            <div class="plan-sub">Pentagram 经典高奢路线：温润纯棉手感 + 深度无色压凹，耐指纹、方便背面手写备注。</div>
+          </div>
+          <div class="spec-list">
+            <div class="spec-item"><div class="spec-k">纸张与厚度</div><div class="spec-v">600g 德国 Gmund 纯棉纸（先压凹后对裱）</div></div>
+            <div class="spec-item"><div class="spec-k">核心工艺</div><div class="spec-v">深度无色压凹水流标 + 深墨绿/薄荷绿刷边</div></div>
+            <div class="spec-item"><div class="spec-k">适用场景</div><div class="spec-v">高频拜访/全员商务（也可与方案 A 双轨混配）</div></div>
+            <div class="spec-item"><div class="spec-k">国内印厂参考价</div><div class="spec-v">180 – 280 元/盒（荷兰白卡平替 110–150 元）</div></div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- Interactive 85x55mm Typography Preview -->
+    <section class="layout-sec theme-obsidian" id="layoutSection">
+      <div class="sec-head">
+        <h2>85 × 55mm 正反面排版与文案预览</h2>
+        <div class="toggle-group">
+          <button class="t-btn active" data-theme="obsidian" type="button">看方案 A（暗黑曜石）</button>
+          <button class="t-btn" data-theme="cotton" type="button">看方案 B（德国纯棉白）</button>
+          <button class="t-btn" id="sloganToggle" type="button">切换正面短句 (1/2)</button>
+        </div>
+      </div>
+
+      <div class="cards-pair">
+        <div class="flat-wrap">
+          <div class="flat-label">FRONT · 正面（3 秒看懂业务，留白 ≥ 65%）</div>
+          <div class="flat-card">
+            <div class="fc-logo">
+              <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield" />
+              <span>Flowfield <span style="font-weight:400;opacity:0.65;margin-left:3px;">流域科技</span></span>
+            </div>
+            <div>
+              <div class="fc-slogan" id="frontSlogan">500 条起订，条条都是精品带货片。<br/>兼备广电级剧情带货创作。</div>
+              <div class="fc-en" id="frontEn">500+ MOQ · HIGH-CRAFT COMMERCE & STORY VIDEO</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flat-wrap">
+          <div class="flat-label">BACK · 背面（借鉴明鉴实战双码：左侧加微信 + 右侧直达个人独立站）</div>
+          <div class="flat-card">
+            <div class="fc-back-top">
+              <div>
+                <div class="fc-name">明鉴 <span style="font-size:13px;font-weight:500;opacity:0.65;">Mario</span></div>
+                <div class="fc-role">CEO · 流域科技 Flowfield</div>
+                <div class="fc-line"></div>
+              </div>
+              <div style="font-size:10px;opacity:0.55;letter-spacing:0.08em;">SHENZHEN · BEIJING</div>
+            </div>
+            <div class="fc-back-bot">
+              <div class="fc-info">
+                M &nbsp;+86 188 4084 3297<br/>
+                W &nbsp;wzanxj（微信）<br/>
+                E &nbsp;mariomingj@gmail.com
+              </div>
+              <div class="fc-qrs">
+                <div class="fc-qr-col">
+                  <div class="fc-qr">
+                    <svg viewBox="0 0 100 100" width="52" height="52"><rect width="100" height="100" fill="#fff"/><g fill="#0A1412"><rect x="6" y="6" width="26" height="26" rx="4"/><rect x="10" y="10" width="18" height="18" rx="2" fill="#fff"/><rect x="14" y="14" width="10" height="10"/><rect x="68" y="6" width="26" height="26" rx="4"/><rect x="72" y="10" width="18" height="18" rx="2" fill="#fff"/><rect x="76" y="14" width="10" height="10"/><rect x="6" y="68" width="26" height="26" rx="4"/><rect x="10" y="72" width="18" height="18" rx="2" fill="#fff"/><rect x="14" y="76" width="10" height="10"/><rect x="40" y="10" width="8" height="8"/><rect x="52" y="14" width="10" height="8"/><rect x="40" y="28" width="12" height="8"/><rect x="10" y="42" width="14" height="8"/><rect x="30" y="42" width="12" height="14"/><rect x="50" y="42" width="12" height="12"/><rect x="72" y="42" width="18" height="8"/><rect x="68" y="56" width="10" height="10"/><rect x="42" y="68" width="14" height="8"/><rect x="64" y="72" width="12" height="16"/><rect x="82" y="74" width="12" height="18"/><rect x="44" y="84" width="14" height="10"/></g></svg>
+                  </div>
+                  <div class="fc-qr-tip">加我微信</div>
+                </div>
+                <div class="fc-qr-col">
+                  <div class="fc-qr">
+                    <svg viewBox="0 0 100 100" width="52" height="52"><rect width="100" height="100" fill="#fff"/><g fill="#0A1412"><rect x="6" y="6" width="26" height="26" rx="4"/><rect x="10" y="10" width="18" height="18" rx="2" fill="#fff"/><rect x="14" y="14" width="10" height="10"/><rect x="68" y="6" width="26" height="26" rx="4"/><rect x="72" y="10" width="18" height="18" rx="2" fill="#fff"/><rect x="76" y="14" width="10" height="10"/><rect x="6" y="68" width="26" height="26" rx="4"/><rect x="10" y="72" width="18" height="18" rx="2" fill="#fff"/><rect x="14" y="76" width="10" height="10"/><rect x="42" y="12" width="14" height="8"/><rect x="46" y="26" width="12" height="10"/><rect x="12" y="44" width="18" height="8"/><rect x="38" y="44" width="16" height="12"/><rect x="64" y="42" width="24" height="10"/><rect x="40" y="66" width="18" height="10"/><rect x="66" y="66" width="12" height="14"/><rect x="82" y="68" width="12" height="20"/><rect x="46" y="82" width="18" height="12"/></g></svg>
+                  </div>
+                  <div class="fc-qr-tip">个人独立站</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 Practical Print & NFC Guardrails -->
+    <section class="check-grid">
+      <div class="check-box">
+        <h3>1. 印前必做：Logo 矢量转曲</h3>
+        <p>现有 Logo 为位图 PNG，做烫哑银/无色压凹前必须先 1:1 矢量化转曲（AI/SVG），并锁定潘通专色：深墨绿 567U、薄荷绿 3268U，禁止薄纸压凹防背面顶破二维码。</p>
+      </div>
+      <div class="check-box">
+        <h3>2. 随身 NFC 碰碰卡怎么用</h3>
+        <p>每人随身带 1 张哑光 PVC NTAG215 碰碰卡（严禁纯金属屏蔽射频），芯片只写短链直达本人电子名片。线下碰面手机轻碰 3 秒弹出你的电子名片直接看 3 条带货成片，纸质名片递出留存。</p>
+      </div>
+      <div class="check-box">
+        <h3>3. 印厂防翻车铁律</h3>
+        <p>先付费打样 1 份（约 200 元）摸实物挺度和刷边渗墨情况再印大货；严禁“触感膜 + 局部 UV”叠加工艺（极易刮掉粉）。</p>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const sec = document.getElementById('layoutSection');
+    document.querySelectorAll('[data-theme]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-theme]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        sec.className = 'layout-sec theme-' + btn.getAttribute('data-theme');
+      });
+    });
+
+    const slogans = [
+      { zh: '500 条起订，条条都是精品带货片。<br/>兼备广电级剧情带货创作。', en: '500+ MOQ · HIGH-CRAFT COMMERCE & STORY VIDEO' },
+      { zh: '帮出海品牌把精品带货与剧情带货<br/>做出规模。', en: 'SCALED CRAFT COMMERCE & STORY VIDEO FOR GLOBAL BRANDS' }
+    ];
+    let sIdx = 0;
+    const sBtn = document.getElementById('sloganToggle');
+    sBtn.addEventListener('click', () => {
+      sIdx = (sIdx + 1) % slogans.length;
+      document.getElementById('frontSlogan').innerHTML = slogans[sIdx].zh;
+      document.getElementById('frontEn').textContent = slogans[sIdx].en;
+      sBtn.textContent = `切换正面短句 (${sIdx + 1}/2)`;
+    });
+  </script>
+</body>
+</html>

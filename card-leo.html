@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Leo｜TikTok 运营负责人 · 千万级 GMV 操盘手 · 流域科技</title>
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <style>
+    /* 100% Unified Flowfield V4.1 Dark-Studio Brand System */
+    :root {
+      --bg: #09090C;
+      --surface: #121318;
+      --surface-2: #191B22;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.15);
+      --text: #F4F5F7;
+      --text-muted: #9AA1AE;
+      --text-dim: #6E7685;
+      --mint: #54BDA4;
+      --mint-light: #8DE4CF;
+      --mint-soft: rgba(84, 189, 164, 0.13);
+      --mint-border: rgba(84, 189, 164, 0.34);
+      --rec: #FF5B4D;
+      --white: #FFFFFF;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      min-height: 100%;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background-image:
+        radial-gradient(ellipse 70% 34% at 50% -6%, rgba(84, 189, 164, 0.15), transparent 68%),
+        radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 16px 16px;
+    }
+
+    .card-shell {
+      position: relative;
+      z-index: 1;
+      max-width: 440px;
+      margin: 0 auto;
+      padding: 16px 16px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Unified Top Brand Bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 2px 4px;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .brand-mark img { width: 22px; height: 22px; object-fit: contain; }
+    .brand-name { font-size: 14px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand-cn { font-size: 12px; color: var(--text-muted); font-weight: 500; margin-left: 1px; }
+
+    .top-right { display: flex; align-items: center; gap: 7px; }
+    .status-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      font-size: 10.5px; font-weight: 600; color: var(--mint-light);
+      background: var(--mint-soft); border: 1px solid var(--mint-border);
+      padding: 4px 9px; border-radius: 999px;
+    }
+    .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--mint); box-shadow: 0 0 8px var(--mint); }
+    .status-dot.rec { background: var(--rec); box-shadow: 0 0 8px var(--rec); }
+
+    .lang-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .lang-pill:hover { color: var(--white); border-color: var(--border-strong); }
+
+    /* Unified Primary Conversion Row */
+    .actions-row { display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
+    .btn {
+      height: 48px; border-radius: 14px; font-size: 14.5px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+      transition: transform 0.16s ease, background 0.2s ease, border-color 0.2s ease;
+      text-decoration: none; border: none;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--white); color: #09090C; box-shadow: 0 8px 24px rgba(255, 255, 255, 0.12); }
+    .btn-primary:hover { background: #ECF7F4; }
+    .btn-secondary { background: var(--surface-2); color: var(--white); border: 1px solid var(--border-strong); }
+    .btn-secondary:hover { background: #222630; border-color: var(--mint-border); }
+
+    .quick-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .quick-tile {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+      padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+      color: var(--text); text-decoration: none; font-size: 12px; font-weight: 500;
+    }
+    .quick-tile:hover { background: var(--surface-2); border-color: var(--mint-border); }
+    .quick-tile svg { width: 17px; height: 17px; stroke: var(--mint); }
+
+    /* Unified Card Container */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+    }
+    .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+    .sec-title { font-size: 14px; font-weight: 600; color: var(--white); display: flex; align-items: center; gap: 7px; }
+    .sec-sub { font-size: 11.5px; color: var(--text-dim); }
+    .kicker { font-size: 11px; color: var(--mint); font-weight: 600; letter-spacing: 0.03em; }
+
+    /* Compact 3-col Reels */
+    .reels-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; }
+    .reel-card {
+      position: relative; aspect-ratio: 9 / 16; border-radius: 13px; overflow: hidden;
+      background: #0D0F14; border: 1px solid rgba(255, 255, 255, 0.1); cursor: pointer;
+    }
+    .reel-card video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .reel-grad {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(0,0,0,0.34) 0%, transparent 35%, rgba(0,0,0,0.84) 100%);
+    }
+    .reel-stat {
+      position: absolute; top: 6px; left: 6px; right: 6px; width: fit-content; max-width: calc(100% - 12px);
+      font-size: 9.5px; font-weight: 600; color: #fff; background: rgba(9,9,12,0.7);
+      backdrop-filter: blur(8px); padding: 2px 6px; border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .reel-play {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 30px; height: 30px; border-radius: 50%; background: rgba(255,255,255,0.22);
+      backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+    .reel-card:hover .reel-play { background: rgba(84,189,164,0.88); }
+    .reel-label {
+      position: absolute; left: 7px; right: 7px; bottom: 7px;
+      font-size: 11px; font-weight: 600; color: #fff;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+
+    /* Unified Team Strip */
+    .team-bar {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+      padding: 13px 14px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .team-avatars { display: flex; align-items: center; flex-shrink: 0; }
+    .team-avatars img {
+      width: 30px; height: 30px; border-radius: 50%; object-fit: cover; object-position: top center;
+      border: 2px solid var(--surface); margin-left: -8px; background: #1C1F26;
+    }
+    .team-avatars img:first-child { margin-left: 0; }
+
+    /* Unified Lead Form */
+    .lead-card {
+      background: linear-gradient(180deg, rgba(84, 189, 164, 0.08) 0%, rgba(18, 19, 24, 0.96) 100%);
+      border: 1px solid var(--mint-border); border-radius: var(--radius-lg); padding: 18px 16px;
+    }
+    .lead-title { font-size: 15px; font-weight: 700; color: var(--white); line-height: 1.35; }
+    .lead-sub { margin-top: 4px; font-size: 12px; color: var(--text-muted); }
+    .lead-form { margin-top: 12px; display: flex; flex-direction: column; gap: 9px; }
+    .field {
+      width: 100%; height: 42px; padding: 0 13px; border-radius: 11px;
+      background: rgba(9, 9, 12, 0.75); border: 1px solid rgba(255, 255, 255, 0.12);
+      color: var(--white); font-size: 13.5px; outline: none;
+    }
+    .field::placeholder { color: var(--text-dim); }
+    .field:focus { border-color: var(--mint); box-shadow: 0 0 0 3px rgba(84, 189, 164, 0.18); }
+    .btn-mint {
+      height: 44px; border-radius: 12px; background: var(--mint); color: #061814;
+      font-size: 14px; font-weight: 700; border: none; cursor: pointer;
+    }
+    .btn-mint:hover { background: #64C9B1; }
+    .lead-done {
+      display: none; margin-top: 10px; padding: 12px; border-radius: 11px;
+      background: var(--mint-soft); border: 1px solid var(--mint-border);
+      color: var(--mint-light); font-size: 13px; line-height: 1.5; text-align: center;
+    }
+    .footer { text-align: center; font-size: 11px; color: var(--text-dim); padding-top: 4px; }
+
+    /* Modals & Toast */
+    .overlay {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.74); backdrop-filter: blur(10px);
+      display: none; align-items: flex-end; justify-content: center; padding: 16px;
+    }
+    .overlay.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 400px; background: #14161D; border: 1px solid var(--border-strong);
+      border-radius: 24px; padding: 22px 20px 20px; text-align: center; box-shadow: 0 24px 70px rgba(0,0,0,0.7);
+    }
+    .sheet-title { font-size: 17px; font-weight: 700; color: var(--white); }
+    .sheet-sub { margin-top: 5px; font-size: 12.5px; color: var(--text-muted); line-height: 1.5; }
+    .qr-box {
+      margin: 16px auto; width: 180px; height: 180px; background: #fff;
+      border-radius: 16px; padding: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .copy-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .copy-btn {
+      height: 40px; border-radius: 11px; border: 1px solid var(--border-strong);
+      background: var(--surface-2); color: var(--white); font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .copy-btn.primary { background: var(--mint); color: #061814; border: none; }
+    .close-link { margin-top: 12px; background: none; border: none; color: var(--text-muted); font-size: 13px; cursor: pointer; padding: 4px 12px; }
+
+    .video-modal {
+      position: fixed; inset: 0; z-index: 60; background: rgba(0, 0, 0, 0.92);
+      display: none; align-items: center; justify-content: center; padding: 20px;
+    }
+    .video-modal.open { display: flex; }
+    .video-stage {
+      position: relative; width: 100%; max-width: 360px; aspect-ratio: 9 / 16;
+      border-radius: 18px; overflow: hidden; background: #000; border: 1px solid rgba(255,255,255,0.16);
+    }
+    .video-stage video { width: 100%; height: 100%; object-fit: cover; }
+    .video-close {
+      position: absolute; top: 10px; right: 10px; width: 34px; height: 34px;
+      border-radius: 50%; background: rgba(0,0,0,0.65); color: #fff;
+      border: 1px solid rgba(255,255,255,0.2); font-size: 18px; cursor: pointer; z-index: 2;
+    }
+    .toast {
+      position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(16px);
+      background: rgba(20, 22, 29, 0.96); border: 1px solid var(--mint-border); color: var(--white);
+      padding: 10px 16px; border-radius: 999px; font-size: 13px; font-weight: 500;
+      opacity: 0; pointer-events: none; transition: all 0.25s ease; z-index: 70; white-space: nowrap;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .leo-head {
+      background: var(--surface); border: 1px solid var(--border-strong); border-radius: 22px; padding: 18px;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .leo-id { display: flex; align-items: center; gap: 14px; }
+    .leo-ava {
+      width: 68px; height: 68px; border-radius: 18px; padding: 2px;
+      background: linear-gradient(135deg, var(--mint), rgba(255,255,255,0.16)); flex-shrink: 0;
+    }
+    .leo-ava img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 16px; display: block; }
+    .leo-name { font-size: 24px; font-weight: 700; color: #fff; line-height: 1.15; }
+    .leo-role { font-size: 13px; color: var(--mint-light); font-weight: 600; margin-top: 2px; }
+    .leo-ped { font-size: 12px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Media Kit 3-Metric Strip */
+    .kpi-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .kpi-box {
+      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 14px; padding: 11px 8px; text-align: center;
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; color: #fff; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-val em { font-style: normal; color: var(--mint-light); font-size: 12px; margin-left: 1px; }
+    .kpi-lbl { font-size: 10px; color: var(--text-muted); margin-top: 3px; }
+
+    /* Horizontal Swipeable Media Kit Case Cards */
+    .mk-track {
+      display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory;
+      padding-bottom: 4px; scrollbar-width: none;
+    }
+    .mk-track::-webkit-scrollbar { display: none; }
+    .mk-card {
+      flex: 0 0 84%; scroll-snap-align: start;
+      background: #0D0F14; border: 1px solid rgba(255,255,255,0.1); border-radius: 16px;
+      overflow: hidden; cursor: pointer;
+    }
+    .mk-media { position: relative; aspect-ratio: 16 / 10; background: #000; overflow: hidden; }
+    .mk-media video { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .mk-badge {
+      position: absolute; top: 8px; left: 8px; font-size: 11px; font-weight: 700;
+      background: rgba(9,9,12,0.78); backdrop-filter: blur(8px); color: var(--mint-light);
+      border: 1px solid var(--mint-border); padding: 3px 9px; border-radius: 999px;
+    }
+    .mk-body { padding: 11px 12px; }
+    .mk-title { font-size: 13.5px; font-weight: 700; color: #fff; }
+    .mk-sub { font-size: 11px; color: var(--mint-light); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .mk-hook { font-size: 11.5px; color: var(--text-muted); margin-top: 6px; line-height: 1.45; }
+  </style>
+</head>
+<body>
+  <main class="card-shell">
+    <header class="top-bar">
+      <a class="brand-mark" href="v4-arcads.html">
+        <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield" />
+        <span class="brand-name">Flowfield</span>
+        <span class="brand-cn" data-i18n="brandCn">流域科技</span>
+      </a>
+      <div class="top-right">
+        <span class="status-chip"><span class="status-dot"></span><span data-i18n="status">TK 增长战报</span></span>
+        <button class="lang-pill" id="langToggle" type="button">EN</button>
+      </div>
+    </header>
+
+    <!-- Bespoke Showcase #4: TikTok Media Kit Header + Live 3-KPI Strip -->
+    <section class="leo-head">
+      <div class="leo-id">
+        <div class="leo-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg" alt="Leo" /></div>
+        <div>
+          <div class="leo-name" data-i18n="name">Leo</div>
+          <div class="leo-role" data-i18n="role">TikTok 运营负责人</div>
+          <div class="leo-ped" data-i18n="ped">5 年 TikTok 一线实战 · 千万级 GMV 操盘手</div>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="kpi-val"><span data-i18n="k1v">千万</span><em data-i18n="k1u">+</em></div><div class="kpi-lbl" data-i18n="k1l">操盘 GMV</div></div>
+        <div class="kpi-box"><div class="kpi-val"><span data-i18n="k2v">60.3</span><em data-i18n="k2u">万</em></div><div class="kpi-lbl" data-i18n="k2l">单条自然播放</div></div>
+        <div class="kpi-box"><div class="kpi-val"><span data-i18n="k3v">2.03</span><em data-i18n="k3u">%</em></div><div class="kpi-lbl" data-i18n="k3l">种草互动率</div></div>
+      </div>
+
+      <div style="font-size:13.5px;color:#E6EBF1;line-height:1.5;font-weight:500;" data-i18n="leoSay">不拍自嗨广告片——只做 TikTok 算法爱推、500 条矩阵能持续跑爆自然流与投流转化的带货视频。</div>
+    </section>
+
+    
+    <section class="actions-row">
+      <button class="btn btn-primary" id="saveContactBtn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></svg>
+        <span data-i18n="saveBtn">存进通讯录</span>
+      </button>
+      <button class="btn btn-secondary" id="wechatBtn" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#54BDA4" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        <span data-i18n="wechatBtn">加我微信</span>
+      </button>
+    </section>
+    <section class="quick-strip">
+      <a class="quick-tile" href="tel:+8613900000003">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span data-i18n="call">拨打电话</span>
+      </a>
+      <a class="quick-tile" href="mailto:leo@flowfieldglobal.com">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+        <span data-i18n="email">发送邮件</span>
+      </a>
+      <a class="quick-tile" href="v4-arcads.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+        <span data-i18n="website">访问官网</span>
+      </a>
+    </section>
+
+    <!-- Horizontal Media Kit Case Breakdown Track -->
+    <section class="panel" style="padding:16px 14px;">
+      <div class="sec-head">
+        <div class="sec-title"><span class="status-dot"></span><span data-i18n="mkTitle">爆款数据拆解（左右滑看 · 点击播放）</span></div>
+      </div>
+      <div class="mk-track">
+        
+        <article class="mk-card" data-video="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4">
+          <div class="mk-media">
+            <video muted loop playsinline autoplay preload="metadata" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp"><source src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4" type="video/mp4" /></video>
+            <span class="mk-badge" data-i18n="m0s">60.3万</span>
+            <div class="reel-play"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          </div>
+          <div class="mk-body">
+            <div class="mk-title" data-i18n="m0t">腕带零钱包 · 实装爆款</div>
+            <div class="mk-sub" data-i18n="m0sub">点赞 1,398 · 收藏 368 · 转发 202</div>
+            <div class="mk-hook" data-i18n="m0h">0-3s：手持高饱和卡包 + 桌面现金银行卡实装开场，瞬间打消容量焦虑</div>
+          </div>
+        </article>
+        <article class="mk-card" data-video="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4">
+          <div class="mk-media">
+            <video muted loop playsinline autoplay preload="metadata" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg"><source src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4" type="video/mp4" /></video>
+            <span class="mk-badge" data-i18n="m1s">31.4万</span>
+            <div class="reel-play"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          </div>
+          <div class="mk-body">
+            <div class="mk-title" data-i18n="m1t">莫兰迪旅行托特包</div>
+            <div class="mk-sub" data-i18n="m1sub">点赞 954 · 收藏 316 · 转发 124</div>
+            <div class="mk-hook" data-i18n="m1h">0-3s：真实居家自然光切入，零棚拍广告味，高信任感自然种草</div>
+          </div>
+        </article>
+        <article class="mk-card" data-video="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4">
+          <div class="mk-media">
+            <video muted loop playsinline autoplay preload="metadata" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg"><source src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4" type="video/mp4" /></video>
+            <span class="mk-badge" data-i18n="m2s">10.1万</span>
+            <div class="reel-play"><svg width="11" height="11" viewBox="0 0 24 24" fill="#fff"><polygon points="6 4 20 12 6 20 6 4"/></svg></div>
+          </div>
+          <div class="mk-body">
+            <div class="mk-title" data-i18n="m2t">欧美修身连衣裙</div>
+            <div class="mk-sub" data-i18n="m2sub">点赞 1,329 · 收藏 424 · 转发 302</div>
+            <div class="mk-hook" data-i18n="m2h">0-3s：欧美镜前真人试穿节奏，肩带织带与收腰版型 1:1 锁帧不穿帮</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="team-bar">
+      <div>
+        <div class="kicker" data-i18n="teamK">20 条测钩子 → 500 条矩阵放量</div>
+        <div style="font-size:12.5px;font-weight:600;color:#fff;margin-top:2px;" data-i18n="teamH">5 人主创直管 · 自然流 + 投流双打</div>
+      </div>
+      <div class="team-avatars"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg" alt="标哥" /><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/mingjian-v2.jpg" alt="明鉴" /><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yebi-v2.jpg" alt="也比" /><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg" alt="Leo" /><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yeadon-v2.jpg" alt="伊登" /></div>
+    </section>
+
+    
+    <section class="lead-card" id="leadSection">
+      <div class="lead-title" data-i18n="leadTitle">发我你的 TK 类目，给你看同赛道跑量结构</div>
+      <div class="lead-sub" data-i18n="leadSub">告诉我目标国家与品类，Leo 本人回复匹配节奏。</div>
+      <form class="lead-form" id="leadForm">
+        <input class="field" id="skuInput" type="text" required placeholder="目标国家 + 品类（如：美区宠物 / 欧区家居）" data-i18n-ph="phSku" />
+        <input class="field" id="contactInput" type="text" required placeholder="你的微信号或手机号" data-i18n-ph="phContact" />
+        <button class="btn-mint" type="submit" data-i18n="submitBtn">找 Leo 聊 TK 矩阵起量</button>
+      </form>
+      <div class="lead-done" id="leadDone" data-i18n="leadDone">已发给 Leo，马上加你发同赛道跑量打法与样片。</div>
+    </section>
+
+    <footer class="footer" data-i18n="footer">深圳市流域云图科技有限公司 · flowfieldglobal.com</footer>
+  </main>
+
+  <div class="overlay" id="wechatOverlay">
+    <div class="sheet">
+      <div class="sheet-title" id="sheetTitle">加 Leo 微信</div>
+      <div class="sheet-sub" id="sheetSub">扫码直连千万级 TK 操盘手，聊矩阵测爆与流量打法</div>
+      <div class="qr-box"><svg viewBox="0 0 180 180" width="156" height="156" aria-label="WeChat QR">
+  <rect width="180" height="180" fill="#fff"/>
+  <g fill="#0A1412">
+    <rect x="10" y="10" width="46" height="46" rx="7"/><rect x="17" y="17" width="32" height="32" rx="4" fill="#fff"/><rect x="24" y="24" width="18" height="18" rx="2"/>
+    <rect x="124" y="10" width="46" height="46" rx="7"/><rect x="131" y="17" width="32" height="32" rx="4" fill="#fff"/><rect x="138" y="24" width="18" height="18" rx="2"/>
+    <rect x="10" y="124" width="46" height="46" rx="7"/><rect x="17" y="131" width="32" height="32" rx="4" fill="#fff"/><rect x="24" y="138" width="18" height="18" rx="2"/>
+    <rect x="68" y="12" width="10" height="10"/><rect x="86" y="12" width="10" height="18"/><rect x="104" y="20" width="10" height="10"/>
+    <rect x="68" y="34" width="18" height="10"/><rect x="96" y="38" width="16" height="10"/>
+    <rect x="12" y="68" width="10" height="18"/><rect x="30" y="68" width="18" height="10"/><rect x="22" y="88" width="18" height="10"/><rect x="46" y="76" width="12" height="22"/>
+    <rect x="12" y="104" width="24" height="10"/><rect x="44" y="106" width="12" height="10"/>
+    <rect x="124" y="68" width="18" height="10"/><rect x="150" y="68" width="20" height="10"/><rect x="134" y="86" width="14" height="14"/><rect x="158" y="88" width="12" height="24"/>
+    <rect x="124" y="108" width="22" height="10"/>
+    <rect x="68" y="126" width="14" height="10"/><rect x="92" y="124" width="10" height="22"/><rect x="110" y="132" width="18" height="10"/>
+    <rect x="68" y="148" width="20" height="20"/><rect x="98" y="156" width="18" height="12"/><rect x="124" y="148" width="20" height="10"/><rect x="152" y="130" width="18" height="18"/><rect x="136" y="160" width="34" height="10"/>
+  </g>
+  <rect x="70" y="70" width="40" height="40" rx="10" fill="#0F1F1B"/>
+  <path d="M80 94 C85 84, 95 84, 100 94" stroke="#54BDA4" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+  <circle cx="96" cy="83" r="3" fill="#FF765F"/>
+</svg></div>
+      <div class="copy-row">
+        <button class="copy-btn primary" id="copyWechatBtn" type="button">复制微信号</button>
+        <button class="copy-btn" id="copyPhoneBtn" type="button">复制手机号</button>
+      </div>
+      <button class="close-link" id="closeSheetBtn" type="button">关闭</button>
+    </div>
+  </div>
+
+  <div class="video-modal" id="videoModal">
+    <div class="video-stage">
+      <button class="video-close" id="closeVideoBtn" type="button" aria-label="Close">×</button>
+      <video id="modalPlayer" controls playsinline></video>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    const PROFILE = {"nameZh":"Leo","nameEn":"Leo","roleZh":"TikTok 运营负责人 · 流域科技 Flowfield","phone":"+86 139 0000 0003","email":"leo@flowfieldglobal.com","wechatId":"flowfield_leo","wxTitleZh":"加 Leo 微信","wxSubZh":"扫码直连千万级 TK 操盘手，聊矩阵测爆与流量打法","wxTitleEn":"Connect with Leo","wxSubEn":"Scan or copy WeChat ID to discuss TikTok matrix growth"};
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    let lang = 'zh';
+    const overlay = document.getElementById('wechatOverlay');
+    const sheetTitle = document.getElementById('sheetTitle');
+    const sheetSub = document.getElementById('sheetSub');
+
+    document.getElementById('saveContactBtn').addEventListener('click', () => {
+      if (/MicroMessenger/i.test(navigator.userAgent)) {
+        sheetTitle.textContent = lang === 'zh' ? '微信内快速存号码' : 'Save Contact in WeChat';
+        sheetSub.textContent = lang === 'zh'
+          ? '微信暂不支持直接导入通讯录，请点下方复制号码或扫码加微信；也可点右上角用浏览器打开一键保存。'
+          : 'Copy contact below or open in your system browser to save VCF.';
+        overlay.classList.add('open');
+        return;
+      }
+      const vcf = [
+        'BEGIN:VCARD', 'VERSION:3.0',
+        'N:' + PROFILE.nameZh + ';' + PROFILE.nameEn + ';;;',
+        'FN:' + PROFILE.nameZh + ' ' + PROFILE.nameEn + ' - 流域科技 Flowfield',
+        'ORG:深圳市流域云图科技有限公司 (Flowfield)',
+        'TITLE:' + PROFILE.roleZh,
+        'TEL;TYPE=CELL,VOICE:' + PROFILE.phone,
+        'EMAIL;TYPE=WORK,INTERNET:' + PROFILE.email,
+        'URL:https://flowfieldglobal.com/',
+        'NOTE:500条起订·出海精品带货视频 & 广电级剧情带货',
+        'END:VCARD'
+      ].join('\r\n');
+      const blob = new Blob([vcf], { type: 'text/vcard;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'Flowfield_' + PROFILE.nameEn.replace(/\s+/g, '') + '.vcf';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast(lang === 'zh' ? '名片已导出，可直接存入通讯录' : 'Contact card downloaded (.vcf)');
+    });
+
+    document.getElementById('wechatBtn').addEventListener('click', () => {
+      sheetTitle.textContent = lang === 'zh' ? PROFILE.wxTitleZh : PROFILE.wxTitleEn;
+      sheetSub.textContent = lang === 'zh' ? PROFILE.wxSubZh : PROFILE.wxSubEn;
+      overlay.classList.add('open');
+    });
+    document.getElementById('closeSheetBtn').addEventListener('click', () => overlay.classList.remove('open'));
+    overlay.addEventListener('click', e => { if (e.target === overlay) overlay.classList.remove('open'); });
+    document.getElementById('copyWechatBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(PROFILE.wechatId).catch(() => {});
+      showToast(lang === 'zh' ? '已复制微信号' : 'WeChat ID copied');
+    });
+    document.getElementById('copyPhoneBtn').addEventListener('click', () => {
+      navigator.clipboard?.writeText(PROFILE.phone).catch(() => {});
+      showToast(lang === 'zh' ? '已复制手机号' : 'Phone copied');
+    });
+
+    const videoModal = document.getElementById('videoModal');
+    const modalPlayer = document.getElementById('modalPlayer');
+    document.querySelectorAll('[data-video]').forEach(el => {
+      el.addEventListener('click', () => {
+        modalPlayer.src = el.getAttribute('data-video');
+        modalPlayer.muted = false;
+        videoModal.classList.add('open');
+        modalPlayer.play().catch(() => {});
+      });
+    });
+    function closeVideo() { modalPlayer.pause(); modalPlayer.removeAttribute('src'); videoModal.classList.remove('open'); }
+    document.getElementById('closeVideoBtn').addEventListener('click', closeVideo);
+    videoModal.addEventListener('click', e => { if (e.target === videoModal) closeVideo(); });
+
+    document.getElementById('leadForm').addEventListener('submit', e => {
+      e.preventDefault();
+      document.getElementById('leadForm').style.display = 'none';
+      document.getElementById('leadDone').style.display = 'block';
+    });
+
+    
+    const i18n = {"zh":{"brandCn":"流域科技","status":"TK 增长战报","name":"Leo","role":"TikTok 运营负责人","ped":"5 年 TikTok 一线实战 · 千万级 GMV 操盘手","k1v":"千万","k1u":"+","k1l":"操盘 GMV","k2v":"60.3","k2u":"万","k2l":"单条自然播放","k3v":"2.03","k3u":"%","k3l":"种草互动率","leoSay":"不拍自嗨广告片——只做 TikTok 算法爱推、500 条矩阵能持续跑爆自然流与投流转化的带货视频。","saveBtn":"存进通讯录","wechatBtn":"加我微信","call":"拨打电话","email":"发送邮件","website":"访问官网","mkTitle":"爆款数据拆解（左右滑看 · 点击播放）","mkHint":"真实后台表现","m0s":"60.3万","m0t":"腕带零钱包 · 实装爆款","m0sub":"点赞 1,398 · 收藏 368 · 转发 202","m0h":"0-3s：手持高饱和卡包 + 桌面现金银行卡实装开场，瞬间打消容量焦虑","m1s":"31.4万","m1t":"莫兰迪旅行托特包","m1sub":"点赞 954 · 收藏 316 · 转发 124","m1h":"0-3s：真实居家自然光切入，零棚拍广告味，高信任感自然种草","m2s":"10.1万","m2t":"欧美修身连衣裙","m2sub":"点赞 1,329 · 收藏 424 · 转发 302","m2h":"0-3s：欧美镜前真人试穿节奏，肩带织带与收腰版型 1:1 锁帧不穿帮","teamK":"20 条测钩子 → 500 条矩阵放量","teamH":"5 人主创直管 · 自然流 + 投流双打","leadTitle":"发我你的 TK 类目，给你看同赛道跑量结构","leadSub":"告诉我目标国家与品类，Leo 本人回复匹配节奏。","phSku":"目标国家 + 品类（如：美区宠物 / 欧区家居）","phContact":"你的微信号或手机号","submitBtn":"找 Leo 聊 TK 矩阵起量","leadDone":"已发给 Leo，马上加你发同赛道跑量打法与样片。","footer":"深圳市流域云图科技有限公司 · flowfieldglobal.com"},"en":{"brandCn":"","status":"MEDIA KIT","name":"Leo","role":"Head of TikTok Operations","ped":"5 Yrs TikTok Ops · $10M+ GMV Operator","k1v":"$10M","k1u":"+","k1l":"GMV Track","k2v":"603","k2u":"K","k2l":"Peak Organic","k3v":"2.03","k3u":"%","k3l":"Top Engagement","leoSay":"Never vanity ads — only algorithm-native 500-video matrices engineered for organic pull & paid Spark Ads ROI.","saveBtn":"Save Contact","wechatBtn":"WeChat QR","call":"Call","email":"Email","website":"Website","mkTitle":"Case Breakdowns (Swipe · Tap to Play)","mkHint":"Verified Metrics","m0s":"603K","m0t":"Wristlet Wallet · POV Hit","m0sub":"1,398 Likes · 368 Saves · 202 Shares","m0h":"0-3s: POV cash & card load test hooks attention and kills capacity doubts","m1s":"314K","m1t":"Taupe Weekender Tote","m1sub":"954 Likes · 316 Saves · 124 Shares","m1h":"0-3s: Authentic home daylight unboxing — zero studio ad fatigue","m2s":"101K","m2t":"Ribbed Bodycon Dress","m2sub":"1,329 Likes · 424 Saves · 302 Shares","m2h":"0-3s: Native mirror try-on pacing with 1:1 locked fabric & fit","teamK":"20 PILOT HOOKS → 500-CUT SCALE","teamH":"5-Founder Team · Organic + Paid Ready","leadTitle":"Share your TikTok category for a scaling playbook","leadSub":"Target market + SKU — direct reply from Leo.","phSku":"Market + Category (e.g. US Pet / EU Home)","phContact":"WhatsApp, WeChat, or Email","submitBtn":"Get TikTok Scaling Playbook","leadDone":"Got it! Leo will share matching category benchmarks shortly.","footer":"Flowfield Global · flowfieldglobal.com"}};
+    document.getElementById('langToggle').addEventListener('click', function() {
+      lang = lang === 'zh' ? 'en' : 'zh';
+      this.textContent = lang === 'zh' ? 'EN' : '中';
+      document.querySelectorAll('[data-i18n]').forEach(el => { const k = el.getAttribute('data-i18n'); if (i18n[lang][k] !== undefined) el.textContent = i18n[lang][k]; });
+      document.querySelectorAll('[data-i18n-ph]').forEach(el => { const k = el.getAttribute('data-i18n-ph'); if (i18n[lang][k]) el.placeholder = i18n[lang][k]; });
+    });
+  
+  </script>
+</body>
+</html>
