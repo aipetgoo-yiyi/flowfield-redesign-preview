@@ -1,177 +1,43 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>流域科技 Flowfield｜统一品牌 × 5 人个性化电子名片总览</title>
-  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>流域科技 Flowfield｜浅色护眼版 5 位主创专属电子名片总览</title><link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png"/>
   <style>
-    :root { --bg: #09090C; --card: #121318; --border: rgba(255,255,255,0.09); --text: #F4F5F7; --muted: #9AA1AE; --mint: #54BDA4; --mint-light: #8DE4CF; --white: #FFFFFF; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background: var(--bg); color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
-      -webkit-font-smoothing: antialiased; line-height: 1.55;
-      background-image:
-        radial-gradient(ellipse 65% 32% at 50% -6%, rgba(84,189,164,0.15), transparent 65%),
-        radial-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);
-      background-size: 100% 100%, 16px 16px;
-    }
-    .wrap { max-width: 1180px; margin: 0 auto; padding: 28px 20px 72px; }
-    .top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-bottom: 22px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
-    .brand { display: flex; align-items: center; gap: 10px; color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; }
-    .brand img { width: 24px; height: 24px; }
-    .nav { display: flex; gap: 10px; flex-wrap: wrap; }
-    .pill { padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--border); color: var(--text); background: rgba(255,255,255,0.04); }
-    .pill:hover { border-color: var(--mint); color: #fff; }
-    h1 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 700; letter-spacing: -0.03em; margin-bottom: 10px; }
-    .lead { color: var(--muted); font-size: 14.5px; max-width: 820px; margin-bottom: 26px; }
-    .dna-bar {
-      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px;
-    }
-    .dna-chip {
-      font-size: 12px; font-weight: 600; color: var(--mint-light);
-      background: rgba(84,189,164,0.12); border: 1px solid rgba(84,189,164,0.3);
-      padding: 5px 12px; border-radius: 999px;
-    }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 18px; }
-    .c-card {
-      background: var(--card); border: 1px solid var(--border); border-radius: 22px;
-      padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 15px;
-      position: relative; overflow: hidden; transition: transform 0.2s ease, border-color 0.2s ease;
-    }
-    .c-card:hover { transform: translateY(-3px); border-color: rgba(84,189,164,0.45); }
-    .c-card::before { content: ""; position: absolute; top: 0; left: 20px; right: 20px; height: 2px; background: linear-gradient(90deg, transparent, var(--mint), transparent); }
-    .c-head { display: flex; align-items: center; gap: 13px; }
-    .c-ava { width: 60px; height: 60px; border-radius: 15px; padding: 2px; background: linear-gradient(135deg, var(--mint), rgba(255,255,255,0.14)); flex-shrink: 0; }
-    .c-ava img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 13px; display: block; }
-    .c-name { font-size: 20px; font-weight: 700; color: #fff; }
-    .c-name span { font-size: 12.5px; color: var(--muted); font-weight: 500; margin-left: 6px; }
-    .c-role { font-size: 12.5px; color: var(--mint-light); font-weight: 600; margin-top: 2px; }
-    .c-arch {
-      background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07);
-      border-radius: 13px; padding: 11px 13px;
-    }
-    .c-arch-t { font-size: 13.5px; font-weight: 700; color: #fff; }
-    .c-arch-r { font-size: 11px; color: var(--mint-light); margin-top: 2px; }
-    .c-desc { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
-    .open-btn {
-      display: block; text-align: center; padding: 11px 14px; border-radius: 12px;
-      background: var(--white); color: #09090C; font-size: 13.5px; font-weight: 700; text-decoration: none;
-    }
-    .open-btn:hover { background: var(--mint); color: #061814; }
-  </style>
-</head>
-<body>
+    :root { --bg:#F6F9F8; --surface:#FFFFFF; --border:#E2EBE7; --ink:#102420; --ink2:#3D524D; --muted:#667A75; --brand:#177E67; --mint:#54BDA4; --soft:#E8F6F2; --bdr:#BFE5DA; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Microsoft YaHei",sans-serif; line-height:1.55;
+      background-image:radial-gradient(ellipse 75% 32% at 50% -6%, rgba(84,189,164,0.14), transparent 65%), radial-gradient(rgba(16,36,32,0.035) 1px, transparent 1px); background-size:100% 100%, 18px 18px; }
+    .wrap { max-width:1120px; margin:0 auto; padding:26px 20px 64px; }
+    .top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:26px; }
+    .brand { display:flex; align-items:center; gap:9px; color:var(--ink); text-decoration:none; font-weight:800; font-size:15px; }
+    .brand img { width:24px; height:24px; }
+    .nav { display:flex; gap:10px; flex-wrap:wrap; }
+    .pill { padding:8px 15px; border-radius:999px; font-size:13px; font-weight:600; text-decoration:none; border:1px solid var(--border); color:var(--ink); background:#fff; }
+    .pill:hover { border-color:var(--brand); color:var(--brand); }
+    h1 { font-size:clamp(24px,3.4vw,36px); font-weight:800; letter-spacing:-0.03em; margin-bottom:9px; }
+    .lead { color:var(--ink2); font-size:14.5px; max-width:820px; margin-bottom:22px; }
+    .chips { display:flex; flex-wrap:wrap; gap:8px; margin-bottom:24px; }
+    .chip { font-size:12px; font-weight:700; color:var(--brand); background:var(--soft); border:1px solid var(--bdr); padding:5px 12px; border-radius:999px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(310px,1fr)); gap:16px; }
+    .card { background:#fff; border:1px solid var(--border); border-radius:20px; padding:20px; display:flex; flex-direction:column; justify-content:space-between; gap:14px; box-shadow:0 4px 16px rgba(16,36,32,0.045); }
+    .c-head { display:flex; align-items:center; gap:13px; }
+    .c-ava { width:58px; height:58px; border-radius:15px; border:2.5px solid var(--soft); overflow:hidden; flex-shrink:0; }
+    .c-ava img { width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
+    .c-name { font-size:19px; font-weight:800; }
+    .c-name span { font-size:12.5px; color:var(--muted); margin-left:6px; font-weight:600; }
+    .c-role { font-size:12.5px; color:var(--brand); font-weight:700; margin-top:2px; }
+    .c-tag { display:inline-block; font-size:11px; font-weight:700; color:var(--brand); background:var(--soft); padding:3px 9px; border-radius:999px; margin-top:12px; }
+    .c-desc { font-size:13px; color:var(--ink2); margin-top:8px; line-height:1.55; }
+    .btn { display:block; text-align:center; padding:11px 14px; border-radius:12px; background:var(--brand); color:#fff; font-size:13.5px; font-weight:700; text-decoration:none; }
+    .btn:hover { background:#126855; }
+  </style></head><body>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="v4-arcads.html">
-        <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield" />
-        <span>Flowfield 流域科技 · 统一品牌 × 5 人个性化展示</span>
-      </a>
-      <nav class="nav">
-        <a class="pill" href="v4-print-cards.html">看纸质 + NFC 实体卡方案</a>
-        <a class="pill" href="v4-arcads.html">对照 V4.1 官网</a>
-      </nav>
+      <a class="brand" href="v4-arcads.html"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield"/><span>Flowfield 流域科技 · 浅色护眼版电子名片总览</span></a>
+      <nav class="nav"><a class="pill" href="v4-print-cards.html">纸质 + NFC 实体卡方案</a><a class="pill" href="v4-arcads.html">对照 V4.1 官网</a></nav>
     </header>
-
-    <h1>同一套大厂暗黑薄荷品牌基因，5 种截然不同的个人展示</h1>
-    <p class="lead">基于 50 个全球顶流标杆（Awwwards / Apple Wallet / Stan Store / Beacons / Vercel）重做：5 个人摆在一起 100% 是一支统一正规军，但每个人点开的首屏结构、交互方式和信任武器完全按个人专长量身定制。</p>
-
-    <div class="dna-bar">
-      <span class="dna-chip">统一视觉：暗黑曜石 #09090C + 流域薄荷绿 #54BDA4</span>
-      <span class="dna-chip">统一出口：一键存通讯录 + 微信扫码兜底 + 极轻留资</span>
-      <span class="dna-chip">个性差异：5 套完全不同的世界级首屏展示结构</span>
-    </div>
-
+    <h1>浅色通透 · 视频必带数据 · 5 位主创专属电子名片</h1>
+    <p class="lead">专为手机微信浏览与线下白天场景优化：全员统一流域浅瓷白 + 森林墨绿 + 薄荷绿高级浅色视觉，阅读轻松不刺眼；每条展示视频均强制配备真实 TikTok 后台播放、点赞、收藏与互动率数据。</p>
+    <div class="chips"><span class="chip">浅色护眼 · 手机微信阅读极舒适</span><span class="chip">每条视频必带真实播放/互动数据</span><span class="chip">统一公司视觉 · 5 人个性展示各不同</span></div>
     <section class="grid">
-      
-      <article class="c-card">
-        <div>
-          <div class="c-head">
-            <div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yebi-v2.jpg" alt="也比" /></div>
-            <div>
-              <div class="c-name">也比<span>Yebi</span></div>
-              <div class="c-role">内容总监 · 前广东广播电视台编导</div>
-            </div>
-          </div>
-          <div class="c-arch" style="margin-top:14px;">
-            <div class="c-arch-t">专属展示：导演全屏 Showreel 监视器</div>
-            <div class="c-arch-r">对标 Awwwards 商业片导演页 (Jason Bergh / Alderson)</div>
-            <div class="c-desc">首屏全出血 9:16 实拍成片自动播放，可一键开声切换 4 条片目并查看广电编导审片笔记，直接碾压普通 AI 作坊。</div>
-          </div>
-        </div>
-        <a class="open-btn" href="card-yebi.html">打开 也比 专属电子名片 →</a>
-      </article>
-      <article class="c-card">
-        <div>
-          <div class="c-head">
-            <div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/mingjian-v2.jpg" alt="明鉴" /></div>
-            <div>
-              <div class="c-name">明鉴<span>Mingjian</span></div>
-              <div class="c-role">CEO · 产品与自动化</div>
-            </div>
-          </div>
-          <div class="c-arch" style="margin-top:14px;">
-            <div class="c-arch-t">专属展示：可 3D 翻转实体黑曜石名片</div>
-            <div class="c-arch-r">对标 Apple Wallet 3D Pass × V1CE × Blinq</div>
-            <div class="c-desc">首屏与实体暗黑薄荷刷边名片 1:1 呼应，轻点丝滑 3D 翻面露出高清二维码，下方接 5 人正规军与 3 本专著门面。</div>
-          </div>
-        </div>
-        <a class="open-btn" href="card-mingjian.html">打开 明鉴 专属电子名片 →</a>
-      </article>
-      <article class="c-card">
-        <div>
-          <div class="c-head">
-            <div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg" alt="标哥" /></div>
-            <div>
-              <div class="c-name">标哥<span>Biao Ge</span></div>
-              <div class="c-role">联合创始人 · 跨境增长操盘手</div>
-            </div>
-          </div>
-          <div class="c-arch" style="margin-top:14px;">
-            <div class="c-arch-t">专属展示：老板直通合作包（点选签单）</div>
-            <div class="c-arch-r">对标 Stan Store × Contra.com × Levelsio</div>
-            <div class="c-desc">8 年一线老卖家口吻，首屏直接放「01 先做 20 条打样 / 02 500 条精品+剧情带货」两张可点选合作卡，一键带入预约。</div>
-          </div>
-        </div>
-        <a class="open-btn" href="card-biaoge.html">打开 标哥 专属电子名片 →</a>
-      </article>
-      <article class="c-card">
-        <div>
-          <div class="c-head">
-            <div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg" alt="Leo" /></div>
-            <div>
-              <div class="c-name">Leo</div>
-              <div class="c-role">TikTok 运营负责人 · 千万 GMV</div>
-            </div>
-          </div>
-          <div class="c-arch" style="margin-top:14px;">
-            <div class="c-arch-t">专属展示：TikTok 顶流 Media Kit 数据战报</div>
-            <div class="c-arch-r">对标 Beacons 动态 Media Kit × Passionfroot</div>
-            <div class="c-desc">首屏亮出「千万+ GMV · 60.3万自然流 · 2.03% 互动率」战绩条，搭配横向可滑的钩子与数据拆解案例卡。</div>
-          </div>
-        </div>
-        <a class="open-btn" href="card-leo.html">打开 Leo 专属电子名片 →</a>
-      </article>
-      <article class="c-card">
-        <div>
-          <div class="c-head">
-            <div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yeadon-v2.jpg" alt="伊登" /></div>
-            <div>
-              <div class="c-name">伊登<span>Yeadon</span></div>
-              <div class="c-role">CTO · AI Agent 架构师</div>
-            </div>
-          </div>
-          <div class="c-arch" style="margin-top:14px;">
-            <div class="c-arch-t">专属展示：极客作者书架 + AI 产线控制台</div>
-            <div class="c-arch-r">对标 Vercel rauno.me × Read.cv × brianlovin.com</div>
-            <div class="c-desc">极简终端指令风，把清华大学出版社《扣子开发》等 3 本公开出版著作顶到 C 位，并展示多模型锁帧工程栈。</div>
-          </div>
-        </div>
-        <a class="open-btn" href="card-yeadon.html">打开 伊登 专属电子名片 →</a>
-      </article>
+      <article class="card"><div><div class="c-head"><div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/mingjian-v2.jpg" alt="明鉴"/></div><div><div class="c-name">明鉴<span>Mario</span></div><div class="c-role">CEO · 产品与自动化</div></div></div><span class="c-tag">旗舰标杆 · 双端独立站</span><p class="c-desc">全量真实履历（滴滴/字节/港大/5,000+学员/2亿+流量）+ 3 条带完整播放/点赞/收藏/转发数据的实测视频 + 国内/海外双联系区。</p></div><a class="btn" href="card-mingjian.html">打开 明鉴 专属电子名片 →</a></article><article class="card"><div><div class="c-head"><div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yebi-v2.jpg" alt="也比"/></div><div><div class="c-name">也比<span>Yebi</span></div><div class="c-role">内容总监 · 前广东广播电视台编导</div></div></div><span class="c-tag">导演监视器 + 实时数据条</span><p class="c-desc">交互式导演审片屏，切 4 条成片实时切换对应播放/点赞/收藏/互动率数据与广电编导转化拆解。</p></div><a class="btn" href="card-yebi.html">打开 也比 专属电子名片 →</a></article><article class="card"><div><div class="c-head"><div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg" alt="标哥"/></div><div><div class="c-name">标哥<span>Biao Ge</span></div><div class="c-role">联合创始人 · 跨境增长操盘手</div></div></div><span class="c-tag">老板直通合作包 + 实测数据</span><p class="c-desc">8 年跨境卖家视角，首屏直选「20 条打样 / 500 条精品+剧情带货」合作卡，下方每条视频自带 4 项硬核数据。</p></div><a class="btn" href="card-biaoge.html">打开 标哥 专属电子名片 →</a></article><article class="card"><div><div class="c-head"><div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg" alt="Leo"/></div><div><div class="c-name">Leo</div><div class="c-role">TikTok 运营负责人 · 千万 GMV</div></div></div><span class="c-tag">TikTok 增长战报 Media Kit</span><p class="c-desc">首屏直出「千万+ GMV · 60.3万自然播放 · 2.03% 互动率」战绩条，搭配完整数据拆解视频卡片。</p></div><a class="btn" href="card-leo.html">打开 Leo 专属电子名片 →</a></article><article class="card"><div><div class="c-head"><div class="c-ava"><img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yeadon-v2.jpg" alt="伊登"/></div><div><div class="c-name">伊登<span>Yeadon</span></div><div class="c-role">CTO · AI Agent 架构师</div></div></div><span class="c-tag">清华社作者书架 + 产线数据</span><p class="c-desc">清华大学出版社 AI 专著主著领衔 3 本著作展架 + 多模型工程栈 + 带真实播放数据的锁帧实测样本。</p></div><a class="btn" href="card-yeadon.html">打开 伊登 专属电子名片 →</a></article>
     </section>
-  </div>
-</body>
-</html>
+  </div></body></html>
