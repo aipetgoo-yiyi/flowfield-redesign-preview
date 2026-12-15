@@ -1,0 +1,3076 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>出海短视频增长初步调研报告（免费试读半份）｜流域科技 Flowfield</title>
+  <meta name="description" content="流域科技 Flowfield 出海短视频增长初步调研报告免费试读版：涵盖跨境服饰/大码女装与宠物家居高客单出海赛道诊断、竞品痛点拆解与可直接落地的爆款方向。" />
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <style>
+    /* =====================================================================
+       Flowfield Light-Studio Consulting Report Design System
+       Aligned with v5-official.html & card-biaoge.html
+    ===================================================================== */
+    :root {
+      --bg: #F6F9F8;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF5F2;
+      --surface-tint: #E8F6F2;
+      --border: #E2EBE7;
+      --border-strong: #C9DBD3;
+      --ink: #102420;
+      --ink-2: #3D524D;
+      --muted: #667A75;
+      --forest: #122E28;
+      --forest-deep: #0C211D;
+      --brand: #177E67;
+      --brand-hover: #126855;
+      --brand-mint: #54BDA4;
+      --brand-soft: #E8F6F2;
+      --brand-border: #BFE5DA;
+      --warn-soft: #FDF2F0;
+      --warn-border: #F5CFC9;
+      --warn-ink: #B53B2E;
+      --amber-soft: #FDF8EC;
+      --amber-border: #EFE0B9;
+      --amber-ink: #8C6214;
+      --shadow-xs: 0 2px 8px rgba(16, 36, 32, 0.04);
+      --shadow-sm: 0 6px 20px rgba(16, 36, 32, 0.055);
+      --shadow-md: 0 14px 36px rgba(16, 36, 32, 0.095);
+      --shadow-lg: 0 24px 60px rgba(12, 33, 29, 0.16);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      max-width: 100%;
+      overflow-x: hidden;
+      padding-bottom: 40px;
+      background-image:
+        radial-gradient(ellipse 80% 26% at 50% -4%, rgba(84, 189, 164, 0.16), transparent 68%),
+        radial-gradient(rgba(16, 36, 32, 0.035) 1px, transparent 1px);
+      background-size: 100% 100%, 20px 20px;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==================== STICKY TOP HEADER ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 20px;
+      height: 62px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--ink);
+      min-width: 0;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 24px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .brand-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .brand-doc-tag {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .header-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      color: var(--ink-2);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--brand-mint);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .nav-pill.accent {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-color: var(--forest);
+    }
+
+    .nav-pill.accent:hover {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .lang-btn {
+      height: 34px;
+      padding: 0 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.16s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    /* ==================== REPORT HERO & COVER DOSSIER ==================== */
+    .report-hero {
+      padding: 28px 0 18px;
+    }
+
+    .dossier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .dossier-topbar {
+      background: var(--forest);
+      color: #E7F3EF;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+    }
+
+    .dossier-meta-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .live-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(84, 189, 164, 0.18);
+      border: 1px solid rgba(84, 189, 164, 0.42);
+      color: #8DE4CF;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #54BDA4;
+      box-shadow: 0 0 0 3px rgba(84, 189, 164, 0.25);
+    }
+
+    .dossier-id {
+      color: rgba(231, 243, 239, 0.78);
+      font-size: 11.5px;
+    }
+
+    .unlock-progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #FFFFFF;
+    }
+
+    .progress-bar-mini {
+      width: 72px;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(90deg, #54BDA4, #8DE4CF);
+      border-radius: 999px;
+    }
+
+    .dossier-body {
+      padding: 28px 28px 24px;
+    }
+
+    .report-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--brand);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .report-title {
+      font-size: clamp(24px, 3.4vw, 34px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.24;
+      color: var(--ink);
+    }
+
+    .report-title .highlight {
+      color: var(--brand);
+    }
+
+    .report-subtitle {
+      margin-top: 12px;
+      font-size: 14.5px;
+      color: var(--ink-2);
+      max-width: 820px;
+      line-height: 1.68;
+    }
+
+    /* ==================== DUAL-TRACK SWITCHER ==================== */
+    .switcher-wrap {
+      margin-top: 22px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .track-tab {
+      position: relative;
+      text-align: left;
+      border: 1.5px solid transparent;
+      background: transparent;
+      border-radius: 12px;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      transition: all 0.2s ease;
+      color: var(--ink-2);
+    }
+
+    .track-tab:hover {
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    .track-tab.active {
+      background: var(--surface);
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+      color: var(--ink);
+    }
+
+    .track-tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .track-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--border);
+      color: var(--ink-2);
+    }
+
+    .track-tab.active .track-badge {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .track-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      color: transparent;
+      flex-shrink: 0;
+      transition: all 0.18s ease;
+    }
+
+    .track-tab.active .track-check {
+      background: var(--brand-soft);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 800;
+    }
+
+    .track-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .track-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.48;
+    }
+
+    /* ==================== CHAPTER INDEX STRIP ==================== */
+    .chapter-strip {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border-strong);
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .chap-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      transition: all 0.16s ease;
+      min-width: 0;
+    }
+
+    .chap-item:hover {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .chap-item.locked {
+      background: #F4F6F5;
+      color: var(--muted);
+      border-style: dashed;
+    }
+
+    .chap-item.locked:hover {
+      border-color: var(--forest);
+      color: var(--forest);
+      background: var(--surface-soft);
+    }
+
+    .chap-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      flex-shrink: 0;
+    }
+
+    .chap-item.locked .chap-num {
+      color: var(--muted);
+    }
+
+    .chap-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    /* ==================== DYNAMIC CONTENT FADE ==================== */
+    .dynamic-stage {
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .dynamic-stage.switching {
+      opacity: 0.25;
+      transform: translateY(4px);
+    }
+
+    /* ==================== SECTION HEADERS ==================== */
+    .report-section {
+      margin-top: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 26px 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+
+    .sec-badge-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mod-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: var(--forest);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+    }
+
+    .free-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .sec-title {
+      font-size: clamp(19px, 2.3vw, 23px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .sec-lead {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 5px;
+      max-width: 760px;
+    }
+
+    /* ==================== MODULE 01: KPI + LANDSCAPE ==================== */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .kpi-card {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F7FBFA 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+    }
+
+    .kpi-chip {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .kpi-val {
+      font-size: 27px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--forest);
+      line-height: 1.15;
+    }
+
+    .kpi-val.accent {
+      color: var(--brand);
+    }
+
+    .kpi-note {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .landscape-box {
+      margin-top: 18px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .landscape-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .landscape-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .landscape-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .landscape-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .tier-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .tier-card.opportunity {
+      background: linear-gradient(180deg, #EAF7F3 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--brand);
+      box-shadow: 0 8px 22px rgba(23, 126, 103, 0.1);
+    }
+
+    .tier-tag {
+      display: inline-flex;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface-soft);
+      color: var(--ink-2);
+    }
+
+    .tier-card.opportunity .tier-tag {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .tier-h {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .tier-p {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .tier-meta {
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .tier-card.opportunity .tier-meta {
+      color: var(--brand);
+      border-top-color: var(--brand-border);
+    }
+
+    /* ==================== MODULE 02: PAIN POINTS + CRAFT SLIDER ==================== */
+    .pain-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .pain-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .pain-index {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .pain-num {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--warn-ink);
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+
+    .pain-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .contrast-block {
+      border-radius: 12px;
+      padding: 11px 12px;
+      font-size: 12.5px;
+      line-height: 1.56;
+    }
+
+    .contrast-block.bad {
+      background: var(--warn-soft);
+      border: 1px solid var(--warn-border);
+      color: #5C2822;
+    }
+
+    .contrast-block.good {
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--forest);
+    }
+
+    .contrast-lbl {
+      display: block;
+      font-size: 11px;
+      font-weight: 800;
+      margin-bottom: 4px;
+      letter-spacing: 0.02em;
+    }
+
+    .contrast-block.bad .contrast-lbl { color: var(--warn-ink); }
+    .contrast-block.good .contrast-lbl { color: var(--brand); }
+
+    .pain-impact {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pain-impact span.dot-em {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand);
+      flex-shrink: 0;
+    }
+
+    /* Interactive Visual Quality Contrast Widget */
+    .craft-compare-box {
+      margin-top: 20px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+    }
+
+    .craft-compare-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .craft-compare-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .craft-compare-tip {
+      font-size: 12px;
+      color: var(--brand);
+      font-weight: 700;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 440px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--forest);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      border: 1px solid var(--border-strong);
+    }
+
+    .compare-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .compare-after-wrap {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 0 0 50%);
+      pointer-events: none;
+    }
+
+    .compare-pill {
+      position: absolute;
+      top: 12px;
+      z-index: 4;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      pointer-events: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .compare-pill.left {
+      left: 12px;
+      background: rgba(181, 59, 46, 0.88);
+      color: #FFFFFF;
+    }
+
+    .compare-pill.right {
+      right: 12px;
+      background: rgba(18, 46, 40, 0.9);
+      color: #8DE4CF;
+      border: 1px solid rgba(84, 189, 164, 0.45);
+    }
+
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: #FFFFFF;
+      z-index: 5;
+      pointer-events: none;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.4);
+    }
+
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--forest);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.28);
+      border: 2px solid var(--brand);
+    }
+
+    .compare-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+      margin: 0;
+    }
+
+    .compare-captions {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .cc-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+
+    .cc-item strong { color: var(--ink); }
+    .cc-item.good { border-color: var(--brand-border); background: #F4FBF8; }
+    .cc-item.good strong { color: var(--brand); }
+
+    /* ==================== MODULE 03: 3 ACTIONABLE DIRECTIONS ==================== */
+    .dir-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 15px;
+    }
+
+    .dir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+
+    .dir-card:hover {
+      border-color: var(--brand-mint);
+      transform: translateY(-2px);
+    }
+
+    .dir-card.story {
+      background: linear-gradient(180deg, #F2FAF7 0%, #FFFFFF 45%);
+      border-color: var(--brand-border);
+    }
+
+    .dir-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .dir-type {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+      border: 1px solid var(--brand-border);
+    }
+
+    .dir-card.story .dir-type {
+      background: var(--forest);
+      color: #8DE4CF;
+      border-color: var(--forest);
+    }
+
+    .dir-dur {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .dir-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .dir-block {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 12px;
+    }
+
+    .dir-block-lbl {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 5px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .hook-quote {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--forest);
+      background: #FFFFFF;
+      border-left: 3px solid var(--brand);
+      padding: 7px 10px;
+      border-radius: 6px;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .dir-text {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.56;
+    }
+
+    .dir-cta-link {
+      margin-top: auto;
+      padding-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+      text-decoration: none;
+    }
+
+    .dir-cta-link:hover {
+      color: var(--forest);
+      text-decoration: underline;
+    }
+
+    /* ==================== 50% PAYWALL DIVIDER ==================== */
+    .halfway-divider {
+      margin: 28px 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .halfway-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
+    }
+
+    .halfway-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 7px 16px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+
+    .halfway-pill .mint {
+      color: #8DE4CF;
+    }
+
+    /* ==================== SECOND HALF: FROSTED GLASS LOCK GATE ==================== */
+    .lock-gate-wrapper {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      width: 100%;
+      max-width: 100%;
+      border-radius: var(--radius-xl);
+      overflow: hidden;
+      border: 1.5px solid var(--brand-border);
+      background: var(--surface);
+      box-shadow: var(--shadow-md);
+    }
+
+    .lock-gate-wrapper > * {
+      grid-area: 1 / 1;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    /* Blurred Backdrop Content (Modules 04, 05, 06) */
+    .locked-backdrop {
+      padding: 26px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+      filter: blur(6.5px);
+      -webkit-filter: blur(6.5px);
+      opacity: 0.78;
+      user-select: none;
+      pointer-events: none;
+      transform: scale(1.01);
+    }
+
+    .locked-mod {
+      background: var(--bg);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .locked-mod-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .locked-mod-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .mock-table {
+      width: 100%;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 12px;
+      background: #FFFFFF;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      word-break: break-word;
+    }
+
+    .mock-table th,
+    .mock-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      color: var(--ink-2);
+    }
+
+    .mock-table th {
+      background: var(--surface-soft);
+      color: var(--forest);
+      font-weight: 800;
+    }
+
+    .mock-reels-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mock-reel-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .mock-reel-img {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+    }
+
+    .mock-reel-body {
+      padding: 10px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    /* Frosted Translucent Veil */
+    .frosted-veil {
+      z-index: 2;
+      background: linear-gradient(
+        180deg,
+        rgba(246, 249, 248, 0.56) 0%,
+        rgba(246, 249, 248, 0.78) 28%,
+        rgba(238, 245, 242, 0.88) 100%
+      );
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    /* Floating High-Conversion Unlock Card Layer */
+    .unlock-layer {
+      z-index: 4;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 22px;
+      gap: 18px;
+    }
+
+    /* Visible Locked Module Outline Pills Above Floating Card */
+    .locked-outline-grid {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .locked-outline-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-strong);
+      border-radius: 14px;
+      padding: 13px 14px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .lock-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      align-self: flex-start;
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--forest);
+      background: var(--surface-soft);
+      border: 1px solid var(--border-strong);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .locked-outline-h {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .locked-outline-p {
+      font-size: 11.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* Main Centered Unlock Conversion Card */
+    .unlock-card {
+      width: 100%;
+      max-width: 920px;
+      background: #FFFFFF;
+      border: 1.5px solid var(--brand);
+      border-radius: 22px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .unlock-card-banner {
+      background: linear-gradient(135deg, var(--forest) 0%, #174B3F 100%);
+      color: #FFFFFF;
+      padding: 18px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .unlock-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #8DE4CF;
+      margin-bottom: 4px;
+    }
+
+    .unlock-title {
+      font-size: clamp(18px, 2.3vw, 22px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .unlock-sub {
+      font-size: 12.5px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-top: 4px;
+    }
+
+    .unlock-body {
+      padding: 22px 24px 24px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .unlock-body > * {
+      min-width: 0;
+    }
+
+    /* Left Column: Lead Form */
+    .unlock-form-col {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .form-intro {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.55;
+    }
+
+    .lead-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-lbl {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 44px;
+      padding: 0 13px;
+      border-radius: 11px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.16s ease;
+    }
+
+    .field-input:focus {
+      background: #FFFFFF;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(23, 126, 103, 0.13);
+    }
+
+    .btn {
+      height: 46px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      border: none;
+      font-family: inherit;
+      transition: all 0.16s ease;
+      padding: 0 16px;
+    }
+
+    .btn:active { transform: scale(0.985); }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(23, 126, 103, 0.24);
+    }
+
+    .btn-brand:hover { background: var(--brand-hover); }
+
+    .btn-forest {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-forest:hover { background: var(--brand); }
+
+    .btn-outline {
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 1.5px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--brand-soft);
+    }
+
+    .form-privacy {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Exclusive Report Code Voucher (Shown After Submit) */
+    .voucher-box {
+      display: none;
+      background: linear-gradient(180deg, #EAF7F3 0%, #FFFFFF 100%);
+      border: 1.5px solid var(--brand);
+      border-radius: 16px;
+      padding: 18px;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .voucher-box.show {
+      display: flex;
+    }
+
+    .voucher-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--brand);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .voucher-code-pill {
+      background: var(--forest);
+      color: #8DE4CF;
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .voucher-code-val {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .voucher-desc {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      line-height: 1.58;
+    }
+
+    .voucher-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* Right Column: Direct Biao Ge QR & Contact */
+    .biaoge-col {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+    }
+
+    .bg-mini-profile {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      width: 100%;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .bg-avatar {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid var(--brand-border);
+      flex-shrink: 0;
+    }
+
+    .bg-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .bg-role {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .bg-sub {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .qr-frame {
+      width: 172px;
+      height: 172px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    .wx-id-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      color: var(--ink-2);
+    }
+
+    .wx-id-chip strong {
+      color: var(--forest);
+    }
+
+    .bg-btn-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .bg-btn-grid .btn {
+      height: 39px;
+      font-size: 12.5px;
+      padding: 0 10px;
+      border-radius: 10px;
+    }
+
+    .bg-card-link {
+      width: 100%;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--brand-soft);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.16s ease;
+    }
+
+    .bg-card-link:hover {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    /* ==================== CREDIBILITY FOOTER ==================== */
+    .trust-footer {
+      margin-top: 26px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .trust-left {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .trust-pills {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .trust-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .trust-copy {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .trust-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ==================== MOBILE BOTTOM DOCK ==================== */
+    .mobile-dock {
+      display: none;
+    }
+
+    /* ==================== QR MODAL & TOAST ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 70;
+      background: rgba(12, 33, 29, 0.62);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open { display: flex; }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 370px;
+      background: #FFFFFF;
+      border-radius: 22px;
+      padding: 24px 20px 20px;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.24s ease;
+      z-index: 90;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ==================== RESPONSIVE BREAKPOINTS ==================== */
+    @media (max-width: 960px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .landscape-grid,
+      .pain-list,
+      .dir-grid,
+      .locked-outline-grid,
+      .mock-reels-grid { grid-template-columns: 1fr; }
+      .chapter-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .unlock-body { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      body { padding-bottom: 90px; }
+      .container { padding: 0 14px; }
+      .header-inner { padding: 0 12px; height: 56px; gap: 6px; }
+      .brand-logo-img { height: 18px; }
+      .brand-divider, .brand-doc-tag { display: none; }
+      .header-nav { gap: 5px; }
+      .nav-pill { height: 30px; padding: 0 8px; font-size: 11px; }
+      .lang-btn { height: 30px; padding: 0 8px; font-size: 11px; }
+
+      .report-hero { padding: 16px 0 12px; }
+      .dossier-topbar { padding: 10px 14px; }
+      .dossier-body { padding: 18px 16px 18px; }
+      .switcher-wrap { grid-template-columns: 1fr; padding: 6px; }
+      .track-tab { padding: 12px 13px; }
+      .chapter-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+
+      .report-section { padding: 18px 16px; border-radius: 18px; margin-top: 16px; }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+      .kpi-card { padding: 13px 12px; }
+      .kpi-val { font-size: 22px; }
+
+      .compare-captions { grid-template-columns: 1fr; }
+      .compare-pill { font-size: 10.5px; padding: 4px 8px; top: 8px; }
+      .compare-pill.left { left: 8px; }
+      .compare-pill.right { right: 8px; }
+
+      .halfway-pill { font-size: 11.5px; padding: 6px 12px; }
+      .locked-backdrop { padding: 14px; gap: 14px; }
+      .locked-mod { padding: 14px; }
+      .mock-table th, .mock-table td { padding: 6px 5px; font-size: 10px; }
+      .unlock-layer { padding: 16px 12px; }
+      .unlock-card-banner { padding: 16px 16px; }
+      .unlock-body { padding: 16px; gap: 16px; }
+      .voucher-actions { grid-template-columns: 1fr; }
+      .trust-footer { padding: 16px; border-radius: 18px; }
+
+      .mobile-dock {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        max-width: 100vw;
+        z-index: 55;
+        background: rgba(255, 255, 255, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border);
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.35fr) minmax(0, 1fr);
+        gap: 8px;
+        box-shadow: 0 -6px 22px rgba(16, 36, 32, 0.08);
+      }
+
+      .dock-btn {
+        height: 42px;
+        border-radius: 11px;
+        font-size: 13px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        text-decoration: none;
+        border: 1px solid var(--border-strong);
+        background: #FFFFFF;
+        color: var(--ink);
+        cursor: pointer;
+        font-family: inherit;
+        white-space: nowrap;
+      }
+
+      .dock-btn.primary {
+        background: var(--brand);
+        border-color: var(--brand);
+        color: #FFFFFF;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .nav-pill { padding: 0 7px; font-size: 11px; }
+      .brand-logo-img { height: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== STICKY HEADER ==================== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-link" href="./v5-official.html" aria-label="Flowfield 流域科技官网">
+        <img class="brand-logo-img" src="./assets/web-logo.png" alt="Flowfield 流域科技" onerror="this.src='https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png'" />
+        <span class="brand-divider"></span>
+        <span class="brand-doc-tag" data-i18n="headerTag">出海增长诊断样板</span>
+      </a>
+      <nav class="header-nav" aria-label="Primary Navigation">
+        <a class="nav-pill" href="./v5-official.html" data-i18n="navHome">← 返回流域官网</a>
+        <a class="nav-pill accent" href="./card-biaoge.html" data-i18n="navBiaoge">联系标哥</a>
+        <button class="lang-btn" id="langToggle" type="button" aria-label="Switch Language">EN</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== REPORT HERO & DUAL-TRACK SWITCHER ==================== -->
+    <section class="report-hero">
+      <div class="dossier-card">
+        <div class="dossier-topbar">
+          <div class="dossier-meta-left">
+            <span class="live-badge"><span class="live-dot"></span><span data-i18n="editionBadge">50% 免费试读版 · 脱敏实战样板</span></span>
+            <span class="dossier-id mono" id="reportDocId">DOC ID: FF-DIAG-2026-APPAREL</span>
+          </div>
+          <div class="unlock-progress-pill">
+            <span data-i18n="progressText">当前可读：3 / 6 模块（50%）</span>
+            <span class="progress-bar-mini" aria-hidden="true"><span class="progress-bar-fill"></span></span>
+          </div>
+        </div>
+
+        <div class="dossier-body">
+          <div class="report-kicker" data-i18n="heroKicker">FLOWFIELD GROWTH DIAGNOSTIC · 出海短视频商业调研</div>
+          <h1 class="report-title">
+            <span data-i18n="heroTitlePre">《出海短视频增长初步调研报告》</span><span class="highlight" data-i18n="heroTitleEm">免费试读半份</span>
+          </h1>
+          <p class="report-subtitle" data-i18n="heroSubtitle">
+            拒绝千篇一律的流水线粗制试片，我们先用一份真正能指导起盘的商业诊断证明专业度。下方提供两大赛道真实脱敏样板——前 50% 免费完整开放，后 50%（500 条测爆排期表、1 分钟广电级剧情分镜与 10 万+ 实测样片）可联系标哥按你的类目 1 对 1 解锁。
+          </p>
+
+          <!-- Dual-Track Switcher -->
+          <div class="switcher-wrap" role="tablist" aria-label="选择调研赛道样板">
+            <button class="track-tab active" type="button" role="tab" aria-selected="true" data-track="apparel" id="tabApparel">
+              <div class="track-tab-head">
+                <span class="track-badge" data-i18n="trackABadge">方案 A · 多账号矩阵大卖参考</span>
+                <span class="track-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="track-name" data-i18n="trackAName">跨境服饰 / 大码女装白牌转型出海</div>
+              <div class="track-desc" data-i18n="trackADesc">解决从铺货转精品白牌、多账号起号慢、实拍成本高、普通 AI 视频转化差等核心痛点</div>
+            </button>
+
+            <button class="track-tab" type="button" role="tab" aria-selected="false" data-track="pethome" id="tabPetHome">
+              <div class="track-tab-head">
+                <span class="track-badge" data-i18n="trackBBadge">方案 B · 上市品牌及独立站参考</span>
+                <span class="track-check" aria-hidden="true">✓</span>
+              </div>
+              <div class="track-name" data-i18n="trackBName">宠物用品 / 家居高客单单品出海</div>
+              <div class="track-desc" data-i18n="trackBDesc">解决产品结构一致性红线、15s UGC 快速测爆 + 1 分钟广电级剧情带货破圈溢价</div>
+            </button>
+          </div>
+
+          <!-- 6-Module Navigation Strip -->
+          <div class="chapter-strip">
+            <a class="chap-item" href="#mod01"><span class="chap-num mono">01</span><span class="chap-text" data-i18n="chap1">流量机会诊断</span></a>
+            <a class="chap-item" href="#mod02"><span class="chap-num mono">02</span><span class="chap-text" data-i18n="chap2">竞品痛点拆解</span></a>
+            <a class="chap-item" href="#mod03"><span class="chap-num mono">03</span><span class="chap-text" data-i18n="chap3">3套爆款方向</span></a>
+            <a class="chap-item locked" href="#unlockGate"><span class="chap-num mono">🔒04</span><span class="chap-text" data-i18n="chap4">500条排期表</span></a>
+            <a class="chap-item locked" href="#unlockGate"><span class="chap-num mono">🔒05</span><span class="chap-text" data-i18n="chap5">剧情完整分镜</span></a>
+            <a class="chap-item locked" href="#unlockGate"><span class="chap-num mono">🔒06</span><span class="chap-text" data-i18n="chap6">10万+实测样片</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== DYNAMIC REPORT STAGE ==================== -->
+    <div id="dynamicStage" class="dynamic-stage">
+
+      <!-- MODULE 01: MARKET & TRAFFIC OPPORTUNITY -->
+      <section class="report-section" id="mod01">
+        <div class="sec-header">
+          <div>
+            <div class="sec-badge-row">
+              <span class="mod-tag mono">MODULE 01</span>
+              <span class="free-pill" data-i18n="freeUnlocked">✓ 免费完整试读</span>
+            </div>
+            <h2 class="sec-title" id="m1Title">目标市场与 TikTok / IG 流量机会诊断</h2>
+            <p class="sec-lead" id="m1Lead"></p>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="m1Kpis"></div>
+
+        <div class="landscape-box">
+          <div class="landscape-head">
+            <div class="landscape-title" id="m1LandTitle">竞争格局扫描：当前品类内容生态的三大阵营</div>
+            <div class="landscape-sub" id="m1LandSub">基于北美 / 欧洲 TikTok Shop 与 IG Reels 实战复盘</div>
+          </div>
+          <div class="landscape-grid" id="m1Landscape"></div>
+        </div>
+      </section>
+
+      <!-- MODULE 02: COMPETITOR CONTENT PAIN POINTS -->
+      <section class="report-section" id="mod02">
+        <div class="sec-header">
+          <div>
+            <div class="sec-badge-row">
+              <span class="mod-tag mono">MODULE 02</span>
+              <span class="free-pill" data-i18n="freeUnlocked">✓ 免费完整试读</span>
+            </div>
+            <h2 class="sec-title" id="m2Title">竞品内容痛点拆解（为什么 90% 卖家投流亏钱）</h2>
+            <p class="sec-lead" id="m2Lead"></p>
+          </div>
+        </div>
+
+        <div class="pain-list" id="m2Pains"></div>
+
+        <!-- Real Editorial Craft Contrast Slider -->
+        <div class="craft-compare-box">
+          <div class="craft-compare-head">
+            <div class="craft-compare-title" data-i18n="craftTitle">视觉实测对比：为什么普通低价 AI 跑不动，而精品商业成片能直接转化？</div>
+            <span class="craft-compare-tip" data-i18n="craftTip">← 左右拖动滑块对比成片质感 →</span>
+          </div>
+          <div class="compare-stage" id="compareStage">
+            <img class="compare-img" src="./assets/compare-generic-ai-v5.jpg" alt="普通低价 AI 批量货" onerror="this.src='./assets/compare-generic-ai.jpg'" />
+            <div class="compare-after-wrap" id="compareAfterWrap">
+              <img class="compare-img" src="./assets/compare-flowfield-craft.jpg" alt="流域精品商业带货成片" />
+            </div>
+            <span class="compare-pill left" data-i18n="cmpLeft">✕ 普通低价 AI 批量货</span>
+            <span class="compare-pill right" data-i18n="cmpRight">✓ 流域 500 条精品带货成片</span>
+            <div class="compare-divider" id="compareDivider">
+              <div class="compare-knob" aria-hidden="true">⇄</div>
+            </div>
+            <input class="compare-range" id="compareRange" type="range" min="8" max="92" value="52" aria-label="滑动对比普通 AI 与流域精品成片质感" />
+          </div>
+          <div class="compare-captions">
+            <div class="cc-item">
+              <strong data-i18n="cmpCapBadT">普通 AI 批量货（投流亏钱重灾区）：</strong>
+              <span data-i18n="cmpCapBadP">塑胶蜡感假皮肤、生硬棚光、面料纹理与五金拉链模糊变形，欧美用户第 1 秒即划走。</span>
+            </div>
+            <div class="cc-item good">
+              <strong data-i18n="cmpCapGoodT">流域精品带货成片（编导逐帧把关）：</strong>
+              <span data-i18n="cmpCapGoodP">美式黄金时段自然光、真实面料肌理与结构 1:1 锁定、自然手势互动，兼具原生 KOC 信任感与规模化产能。</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MODULE 03: 3 ACTIONABLE VIDEO DIRECTIONS -->
+      <section class="report-section" id="mod03">
+        <div class="sec-header">
+          <div>
+            <div class="sec-badge-row">
+              <span class="mod-tag mono">MODULE 03</span>
+              <span class="free-pill" data-i18n="freeUnlocked">✓ 免费完整试读</span>
+            </div>
+            <h2 class="sec-title" id="m3Title">3 套可直接落地的爆款视频方向（UGC 达人种草 + 广电级剧情带货）</h2>
+            <p class="sec-lead" id="m3Lead"></p>
+          </div>
+        </div>
+
+        <div class="dir-grid" id="m3Dirs"></div>
+      </section>
+
+      <!-- ==================== 50% DIVIDER ==================== -->
+      <div class="halfway-divider">
+        <span class="halfway-line"></span>
+        <div class="halfway-pill">
+          <span>🔒</span>
+          <span data-i18n="halfwayText">前 50% 免费试读至此结束 · <span class="mint">后 50% 为完整落地排期与实测样片</span></span>
+        </div>
+        <span class="halfway-line"></span>
+      </div>
+
+      <!-- ==================== SECOND HALF: 50% FROSTED LOCK GATE ==================== -->
+      <section class="lock-gate-wrapper" id="unlockGate" aria-label="解锁完整版调研报告">
+
+        <!-- Layer 1: Richly Typeset Blurred Modules 04, 05, 06 -->
+        <div class="locked-backdrop" aria-hidden="true">
+          <!-- Blurred Module 04 -->
+          <div class="locked-mod">
+            <div class="locked-mod-head">
+              <div class="locked-mod-title" id="blurM4Title">🔒 模块 04：《30 天 500 条测爆放量排期与多账号分配表》</div>
+              <span class="mono">LOCKED · PAGE 09-14</span>
+            </div>
+            <table class="mock-table" id="blurM4Table"></table>
+          </div>
+
+          <!-- Blurred Module 05 -->
+          <div class="locked-mod">
+            <div class="locked-mod-head">
+              <div class="locked-mod-title" id="blurM5Title">🔒 模块 05：《1 分钟广电级海外剧情带货完整分镜脚本（含对白与镜头设计）》</div>
+              <span class="mono">LOCKED · PAGE 15-21</span>
+            </div>
+            <table class="mock-table" id="blurM5Table"></table>
+          </div>
+
+          <!-- Blurred Module 06 -->
+          <div class="locked-mod">
+            <div class="locked-mod-head">
+              <div class="locked-mod-title" id="blurM6Title">🔒 模块 06：《同品类已验证 10 万+ 播放实测样片与拆解合集》</div>
+              <span class="mono">LOCKED · VIDEO VAULT</span>
+            </div>
+            <div class="mock-reels-grid">
+              <div class="mock-reel-card">
+                <img class="mock-reel-img" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg" alt="" />
+                <div class="mock-reel-body">10.1万播放 · 互动率 2.03% · 试穿种草拆解</div>
+              </div>
+              <div class="mock-reel-card">
+                <img class="mock-reel-img" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg" alt="" />
+                <div class="mock-reel-body">31.4万播放 · 居家自然光开箱拆解</div>
+              </div>
+              <div class="mock-reel-card">
+                <img class="mock-reel-img" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp" alt="" />
+                <div class="mock-reel-body">60.3万播放 · 第一视角实装测爆拆解</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Layer 2: Frosted Glass Veil -->
+        <div class="frosted-veil" aria-hidden="true"></div>
+
+        <!-- Layer 3: Visible Locked Outlines + Centered High-Conversion Unlock Card -->
+        <div class="unlock-layer">
+          <!-- 3 Locked Module Preview Chips -->
+          <div class="locked-outline-grid">
+            <div class="locked-outline-card">
+              <span class="lock-chip">🔒 MODULE 04</span>
+              <div class="locked-outline-h" data-i18n="lock4H">《30 天 500 条测爆放量排期与多账号分配表》</div>
+              <div class="locked-outline-p" id="lock4P"></div>
+            </div>
+            <div class="locked-outline-card">
+              <span class="lock-chip">🔒 MODULE 05</span>
+              <div class="locked-outline-h" data-i18n="lock5H">《1 分钟广电级海外剧情带货完整分镜脚本》</div>
+              <div class="locked-outline-p" id="lock5P"></div>
+            </div>
+            <div class="locked-outline-card">
+              <span class="lock-chip">🔒 MODULE 06</span>
+              <div class="locked-outline-h" data-i18n="lock6H">《同品类已验证 10 万+ 播放实测样片与拆解合集》</div>
+              <div class="locked-outline-p" id="lock6P"></div>
+            </div>
+          </div>
+
+          <!-- Centered Floating High-Conversion Unlock Card -->
+          <div class="unlock-card">
+            <div class="unlock-card-banner">
+              <div>
+                <div class="unlock-kicker" data-i18n="unlockKicker">✦ 免费领取后半份完整版 · 1 对 1 匹配你的真实类目</div>
+                <h2 class="unlock-title" data-i18n="unlockTitle">免费解锁完整版调研报告 &amp; 预约看同品类实测样片</h2>
+                <p class="unlock-sub" data-i18n="unlockSub">提交后即生成你的专属报告编号，由标哥（8 年跨境增长操盘手）发你完整版 PDF 策略包与对应类目实测成片。</p>
+              </div>
+            </div>
+
+            <div class="unlock-body">
+              <!-- Left: Lead Form / Generated Report Code Voucher -->
+              <div class="unlock-form-col">
+                <p class="form-intro" data-i18n="formIntro">
+                  填写 3 项基本信息，系统将为你生成专属报告编号，同时为你定制匹配当前赛道的《500 条排期模板 + 剧情分镜 + 实测样片库》访问权限：
+                </p>
+
+                <form class="lead-form" id="unlockForm">
+                  <div class="field-group">
+                    <label class="field-lbl" for="fCompany" data-i18n="lblCompany">公司 / 称呼 *</label>
+                    <input class="field-input" id="fCompany" type="text" required placeholder="例如：某跨境服饰品牌 · 陈总" data-i18n-ph="phCompany" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-lbl" for="fCategory" data-i18n="lblCategory">主力品类 / 店铺或产品链接 *</label>
+                    <input class="field-input" id="fCategory" type="text" required placeholder="例如：欧美大码女装 / TikTok Shop 或独立站链接" />
+                  </div>
+                  <div class="field-group">
+                    <label class="field-lbl" for="fContact" data-i18n="lblContact">微信号 / 手机号 *</label>
+                    <input class="field-input" id="fContact" type="text" required placeholder="用于发送完整版调研报告及预约看片" data-i18n-ph="phContact" />
+                  </div>
+                  <button class="btn btn-brand" type="submit" id="unlockSubmitBtn" data-i18n="btnUnlock">
+                    立即生成专属报告编号 · 解锁后半份 →
+                  </button>
+                </form>
+
+                <!-- Voucher State After Submission -->
+                <div class="voucher-box" id="voucherBox" role="status" aria-live="polite">
+                  <div class="voucher-head" data-i18n="voucherHead">✓ 已为您生成专属完整版解锁凭证</div>
+                  <div class="voucher-code-pill">
+                    <div>
+                      <div style="font-size:11px;color:rgba(255,255,255,0.72);" data-i18n="voucherCodeLbl">专属报告编号</div>
+                      <div class="voucher-code-val mono" id="voucherCodeVal">FF-APP-2026-8842</div>
+                    </div>
+                    <button class="btn" style="height:34px;font-size:12px;background:#54BDA4;color:#0C211D;padding:0 12px;" type="button" id="copyCodeBtn" data-i18n="btnCopyCode">复制编号</button>
+                  </div>
+                  <p class="voucher-desc" id="voucherDesc"></p>
+                  <div class="voucher-actions">
+                    <button class="btn btn-brand" style="height:40px;font-size:12.5px;" type="button" id="copyGreetingBtn" data-i18n="btnCopyGreeting">复制微信号 + 报告编号</button>
+                    <button class="btn btn-outline" style="height:40px;font-size:12.5px;" type="button" id="resetFormBtn" data-i18n="btnResetForm">修改品类信息</button>
+                  </div>
+                </div>
+
+                <div class="form-privacy" data-i18n="formPrivacy">
+                  🛡️ 严格商业保密：仅用于 1 对 1 发送完整版报告与同品类实测成片，绝不外泄。
+                </div>
+              </div>
+
+              <!-- Right: Direct Biao Ge WeChat QR + One-Click Contact -->
+              <aside class="biaoge-col" aria-label="联系标哥解锁">
+                <div class="bg-mini-profile">
+                  <img class="bg-avatar" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg" alt="标哥" />
+                  <div>
+                    <div class="bg-name" data-i18n="bgName">标哥（刘志标）</div>
+                    <div class="bg-role" data-i18n="bgRole">联合创始人 · 商务与增长负责人</div>
+                    <div class="bg-sub" data-i18n="bgSub">8 年跨境实战 · 亲自发报告 &amp; 聊起盘</div>
+                  </div>
+                </div>
+
+                <div class="qr-frame">
+                  <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/contact-mingjian.png" alt="流域科技标哥微信二维码" />
+                </div>
+
+                <div class="wx-id-chip">
+                  <span data-i18n="wxLabel">微信：</span>
+                  <strong class="mono">flowfield_biaoge</strong>
+                </div>
+
+                <div class="bg-btn-grid">
+                  <button class="btn btn-forest" type="button" id="copyWxBtn" data-i18n="btnCopyWx">一键复制微信</button>
+                  <a class="btn btn-outline" href="tel:+8613900000001" data-i18n="btnCall">一键拨号</a>
+                </div>
+
+                <a class="bg-card-link" href="./card-biaoge.html" data-i18n="btnBgCard">
+                  查看标哥电子名片 ↗
+                </a>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ==================== TRUST FOOTER ==================== -->
+    <footer class="trust-footer">
+      <div class="trust-left">
+        <div class="trust-pills">
+          <span class="trust-pill" data-i18n="tp1">5 位全职主创直管</span>
+          <span class="trust-pill" data-i18n="tp2">110万+ 公开实测播放</span>
+          <span class="trust-pill" data-i18n="tp3">5 本出版社 AI 专著背书</span>
+          <span class="trust-pill" data-i18n="tp4">服务上市公司与出海大卖</span>
+        </div>
+        <div class="trust-copy" data-i18n="footerCopy">深圳市流域云图科技有限公司 · Flowfield Global · 仅用于出海增长诊断与商业交流</div>
+      </div>
+      <div class="trust-links">
+        <a class="nav-pill" href="./v5-official.html" data-i18n="footHome">返回流域官网</a>
+        <a class="nav-pill" href="./card-biaoge.html" data-i18n="footBiaoge">标哥电子名片</a>
+        <a class="nav-pill" href="./v5-cards-hub.html" data-i18n="footTeam">5 人主创名片</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ==================== MOBILE FIXED BOTTOM DOCK ==================== -->
+  <div class="mobile-dock" aria-label="快捷联系栏">
+    <a class="dock-btn" href="tel:+8613900000001" data-i18n="dockCall">一键拨号</a>
+    <button class="dock-btn primary" type="button" id="dockUnlockBtn" data-i18n="dockUnlock">免费解锁完整版</button>
+    <button class="dock-btn" type="button" id="dockQrBtn" data-i18n="dockWx">加标哥微信</button>
+  </div>
+
+  <!-- ==================== WECHAT QR MODAL ==================== -->
+  <div class="modal-overlay" id="qrModal" role="dialog" aria-modal="true" aria-labelledby="qrModalTitle">
+    <div class="modal-sheet">
+      <div style="font-size:17px;font-weight:800;color:var(--ink);" id="qrModalTitle" data-i18n="modalTitle">加标哥微信 · 解锁完整报告</div>
+      <div style="font-size:12.5px;color:var(--muted);line-height:1.5;" data-i18n="modalSub">长按识别或截图扫码，发送你的品类/报告编号，获取完整版 500 条排期与同品类实测样片</div>
+      <div class="qr-frame" style="width:190px;height:190px;">
+        <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/contact-mingjian.png" alt="标哥微信二维码" />
+      </div>
+      <div class="wx-id-chip">
+        <span data-i18n="wxLabel">微信：</span>
+        <strong class="mono">flowfield_biaoge</strong>
+      </div>
+      <div class="bg-btn-grid" style="margin-top:4px;">
+        <button class="btn btn-brand" type="button" id="modalCopyWxBtn" data-i18n="btnCopyWx">一键复制微信</button>
+        <a class="btn btn-outline" href="./card-biaoge.html" data-i18n="modalCard">标哥名片</a>
+      </div>
+      <button type="button" id="closeQrModalBtn" style="margin-top:4px;background:none;border:none;color:var(--muted);font-size:13px;font-weight:600;cursor:pointer;padding:6px 14px;" data-i18n="modalClose">关闭窗口</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const WECHAT_ID = 'flowfield_biaoge';
+    const PHONE_NUM = '+86 139 0000 0001';
+
+    let currentLang = 'zh';
+    let currentTrack = 'apparel';
+    let lastReportCode = '';
+
+    /* ==================== STATIC UI TRANSLATIONS ==================== */
+    const UI_TEXT = {
+      zh: {
+        headerTag: '出海增长诊断样板',
+        navHome: '← 返回流域官网',
+        navBiaoge: '联系标哥',
+        editionBadge: '50% 免费试读版 · 脱敏实战样板',
+        progressText: '当前可读：3 / 6 模块（50%）',
+        heroKicker: 'FLOWFIELD GROWTH DIAGNOSTIC · 出海短视频商业调研',
+        heroTitlePre: '《出海短视频增长初步调研报告》',
+        heroTitleEm: '免费试读半份',
+        heroSubtitle: '拒绝千篇一律的流水线粗制试片，我们先用一份真正能指导起盘的商业诊断证明专业度。下方提供两大赛道真实脱敏样板——前 50% 免费完整开放，后 50%（500 条测爆排期表、1 分钟广电级剧情分镜与 10 万+ 实测样片）可联系标哥按你的类目 1 对 1 解锁。',
+        trackABadge: '方案 A · 多账号矩阵大卖参考',
+        trackAName: '跨境服饰 / 大码女装白牌转型出海',
+        trackADesc: '解决从铺货转精品白牌、多账号起号慢、实拍成本高、普通 AI 视频转化差等核心痛点',
+        trackBBadge: '方案 B · 上市品牌及独立站参考',
+        trackBName: '宠物用品 / 家居高客单单品出海',
+        trackBDesc: '解决产品结构一致性红线、15s UGC 快速测爆 + 1 分钟广电级剧情带货破圈溢价',
+        chap1: '流量机会诊断',
+        chap2: '竞品痛点拆解',
+        chap3: '3套爆款方向',
+        chap4: '500条排期表',
+        chap5: '剧情完整分镜',
+        chap6: '10万+实测样片',
+        freeUnlocked: '✓ 免费完整试读',
+        craftTitle: '视觉实测对比：为什么普通低价 AI 跑不动，而精品商业成片能直接转化？',
+        craftTip: '← 左右拖动滑块对比成片质感 →',
+        cmpLeft: '✕ 普通低价 AI 批量货',
+        cmpRight: '✓ 流域 500 条精品带货成片',
+        cmpCapBadT: '普通 AI 批量货（投流亏钱重灾区）：',
+        cmpCapBadP: '塑胶蜡感假皮肤、生硬棚光、面料纹理与五金拉链模糊变形，欧美用户第 1 秒即划走。',
+        cmpCapGoodT: '流域精品带货成片（编导逐帧把关）：',
+        cmpCapGoodP: '美式黄金时段自然光、真实面料肌理与结构 1:1 锁定、自然手势互动，兼具原生 KOC 信任感与规模化产能。',
+        halfwayText: '前 50% 免费试读至此结束 · <span class="mint">后 50% 为完整落地排期与实测样片</span>',
+        lock4H: '《30 天 500 条测爆放量排期与多账号分配表》',
+        lock5H: '《1 分钟广电级海外剧情带货完整分镜脚本》',
+        lock6H: '《同品类已验证 10 万+ 播放实测样片与拆解合集》',
+        unlockKicker: '✦ 免费领取后半份完整版 · 1 对 1 匹配你的真实类目',
+        unlockTitle: '免费解锁完整版调研报告 & 预约看同品类实测样片',
+        unlockSub: '提交后即生成你的专属报告编号，由标哥（8 年跨境增长操盘手）发你完整版 PDF 策略包与对应类目实测成片。',
+        formIntro: '填写 3 项基本信息，系统将为你生成专属报告编号，同时为你定制匹配当前赛道的《500 条排期模板 + 剧情分镜 + 实测样片库》访问权限：',
+        lblCompany: '公司 / 称呼 *',
+        phCompany: '例如：某跨境服饰品牌 · 陈总',
+        lblCategory: '主力品类 / 店铺或产品链接 *',
+        lblContact: '微信号 / 手机号 *',
+        phContact: '用于发送完整版调研报告及预约看片',
+        btnUnlock: '立即生成专属报告编号 · 解锁后半份 →',
+        voucherHead: '✓ 已为您生成专属完整版解锁凭证',
+        voucherCodeLbl: '专属报告编号',
+        btnCopyCode: '复制编号',
+        btnCopyGreeting: '复制微信号 + 报告编号',
+        btnResetForm: '修改品类信息',
+        formPrivacy: '🛡️ 严格商业保密：仅用于 1 对 1 发送完整版报告与同品类实测成片，绝不外泄。',
+        bgName: '标哥（刘志标）',
+        bgRole: '联合创始人 · 商务与增长负责人',
+        bgSub: '8 年跨境实战 · 亲自发报告 & 聊起盘',
+        wxLabel: '微信：',
+        btnCopyWx: '一键复制微信',
+        btnCall: '一键拨号',
+        btnBgCard: '查看标哥电子名片 ↗',
+        tp1: '5 位全职主创直管',
+        tp2: '110万+ 公开实测播放',
+        tp3: '5 本出版社 AI 专著背书',
+        tp4: '服务上市公司与出海大卖',
+        footerCopy: '深圳市流域云图科技有限公司 · Flowfield Global · 仅用于出海增长诊断与商业交流',
+        footHome: '返回流域官网',
+        footBiaoge: '标哥电子名片',
+        footTeam: '5 人主创名片',
+        dockCall: '一键拨号',
+        dockUnlock: '免费解锁完整版',
+        dockWx: '加标哥微信',
+        modalTitle: '加标哥微信 · 解锁完整报告',
+        modalSub: '长按识别或截图扫码，发送你的品类/报告编号，获取完整版 500 条排期与同品类实测样片',
+        modalCard: '标哥名片',
+        modalClose: '关闭窗口',
+        lblBad: '✕ 90% 卖家踩坑现状',
+        lblGood: '✓ 高转化商业破局解法',
+        lblHook: '🎯 核心钩子（前 3 秒）',
+        lblVisual: '🎬 视觉呈现重点',
+        lblPool: '📈 适用账号与流量池',
+        dirCta: '解锁该方向完整分镜与实测样片 →'
+      },
+      en: {
+        headerTag: 'Growth Diagnostic Sample',
+        navHome: '← Flowfield Home',
+        navBiaoge: 'Contact Biao Ge',
+        editionBadge: '50% Free Preview · Anonymized Field Sample',
+        progressText: 'Unlocked: 3 / 6 Modules (50%)',
+        heroKicker: 'FLOWFIELD GROWTH DIAGNOSTIC · SHORT-VIDEO COMMERCE REPORT',
+        heroTitlePre: 'Cross-Border Short-Video Growth Diagnostic — ',
+        heroTitleEm: 'Free 50% Preview',
+        heroSubtitle: 'Instead of generic mass-produced test clips, we prove our commercial depth upfront with an actionable growth diagnostic. Switch between two anonymized real-world tracks below—the first 50% is completely open; connect with Biao Ge to unlock the remaining 50% (500-video rollout calendar, 60s story script & 100K+ verified reels) tailored to your SKU.',
+        trackABadge: 'Track A · Multi-Account Seller Benchmark',
+        trackAName: 'Cross-Border Apparel / Plus-Size Private Label',
+        trackADesc: 'Solves transition from mass listing to branded DTC, slow multi-account ramp-up, pricey shoots & low-converting AI ads.',
+        trackBBadge: 'Track B · Listed Brand & DTC Benchmark',
+        trackBName: 'High-Ticket Pet Gear & Home DTC Flagships',
+        trackBDesc: 'Solves strict product structural accuracy, 15s UGC angle testing + 60s TV-grade story commerce for premium AOV.',
+        chap1: 'Market & Traffic',
+        chap2: 'Pain Breakdown',
+        chap3: '3 Winning Angles',
+        chap4: '500-Cut Schedule',
+        chap5: '60s Story Script',
+        chap6: '100K+ Reels Vault',
+        freeUnlocked: '✓ Free Full Preview',
+        craftTitle: 'Visual Proof: Why Low-Cost AI Burns Ad Spend vs. Crafted Commercial Reels',
+        craftTip: '← Drag slider to compare frame craft →',
+        cmpLeft: '✕ Generic Low-Cost AI Batch',
+        cmpRight: '✓ Flowfield Crafted Commercial Scale',
+        cmpCapBadT: 'Generic AI Batch (High Ad Waste):',
+        cmpCapBadP: 'Waxy plastic skin, harsh studio glare, warped fabric & zippers — US/EU shoppers swipe past in under 1 second.',
+        cmpCapGoodT: 'Flowfield Commercial Reels (Director QC):',
+        cmpCapGoodP: 'Golden-hour daylight realism, 1:1 locked fabric & hardware fidelity, natural hands — authentic KOC trust at scale.',
+        halfwayText: 'End of 50% Free Preview · <span class="mint">Remaining 50% Includes Full Schedule & Verified Reels</span>',
+        lock4H: '30-Day 500-Video Testing Schedule & Multi-Account Matrix',
+        lock5H: '60s TV-Grade Overseas Story Commerce Full Shot-by-Shot Script',
+        lock6H: 'Verified 100K+ Views Category Reel Vault & Breakdown',
+        unlockKicker: '✦ Unlock Full Report Free · 1-on-1 Matched to Your SKU',
+        unlockTitle: 'Unlock Full Diagnostic Report & Book Category Reel Review',
+        unlockSub: 'Submit to generate your exclusive Report ID. Biao Ge (8-year cross-border operator) will send the full PDF playbook & matching category reels.',
+        formIntro: 'Fill in 3 quick details to generate your exclusive Report ID and unlock the full 500-video schedule, director storyboard & verified reel vault:',
+        lblCompany: 'Company / Your Name *',
+        phCompany: 'e.g., Apparel Brand Lead · Alex Chen',
+        lblCategory: 'Core Category / Store or SKU URL *',
+        lblContact: 'WeChat / WhatsApp / Phone *',
+        phContact: 'To deliver the full report & reel vault',
+        btnUnlock: 'Generate Exclusive Report ID · Unlock Full 50% →',
+        voucherHead: '✓ Exclusive Full-Report Unlock Pass Generated',
+        voucherCodeLbl: 'Exclusive Report ID',
+        btnCopyCode: 'Copy ID',
+        btnCopyGreeting: 'Copy WeChat ID + Report ID',
+        btnResetForm: 'Edit Details',
+        formPrivacy: '🛡️ Strictly confidential: used solely for 1-on-1 report delivery and category reel sharing.',
+        bgName: 'Biao Ge (Zhibiao Liu)',
+        bgRole: 'Co-Founder · Commercial & Growth Lead',
+        bgSub: '8 Yrs Cross-Border Seller · Direct 1-on-1 Review',
+        wxLabel: 'WeChat: ',
+        btnCopyWx: 'Copy WeChat ID',
+        btnCall: 'Call Directly',
+        btnBgCard: 'View Biao Ge Digital Card ↗',
+        tp1: '5 Full-Time Founding Leads',
+        tp2: '1.1M+ Verified Organic Views',
+        tp3: '5 Published AI Books',
+        tp4: 'Serving Listed & Top Sellers',
+        footerCopy: 'Flowfield Global · Shenzhen Flowfield Cloudtech Co., Ltd. · Growth Diagnostic Preview',
+        footHome: 'Official Site',
+        footBiaoge: 'Biao Ge Card',
+        footTeam: '5 Founders Hub',
+        dockCall: 'Call',
+        dockUnlock: 'Unlock Full Report',
+        dockWx: 'WeChat QR',
+        modalTitle: 'Connect with Biao Ge · Unlock Full Report',
+        modalSub: 'Scan QR or copy WeChat ID and send your Report ID to receive the 500-video schedule & verified category reels.',
+        modalCard: 'Digital Card',
+        modalClose: 'Close',
+        lblBad: '✕ Why 90% of Sellers Lose Money',
+        lblGood: '✓ High-Converting Commercial Fix',
+        lblHook: '🎯 Core Hook (First 3 Seconds)',
+        lblVisual: '🎬 Visual Execution Focus',
+        lblPool: '📈 Target Account & Traffic Pool',
+        dirCta: 'Unlock full storyboard & reels for this angle →'
+      }
+    };
+
+    /* ==================== DUAL-TRACK COMMERCIAL DATA ==================== */
+    const TRACK_DATA = {
+      apparel: {
+        docId: 'DOC ID: FF-DIAG-2026-APPAREL',
+        codePrefix: 'FF-APP',
+        zh: {
+          phCategory: '例如：欧美大码女装 / TikTok Shop 或独立站链接',
+          m1Title: '目标市场与 TikTok / IG 流量机会诊断（跨境服饰 · 大码女装）',
+          m1Lead: '针对正从传统铺货向精品白牌转型的服饰大卖：北美 TikTok Shop 与 IG Reels 正在重塑服饰分发逻辑，真实试穿内容与强情绪剧情成为打破低价内卷的关键杠杆。',
+          kpis: [
+            { label: '大码/包容尺码复购贡献', chip: '北美增长带', val: '38%+', accent: true, note: '欧美中大码及修身女装极度依赖“真实上身垂感”消除尺码顾虑，内容溢价空间显著。' },
+            { label: '真实试穿样本互动率', chip: '流域实测', val: '2.03%', accent: true, note: '参考流域服饰公开样本：单条 10.1 万自然播放，收藏 424 / 转发 302，远超静态图集。' },
+            { label: '爆款素材衰减窗口', chip: '高频刚需', val: '3–5 天', accent: false, note: '多账号矩阵起量依赖持续新鲜素材供给，海外寄样实拍 2–3 周周期根本追不上货盘节奏。' },
+            { label: '原生试穿 vs 棚拍转化', chip: '效率对比', val: '4.6×', accent: false, note: '去广告味的居家/街头自然光试穿，能大幅拉长前 3 秒停留，明显压低投流获客成本。' }
+          ],
+          landTitle: '竞争格局扫描：北美服饰内容生态三大阵营',
+          landSub: '脱敏实战模型 · 适配多 SKU / 多账号矩阵型跨境大卖',
+          landscape: [
+            { tag: '红海内卷区', h: '传统铺货搬运 & 廉价 AI 玩家', p: '货盘深但视频高度同质化；国内棚拍加字幕或低价套壳 AI 塑胶感重，平台判定低质限流，客单价被锁死在 $15 以下，投流 ROI 持续倒挂。', meta: '现状：流量越买越贵，难以沉淀品牌复购', opp: false },
+            { tag: '重资产慢周转区', h: '海外本土实拍中高端大牌', p: '签约欧美本土模特与摄影团队，质感优秀但单条成本高昂、寄样排期动辄 2–3 周，只能覆盖极少数主推款，无法支撑百款 SKU 同步测爆。', meta: '现状：品质高但产能受限，错失季节上新窗口', opp: false },
+            { tag: '🎯 核心突破洼地', h: '高频精品试穿 + 剧情破圈白牌矩阵', p: '保留大卖供应链与多账号矩阵优势，以“1:1 面料版型还原的原生试穿 UGC”高频测品，叠加热款“60 秒广电级自信剧情片”，把白牌卖出 $35–$68 品牌溢价。', meta: '机会：兼得大牌审美质感与百条级上新速度', opp: true }
+          ],
+          m2Title: '竞品内容痛点拆解（为什么 90% 服饰卖家投流亏钱）',
+          m2Lead: '大卖转型精品白牌最大的误区，是用“铺货思维做低质短视频”，结果不仅烧光投流预算，还拉高退货率与差评风险。',
+          pains: [
+            {
+              num: '痛点 01',
+              title: '低价 AI 塑胶感与版型失真，第 1 秒即被欧美买家划走',
+              bad: '市面低价批量生成的服饰视频常见蜡感假皮肤、手指穿帮、肩带与面料褶皱乱跳；用户一眼看穿“假广告”，即使点击下单也因货不对板导致高退货。',
+              good: '严格锁定重磅面料纹理、车线与收腰版型细节，采用美式自然窗光与真实肤质呈现，达到肉眼难辨的本土 KOC 原生试穿质感。',
+              impact: '前 3 秒完播明显抬升，从源头降低“买家秀落差”退货率'
+            },
+            {
+              num: '痛点 02',
+              title: '多账号矩阵起号慢，靠海外寄样实拍赶不上新品窗口',
+              bad: '服饰强季节性、多尺码多花色；海外寄样找达人履约不稳定、返片周期长达 14–21 天，往往视频刚剪好，爆款窗口期已经结束。',
+              good: '按肤色、身材尺码与通勤/度假/晚宴场景搭建日更内容节奏，新品样衣图就位即可在 3–5 天内批量上线多角度试穿矩阵，抢占冷启黄金期。',
+              impact: '测爆周转效率大幅提速，支撑多账号矩阵稳定日更出单'
+            },
+            {
+              num: '痛点 03',
+              title: '只会“站着转两圈”，毫无情绪价值，被迫陷入低价血拼',
+              bad: '90% 白牌账号全屏都是单调的挂拍或干巴巴转圈展示，没有生活方式代入感，用户看完只记住了“便宜”，根本不会主动关注品牌号。',
+              good: '日常用 15 秒 UGC 跑量测品，核心爆款配置前广电编导操盘的 1 分钟海外剧情短片（如大码自信约会/职场逆袭），用情绪共鸣建立品牌心智。',
+              impact: '大幅拉高收藏转发与自然破圈率，支撑客单价向上突破'
+            }
+          ],
+          m3Title: '3 套可直接落地的爆款视频方向（服饰 / 大码女装实战）',
+          m3Lead: '覆盖「日常矩阵测爆」与「旗舰主推破圈」双引擎，每套均经过真实海外用户审美习惯打磨，可直接进入脚本与排期落地。',
+          dirs: [
+            {
+              type: '15s UGC 达人测爆主力',
+              dur: '15–18 秒',
+              story: false,
+              title: '方向 01｜真实镜前「显瘦收腰实测」直击大码尺码焦虑',
+              hookQuote: '“I’m 5\'6\", size 14 — and this is the ONLY ribbed dress that doesn\'t cling to my waist.”',
+              hookNote: '真实微胖/大码欧美博主在卧室自然窗光下镜前入镜，前 3 秒直接拉扯腰部高弹面料，零废话打消“勒肉显胖”顾虑。',
+              visual: '保留真实居家床品与原木自然光，拒绝棚拍感；近景 1:1 锁定坑条罗纹纹理、肩带织带与收腰垂感，加入转身与坐下不起褶动态验证。',
+              pool: '多账号矩阵测爆主力模板；强适配 TikTok Shop 小黄车自然流，数据跑出后无缝衔接 Spark Ads 放量。'
+            },
+            {
+              type: '20s 痛点对比种草 UGC',
+              dur: '20–25 秒',
+              story: false,
+              title: '方向 02｜「$120 大牌 vs $39 宝藏平替」重磅面料质感盲测',
+              hookQuote: '“Stop paying $120 for basic loungewear — look closely at the fabric weight right here.”',
+              hookNote: '第一视角自然光下双手提领并近距离展示重磅织物垂感与五金拉链顺滑度，用强烈性价比反差锁住中产女性停留。',
+              visual: '强化 420GSM 厚实肌理、锁边车线与哑光五金微距特写，搭配自然环境音（拉链开合/布料手感），彻底击碎“白牌显廉价”刻板印象。',
+              pool: '白牌测评号、穿搭种草号与 IG Reels 视觉流量池；极易激发评论区询链与高收藏，反哺独立站高客单转化。'
+            },
+            {
+              type: '60s 广电级海外剧情带货',
+              dur: '55–65 秒',
+              story: true,
+              title: '方向 03｜《周末户外婚礼》大码女孩自信高光反转短剧',
+              hookQuote: '“She told me curvy girls shouldn’t wear fitted satin to a garden wedding...”',
+              hookNote: '电影级 35mm 浅景深推镜，开场 3 秒抛出欧美女性高度共鸣的身材偏见冲突，配合女主在暖阳试衣间坚定转身，强力拉满完播率。',
+              visual: '前广东广播电视台编导三幕叙事：偏见冲突（0-10s）→ 换装布料垂坠特写与闺蜜惊艳反应（11-35s）→ 户外晚宴自信步态高光（36-52s）→ 评论区问链接软收口（53-60s）。',
+              pool: '品牌旗舰官号 & 季度核心主推款破圈战役；主攻自然大流量池裂变转发，拉升品牌溢价与老客复购。'
+            }
+          ],
+          lock4P: '含 Week 1–4 起号测品节奏、10+ 矩阵账号人设分工、日更 15–20 条分配表与爆款加投节点。',
+          lock5P: '含《周末婚礼自信反转》12 镜完整分镜表、英文原生对白、景别运镜提示与情绪 BGM 节奏点。',
+          lock6P: '含欧美修身连衣裙（10.1万播放 / 2.03% 互动率）及同品类多条高转化实测原片与逐秒复盘。',
+          m4BlurHead: '🔒 模块 04：《30 天 500 条服饰矩阵测爆放量排期表》',
+          m4Rows: [
+            ['阶段周期', '账号矩阵分配', '核心内容配比', '交付条数', '考核目标'],
+            ['Week 1 · 冷启测钩子', '6 个垂类试穿号 + 2 个测评号', '80% 镜前试穿 UGC + 20% 面料对比', '110 条', '筛出前 3s 完播 Top 5 钩子'],
+            ['Week 2 · 多尺码裂变', '10 个矩阵号同步放量', '65% 尺码实测 + 25% 场景穿搭 + 10% 剧情', '140 条', '锁定 3–5 个高转化主推 SKU'],
+            ['Week 3 · 剧情破圈期', '旗舰官号领跑 + 矩阵切片承接', '50% 爆款复刻 + 30% 对比测评 + 20% 60s短剧', '130 条', '拉升自然流量占比与品牌搜索'],
+            ['Week 4 · 放量收割期', '全矩阵 + Spark Ads 协同', '爆款角度多肤色/多场景规模延续', '120 条', '稳住 ROI 并沉淀高复购人群']
+          ],
+          m5BlurHead: '🔒 模块 05：《1 分钟广电级服饰剧情带货完整分镜脚本》',
+          m5Rows: [
+            ['时间轴', '景别与镜头设计', '画面与服装细节锁帧', '英文原生台词 / 情绪点'],
+            ['00–03s', '中近景缓慢推镜 · 浅景深', '女主暖阳试衣间背身转头，缎面光感自然呈现', '"She told me curvy girls shouldn\'t wear fitted satin..."'],
+            ['04–15s', '微距特写 + 闺蜜反应切镜', '手部轻抚腰线褶皱，1:1 锁帧版型剪裁不紧绷', '"I almost returned it—until I saw how it holds my waist."'],
+            ['16–42s', '户外逆光跟拍 · 电影暖调', '花园婚礼现场自然步态，全场回头目光制造高光', '"Confidence isn\'t a dress size. It\'s the right cut."'],
+            ['43–60s', '微笑特写 + 软性互动收口', '评论区弹窗互动引导查看同款尺码与配色', '"Drop your size below—linking all 4 colors right here."']
+          ]
+        },
+        en: {
+          phCategory: 'e.g., US Plus-Size Apparel / TikTok Shop or DTC URL',
+          m1Title: 'Target Market & TikTok / IG Traffic Opportunity (Apparel & Plus-Size)',
+          m1Lead: 'Built for high-SKU apparel sellers transitioning from mass listing to branded DTC: authentic try-on UGC and cinematic storytelling are now the primary levers to escape low-price wars on US TikTok Shop & IG Reels.',
+          kpis: [
+            { label: 'Plus & Inclusive Size Repeat', chip: 'US Growth Band', val: '38%+', accent: true, note: 'Curve & fitted apparel buyers rely heavily on authentic drape & fit proof to overcome sizing hesitation.' },
+            { label: 'Verified Try-On Eng. Rate', chip: 'Flowfield Data', val: '2.03%', accent: true, note: 'Based on our verified apparel reel: 101K organic views, 424 saves & 302 shares—far outperforming catalog slides.' },
+            { label: 'Creative Fatigue Window', chip: 'Scale Cadence', val: '3–5 Days', accent: false, note: 'Multi-account matrices demand continuous fresh hooks; 2–3 week overseas sample shoots miss peak windows.' },
+            { label: 'Native Try-On vs Studio Lift', chip: 'Efficiency', val: '4.6×', accent: false, note: 'Authentic daylight home/street try-ons stop the scroll in the first 3 seconds and bring down paid CPA.' }
+          ],
+          landTitle: 'Competitive Landscape Scan: 3 Tiers in US Apparel Short-Video',
+          landSub: 'Anonymized field model · Tailored for multi-account cross-border apparel sellers',
+          landscape: [
+            { tag: 'Red Ocean', h: 'Mass Listing & Cheap AI Templates', p: 'Deep catalogs but repetitive recycled clips and plastic-looking AI avatars. Platforms throttle low-craft ads, locking AOV under $15 with eroding ad ROAS.', meta: 'Status: Rising CPA, zero brand equity or repeat buyers', opp: false },
+            { tag: 'Heavy & Slow', h: 'Traditional Overseas Studio Brands', p: 'Local US models and film crews deliver high aesthetics, but 2–3 week shipping and shooting cycles only cover a handful of hero styles—too slow for weekly drops.', meta: 'Status: Strong aesthetics, bottlenecked output speed', opp: false },
+            { tag: '🎯 Breakout Opportunity', h: 'High-Craft Try-On Matrix + Story Reels', p: 'Combine strong supply chain velocity with 1:1 fabric-accurate native try-on UGC at scale, layered with 60s TV-grade confidence stories to command $35–$68 AOV.', meta: 'Edge: Brand-level craft at multi-account testing velocity', opp: true }
+          ],
+          m2Title: 'Competitor Content Pain Points (Why 90% of Apparel Ads Lose Money)',
+          m2Lead: 'The biggest trap when shifting from mass listing to private label is treating short video like cheap bulk filler—burning ad spend while inflating return rates.',
+          pains: [
+            {
+              num: 'Pain 01',
+              title: 'Waxy AI artifacts & fabric warping trigger instant 1-second swipes',
+              bad: 'Low-cost AI batches produce plastic skin, melting fingers, and shifting seams. Western shoppers spot fake ads instantly—and mismatched expectations spike returns.',
+              good: 'Lock heavy-weight fabric grain, stitching, and waist drape 1:1 under golden-hour daylight with realistic skin texture for indistinguishable KOC authenticity.',
+              impact: 'Higher 3-second hold rate and lower fit-mismatch return losses'
+            },
+            {
+              num: 'Pain 02',
+              title: 'Slow multi-account ramp-up when relying on overseas sample shipping',
+              bad: 'Apparel is fiercely seasonal. Shipping samples to overseas creators suffers from low fulfillment and 14–21 day turnarounds—missing the trend window completely.',
+              good: 'Launch structured multi-size, multi-scene try-on waves within 3–5 days of sample photos arriving, capturing the golden 72-hour cold-start window.',
+              impact: 'Compresses SKU validation from 3 weeks down to days'
+            },
+            {
+              num: 'Pain 03',
+              title: 'Boring "spin-in-front-of-camera" clips trap brands in price wars',
+              bad: '90% of private labels only film lifeless 360-degree spins with discount stickers—giving viewers zero emotional reason to follow or pay full price.',
+              good: 'Pair daily 15s UGC winners with 60s TV-director emotional mini-stories (e.g., plus-size confidence moments) that earn organic shares and brand memory.',
+              impact: 'Multiplies saves & shares while defending premium pricing'
+            }
+          ],
+          m3Title: '3 Actionable Winning Video Directions (Apparel & Plus-Size)',
+          m3Lead: 'Dual-engine creative blueprint covering rapid multi-account UGC testing and TV-grade emotional breakout storytelling.',
+          dirs: [
+            {
+              type: '15s UGC Winner Engine',
+              dur: '15–18 sec',
+              story: false,
+              title: 'Angle 01 | Authentic Mirror "Waist-Fit Proof" for Curve Shoppers',
+              hookQuote: '“I’m 5\'6\", size 14 — and this is the ONLY ribbed dress that doesn\'t cling to my waist.”',
+              hookNote: 'Relatable US curve creator enters frame in natural bedroom daylight, gently stretching the ribbed waistband in the first 3 seconds to erase fit anxiety.',
+              visual: 'Authentic home bedroom daylight with zero studio glare; 1:1 close-up lock on ribbed texture, strap stitching, and side-profile movement without bunching.',
+              pool: 'Core multi-account testing template; native fit for TikTok Shop organic feeds and instant Spark Ads scaling.'
+            },
+            {
+              type: '20s Pain & Value Comparison',
+              dur: '20–25 sec',
+              story: false,
+              title: 'Angle 02 | "$120 Boutique vs. $39 Hidden Gem" Fabric Weight Test',
+              hookQuote: '“Stop paying $120 for basic loungewear — look closely at the fabric weight right here.”',
+              hookNote: 'POV window-light close-up lifting the collar and testing zipper glide to prove heavy-weight craftsmanship against luxury benchmarks.',
+              visual: 'Macro texture focus on 420GSM weave, reinforced seams, and matte hardware with crisp ambient sound—breaking cheap private-label skepticism.',
+              pool: 'Review accounts, styling pages & IG Reels; drives high saves, link inquiries, and DTC landing page conversion.'
+            },
+            {
+              type: '60s TV-Grade Story Commerce',
+              dur: '55–65 sec',
+              story: true,
+              title: 'Angle 03 | "The Garden Wedding" Confidence Transformation Short',
+              hookQuote: '“She told me curvy girls shouldn’t wear fitted satin to a garden wedding...”',
+              hookNote: '35mm shallow-depth push-in opening on a relatable body-confidence conflict, cutting to a poised sunlit dressing-room turn that locks watch time.',
+              visual: 'Directed by our ex-TV director in 3 acts: tension hook (0-10s) -> fabric drape detail & friend reaction (11-35s) -> outdoor golden-hour entrance (36-52s) -> soft comment CTA (53-60s).',
+              pool: 'Flagship brand channel & seasonal hero launches; engineered for organic breakout shares and higher AOV.'
+            }
+          ],
+          lock4P: 'Includes Week 1–4 launch cadence, 10+ matrix account roles, daily 15–20 cut allocation & Spark Ads scaling gates.',
+          lock5P: 'Includes 12-shot director storyboard for "The Garden Wedding", native English lines, framing cues & music beats.',
+          lock6P: 'Includes verified 101K-view (2.03% ER) try-on reel plus high-converting category reels with second-by-second breakdown.',
+          m4BlurHead: '🔒 Module 04: 30-Day 500-Video Apparel Matrix Rollout Calendar',
+          m4Rows: [
+            ['Phase', 'Matrix Allocation', 'Creative Mix', 'Volume', 'KPI Gate'],
+            ['Week 1 · Hook Cold Start', '6 Try-On + 2 Review Accts', '80% Mirror UGC + 20% Fabric Test', '110 Cuts', 'Identify Top 5 3s-hold hooks'],
+            ['Week 2 · Size & Scene Scale', '10 Active Matrix Accounts', '65% Fit Proof + 25% Outfit + 10% Story', '140 Cuts', 'Lock 3–5 hero winning SKUs'],
+            ['Week 3 · Story Breakout', 'Flagship + Matrix Clips', '50% Winner Iter + 30% Compare + 20% 60s', '130 Cuts', 'Lift organic reach & brand search'],
+            ['Week 4 · Paid + Organic Scale', 'Full Matrix + Spark Ads', 'Multi-persona expansion on proven winners', '120 Cuts', 'Sustain ROAS & build repeat base']
+          ],
+          m5BlurHead: '🔒 Module 05: 60s TV-Grade Apparel Story Full Shot Script',
+          m5Rows: [
+            ['Timecode', 'Shot & Framing', 'Visual & Garment Lock', 'Native English Voiceover'],
+            ['00–03s', 'Medium close push-in · 35mm', 'Sunlit dressing room turn, crisp satin drape', '"She told me curvy girls shouldn\'t wear fitted satin..."'],
+            ['04–15s', 'Macro detail + friend reaction', 'Hand smoothing waist seam, 1:1 locked cut', '"I almost returned it—until I saw how it holds my waist."'],
+            ['16–42s', 'Outdoor golden-hour tracking', 'Confident garden wedding walk, natural turn', '"Confidence isn\'t a dress size. It\'s the right cut."'],
+            ['43–60s', 'Warm smile + soft comment CTA', 'Comment overlay showing 4 colorways & sizes', '"Drop your size below—linking all 4 colors right here."']
+          ]
+        }
+      },
+
+      pethome: {
+        docId: 'DOC ID: FF-DIAG-2026-PETHOME',
+        codePrefix: 'FF-PET',
+        zh: {
+          phCategory: '例如：智能宠物用品 / 极简家居罗马帘 / 独立站链接',
+          m1Title: '目标市场与 TikTok / IG 流量机会诊断（宠物用品 · 高客单家居）',
+          m1Lead: '针对高客单宠物智能/耐用品与家居独立站品牌：产品客单价高、决策链条长，单靠图文详情页已难以促单，必须用“零畸变功能实测 + 家庭情感剧情”双轮驱动溢价成交。',
+          kpis: [
+            { label: '高客单内容转化甜点带', chip: '独立站主力', val: '$120–380', accent: true, note: '智能猫砂盆、饮水机、品质家居软装高度依赖真实居家场景演示完成信任闭环。' },
+            { label: '购前先看实测视频占比', chip: '欧美消费习惯', val: '68%', accent: true, note: '欧美中产养宠与家居买家普遍先搜 TikTok/IG 实拍体验，再回独立站或 Amazon 下单。' },
+            { label: '外观结构还原底线', chip: '品牌硬红线', val: '1 : 1', accent: false, note: '按键、工业轮廓、Logo 与材质肌理必须零变形锁帧，绝不允许出现廉价 AI 穿帮。' },
+            { label: 'UGC + 剧情双引擎复利', chip: '增长对比', val: '3.8×', accent: false, note: '15s UGC 快速测出高转化痛点，60s 家庭温情剧情承接破圈转发与高客单转化。' }
+          ],
+          landTitle: '竞争格局扫描：欧美宠物与家居高客单内容生态',
+          landSub: '脱敏实战模型 · 适配上市品牌、亚马逊精品大卖与 DTC 独立站',
+          landscape: [
+            { tag: '低转化冰冷区', h: '纯参数说明书式工厂视频', p: '白底棚拍、冰冷的“35dB 超静音 / 升级电机”字幕堆砌，毫无真实欧美家庭温度与生活痛点代入感，刷到即划走，高客单完全推不动。', meta: '现状：信息很全但毫无购买冲动，点击率持续偏低', opp: false },
+            { tag: '难控高成本区', h: '纯靠海外寄样找红人实拍', p: '大件宠物/家居产品跨境寄样成本高，宠物不配合镜头、欧美红人居家采光与审美参差不齐，单条成片周期动辄 3–4 周，难以规模测试。', meta: '现状：单条成本贵且不可控，爆款无法稳定复制', opp: false },
+            { tag: '🎯 品牌溢价破局区', h: '1:1 实测 UGC + 广电级人宠/居家短剧', p: '以零穿帮的欧美真实居家 15s UGC 高频测爆核心痛点，再配以 1 分钟广电级家庭温情剧情片建立品牌护城河，拉动独立站与品牌词搜索双增长。', meta: '机会：稳守上市品牌调性，同时跑出规模化高转化', opp: true }
+          ],
+          m2Title: '竞品内容痛点拆解（为什么 90% 高客单品牌投流亏钱）',
+          m2Lead: '高客单宠物与家居出海最怕两件事：一是低质内容砸了品牌质感，二是只讲功能参数却没打动欧美家庭的真实生活焦虑。',
+          pains: [
+            {
+              num: '痛点 01',
+              title: '产品外观与结构飘移穿帮，品牌信任瞬间清零',
+              bad: '普通 AI 工具在生成宠物互动或家居开合动作时，极易出现机身变形、按键错位、织物褶皱鬼畜，上市品牌与高客单独立站根本不敢用于官方投放。',
+              good: '对工业外观、材质光感与关键交互结构进行编导逐帧质检，确保每一秒演示与实物 1:1 一致，直接达到独立站首页与官方社媒发布标准。',
+              impact: '守住高客单品牌质感底线，消除精密产品失真风险'
+            },
+            {
+              num: '痛点 02',
+              title: '满屏冰冷技术参数，打不动欧美养宠/居家真实痛点',
+              bad: '详情页思维直接搬进短视频，一上来就念参数表；但欧美用户刷短视频只想看“它怎么帮我省下每天铲屎、清理猫毛或忍受刺眼强光的烦恼”。',
+              good: '将核心技术参数全部翻译为前 3 秒可见的生活化瞬间（如客人来访无异味、10 秒轻松拆洗、清晨柔光透过极简罗马帘的治愈感）。',
+              impact: '显著拉高互动收藏率与独立站落地页点击意愿'
+            },
+            {
+              num: '痛点 03',
+              title: '只有功能切片没有故事破圈，越投流 CPM 越贵',
+              bad: '长期只投短平快功能广告，很快就会触达精准人群天花板，投流成本水涨船高，且难以引发夫妻/家人间的主动转发种草。',
+              good: '为年度核心单品打造 1 分钟广电级人宠情感或居家焕新微剧情，让产品自然成为“提升家庭幸福感的主角”，激发自然转发与品牌词主动搜索。',
+              impact: '拉升自然流量占比，反哺 Amazon 与独立站品牌溢价'
+            }
+          ],
+          m3Title: '3 套可直接落地的爆款视频方向（宠物用品 / 高客单家居实战）',
+          m3Lead: '兼顾「15s 强痛点测爆」与「60s 家庭情感破圈」，精准匹配高客单独立站、TikTok Shop 与 IG Reels 协同增长。',
+          dirs: [
+            {
+              type: '15s 强痛点 UGC 测爆',
+              dur: '15–18 秒',
+              story: false,
+              title: '方向 01｜「多猫家庭清晨 6 点」第一视角异味/清理痛点反转',
+              hookQuote: '“If your apartment still smells like a litter box when guests walk in, watch this 10-second fix.”',
+              hookNote: '美式客厅真实晨光 POV 开场，前 3 秒直击客人来访尴尬痛点，迅速切入产品静音自动运行与清爽居家环境对比。',
+              visual: '还原真实木地板、织物沙发与柔和晨光；1:1 锁帧产品机身弧度与触控面板，加入手部操作与猫咪自然靠近的松弛感互动。',
+              pool: '独立站 Meta / TikTok 测爆主力素材 & 达人分发矩阵；精准拦截养宠刚需人群，快速跑出高 CTR 核心卖点。'
+            },
+            {
+              type: '20s 家居美学 ASMR 实测',
+              dur: '20–25 秒',
+              story: false,
+              title: '方向 02｜「5 分钟客厅窗光焕新」极简家居改造实测',
+              hookQuote: '“One 5-minute window upgrade that made my rental living room look like a designer home.”',
+              hookNote: '改造前后同机位分屏冲击开场，展示阳光透过柔光罗马帘/极简软装洒满客厅的治愈氛围，瞬间抓住欧美中产审美。',
+              visual: '强化自然窗光层次、织物肌理与五金配件微距细节，配以真实开合环境音，把高客单品质感直观传递到位。',
+              pool: 'IG Reels、Pinterest 与 TikTok 家居美学池；高收藏、高私信询链，承接高客单独立站精准转化。'
+            },
+            {
+              type: '60s 广电级海外剧情带货',
+              dur: '55–65 秒',
+              story: true,
+              title: '方向 03｜《深夜 11 点归家的守候》人宠温情品牌微电影',
+              hookQuote: '“My dad swore he’d never allow a dog on the sofa — until the night he came home at 11 PM...”',
+              hookNote: '电影级暖色调门厅开场，以“嘴硬心软的父亲与深夜守候的狗狗”切入真实家庭情感，前 3 秒即建立极强情绪钩子。',
+              visual: '前广电编导全案控场：情感冲突（0-8s）→ 掉毛/清洁/照料困扰（9-22s）→ 产品作为贴心帮手自然登场化解麻烦（23-45s）→ 人宠同框温暖治愈收尾（46-60s）。',
+              pool: '上市品牌官方主页、独立站首页品牌片与旺季大促破圈战役；强力拉升自然转发、品牌心智与高客单成交。'
+            }
+          ],
+          lock4P: '含 Week 1–4 痛点测爆矩阵排期、独立站/Amazon 引流分配表、素材迭代节奏与旺季放量节点。',
+          lock5P: '含《深夜 11 点归家》12 镜广电级完整分镜、英文情感对白、人宠互动机位设计与暖调灯光参考。',
+          lock6P: '含 60.3万/31.4万播放实景开箱与第一视角实测成片拆解，及宠物/家居高一致性样本合集。',
+          m4BlurHead: '🔒 模块 04：《30 天 500 条宠物/家居测爆放量排期表》',
+          m4Rows: [
+            ['阶段周期', '账号与渠道分配', '核心内容配比', '交付条数', '考核目标'],
+            ['Week 1 · 痛点钩子验证', '品牌官号 + 5 个场景垂类号', '75% 痛点实测 UGC + 25% 细节 ASMR', '100 条', '验证高 CTR 痛点场景与开场白'],
+            ['Week 2 · 居家多场景覆盖', 'TikTok + IG Reels + Meta 同步', '60% 多房型实测 + 30% 对比 + 10% 剧情', '140 条', '跑出稳定加购的低 CPA 核心素材'],
+            ['Week 3 · 情感剧情破圈', '独立站首页 + 官号置顶放量', '45% 爆款延续 + 35% 深度拆解 + 20% 60s剧', '135 条', '拉升自然分享率与品牌词搜索'],
+            ['Week 4 · 大促放量闭环', '全渠道矩阵 + 精准再营销', '高转化切片二次剪辑 + 信任背书收口', '125 条', '稳定高客单 ROAS 与复购沉淀']
+          ],
+          m5BlurHead: '🔒 模块 05：《1 分钟广电级人宠/家居剧情带货完整分镜脚本》',
+          m5Rows: [
+            ['时间轴', '景别与镜头设计', '画面与产品 1:1 锁帧细节', '英文原生台词 / 情绪点'],
+            ['00–03s', '暖调玄关长焦推镜', '深夜 11 点开门，狗狗静静守在沙发旁迎接', '"My dad swore he\'d never allow a dog on the sofa..."'],
+            ['04–20s', '家庭日常蒙太奇切换', '养宠毛发/清洁困扰与家庭温馨细节交替推进', '"He hated the mess—until we upgraded one thing at home."'],
+            ['21–45s', '产品微距 + 真实触控跟拍', '1:1 锁帧机身外观与顺滑清洁/运行交互细节', '"10 seconds, whisper-quiet, and spotless every morning."'],
+            ['46–60s', '客厅暖光全景 + 情感定格', '父子与爱宠自在依偎，品牌价值自然升华收口', '"Less chores. More moments that actually matter."']
+          ]
+        },
+        en: {
+          phCategory: 'e.g., Smart Pet Gear / Minimalist Home Blinds / DTC URL',
+          m1Title: 'Target Market & TikTok / IG Traffic Opportunity (High-Ticket Pet & Home)',
+          m1Lead: 'Built for high-AOV pet tech, home essentials, and listed DTC brands: static product pages can no longer close $120–$380 purchases alone—combining zero-distortion demos with heartfelt home stories drives premium conversion.',
+          kpis: [
+            { label: 'High-AOV Sweet Spot', chip: 'DTC Focus', val: '$120–380', accent: true, note: 'Smart litter boxes, pet fountains & home decor require authentic in-home video proof to close.' },
+            { label: 'Video-First Buyer Research', chip: 'US/EU Habit', val: '68%', accent: true, note: 'Western pet & home shoppers routinely check TikTok/IG real-life tests before ordering on DTC or Amazon.' },
+            { label: 'Structural Fidelity Line', chip: 'Brand Red Line', val: '1 : 1', accent: false, note: 'Buttons, silhouette, materials & logos must stay 100% locked with zero cheap AI distortion.' },
+            { label: 'UGC + Story Compound Lift', chip: 'Growth Ratio', val: '3.8×', accent: false, note: '15s UGC isolates winning pain points fast; 60s family stories build organic shares & brand moat.' }
+          ],
+          landTitle: 'Competitive Landscape Scan: 3 Tiers in Pet & Home Video Commerce',
+          landSub: 'Anonymized field model · Tailored for listed brands, Amazon leaders & DTC stores',
+          landscape: [
+            { tag: 'Cold & Ignored', h: 'Spec-Sheet Factory Demos', p: 'White-background spins and sterile spec captions ("35dB / Upgraded Motor") carry zero Western home warmth. Viewers swipe away instantly, stalling high-ticket sales.', meta: 'Status: Informative on paper, zero emotional pull', opp: false },
+            { tag: 'Costly & Unpredictable', h: 'Overseas Creator Sample Shoots', p: 'Shipping bulky pet/home units abroad is expensive; pets rarely cooperate on cue, and home lighting varies wildly across 3–4 week creator turnarounds.', meta: 'Status: Expensive per cut, impossible to scale systematically', opp: false },
+            { tag: '🎯 Brand Moat Opportunity', h: '1:1 Home UGC + TV-Grade Family Story', p: 'Pair distortion-free 15s US/EU home UGC to test core hooks rapidly with 60s TV-director emotional stories that drive shares, brand searches, and premium AOV.', meta: 'Edge: Listed-brand fidelity at scalable testing cadence', opp: true }
+          ],
+          m2Title: 'Competitor Content Pain Points (Why 90% of High-Ticket Ads Stall)',
+          m2Lead: 'High-AOV pet and home brands face two lethal pitfalls: sloppy visuals that erode brand equity, and sterile spec lists that fail to trigger real household urgency.',
+          pains: [
+            {
+              num: 'Pain 01',
+              title: 'Warped hardware & shifting details shatter high-ticket brand trust',
+              bad: 'Generic AI tools frequently warp product silhouettes, misplace buttons, or blur textures during pet/hand interactions—unacceptable for official brand channels.',
+              good: 'Frame-by-frame director QC locks industrial contours, matte surfaces, and interactive elements 1:1—meeting flagship DTC and listed-brand standards.',
+              impact: 'Protects long-term brand equity across flagship channels'
+            },
+            {
+              num: 'Pain 02',
+              title: 'Cold technical specs fail to hit daily household pain points',
+              bad: 'Copy-pasting spec sheets into Reels bores viewers. Pet parents and homeowners care about eliminating odors, pet hair, or harsh glare effortlessly.',
+              good: 'Translate every spec into an unmistakable 3-second lived moment—guest-ready freshness, 10-second rinse, or sunlit living-room calm.',
+              impact: 'Lifts saves, link clicks, and shortens high-AOV hesitation'
+            },
+            {
+              num: 'Pain 03',
+              title: 'Feature clips alone hit audience ceilings and drive up CPM',
+              bad: 'Running only short functional slices exhausts warm audiences quickly, pushing paid CPM upward without earning organic shares among family members.',
+              good: 'Anchor flagship launches with a 60s TV-grade pet/family micro-story where the product naturally elevates daily life—unlocking organic reach and brand search.',
+              impact: 'Expands organic reach and fuels Amazon / DTC branded search'
+            }
+          ],
+          m3Title: '3 Actionable Winning Video Directions (Pet Gear & High-AOV Home)',
+          m3Lead: 'Combining 15s pain-hook UGC winners with 60s heartfelt brand storytelling tailored for DTC sites, TikTok Shop & IG Reels.',
+          dirs: [
+            {
+              type: '15s Pain-Hook UGC',
+              dur: '15–18 sec',
+              story: false,
+              title: 'Angle 01 | "6 AM Multi-Cat Home" POV Odor & Cleanup Fix',
+              hookQuote: '“If your apartment still smells like a litter box when guests walk in, watch this 10-second fix.”',
+              hookNote: 'Authentic US apartment morning light POV opens on a universal pet-owner headache, cutting directly into quiet, effortless operation.',
+              visual: 'Natural hardwood floor & warm home lighting; 1:1 locked body contours and control panel with relaxed human touch and natural pet curiosity.',
+              pool: 'Core Meta / TikTok testing engine & creator distribution; captures high-intent pet parents and validates top CTR hooks.'
+            },
+            {
+              type: '20s Aesthetic Home ASMR',
+              dur: '20–25 sec',
+              story: false,
+              title: 'Angle 02 | "5-Minute Living Room Glow-Up" Window Light Test',
+              hookQuote: '“One 5-minute window upgrade that made my rental living room look like a designer home.”',
+              hookNote: 'Locked before/after split-screen revealing soft filtered daylight across a minimalist living room—instantly hooking design-conscious shoppers.',
+              visual: 'Rich natural window shadows, macro fabric & hardware details, and crisp tactile sound cues that visibly justify premium pricing.',
+              pool: 'IG Reels, Pinterest & TikTok Home Decor feeds; drives high saves, DMs, and high-AOV DTC landing page orders.'
+            },
+            {
+              type: '60s TV-Grade Brand Story',
+              dur: '55–65 sec',
+              story: true,
+              title: 'Angle 03 | "11 PM Welcome Home" Heartfelt Pet & Family Short',
+              hookQuote: '“My dad swore he’d never allow a dog on the sofa — until the night he came home at 11 PM...”',
+              hookNote: 'Warm cinematic entryway shot opens with an emotionally resonant family bond, locking watch-through from the very first 3 seconds.',
+              visual: 'Ex-TV director 3-act pacing: emotional hook (0-8s) -> daily mess friction (9-22s) -> product seamlessly solving it in 1:1 detail (23-45s) -> warm family payoff (46-60s).',
+              pool: 'Listed brand flagships, DTC homepage hero & peak-season campaigns; maximizes organic shares, brand love & premium AOV.'
+            }
+          ],
+          lock4P: 'Includes Week 1–4 pain-hook rollout, DTC/Amazon traffic allocation, iteration cadence & peak-season scaling plan.',
+          lock5P: 'Includes 12-shot storyboard for "11 PM Welcome Home", English voiceover lines, pet framing cues & warm lighting notes.',
+          lock6P: 'Includes verified 603K & 314K POV unboxing breakdowns plus high-consistency pet & home reel vault.',
+          m4BlurHead: '🔒 Module 04: 30-Day 500-Video Pet & Home DTC Rollout Schedule',
+          m4Rows: [
+            ['Phase', 'Channel Allocation', 'Creative Mix', 'Volume', 'KPI Gate'],
+            ['Week 1 · Pain Validation', 'Flagship + 5 Home/Pet Accts', '75% Pain UGC + 25% Tactile ASMR', '100 Cuts', 'Isolate Top CTR pain hooks'],
+            ['Week 2 · Multi-Home Scale', 'TikTok + IG Reels + Meta', '60% Home Demos + 30% Compare + 10% Story', '140 Cuts', 'Lock low-CPA add-to-cart winners'],
+            ['Week 3 · Story Breakout', 'DTC Hero + Pinned Flagship', '45% Winner Iter + 35% Deep Dive + 20% 60s', '135 Cuts', 'Boost shares & branded search'],
+            ['Week 4 · Peak Conversion', 'Full Funnel + Retargeting', 'Proof cutdowns + trust-close variants', '125 Cuts', 'Sustain high-AOV ROAS & LTV']
+          ],
+          m5BlurHead: '🔒 Module 05: 60s TV-Grade Pet & Home Story Full Shot Script',
+          m5Rows: [
+            ['Timecode', 'Shot & Framing', 'Visual & 1:1 Product Lock', 'Native English Voiceover'],
+            ['00–03s', 'Warm entryway telephoto push', '11 PM door opens, loyal dog waiting by sofa', '"My dad swore he\'d never allow a dog on the sofa..."'],
+            ['04–20s', 'Lived-in home montage', 'Pet hair & chore friction vs cozy moments', '"He hated the mess—until we upgraded one thing at home."'],
+            ['21–45s', 'Macro lock + hand interaction', '1:1 locked silhouette & quiet smooth operation', '"10 seconds, whisper-quiet, and spotless every morning."'],
+            ['46–60s', 'Warm living room wide lock', 'Relaxed family & pet together, brand lift close', '"Less chores. More moments that actually matter."']
+          ]
+        }
+      }
+    };
+
+    /* ==================== HELPERS ==================== */
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => t.classList.remove('show'), 2400);
+    }
+
+    function copyText(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showToast(successMsg);
+    }
+
+    function buildTableHtml(rows) {
+      if (!rows || !rows.length) return '';
+      const head = '<thead><tr>' + rows[0].map(c => `<th>${c}</th>`).join('') + '</tr></thead>';
+      const body = '<tbody>' + rows.slice(1).map(r => '<tr>' + r.map(c => `<td>${c}</td>`).join('') + '</tr>').join('') + '</tbody>';
+      return head + body;
+    }
+
+    /* ==================== RENDER ACTIVE TRACK & LANGUAGE ==================== */
+    function renderAll(animate = false) {
+      const stage = document.getElementById('dynamicStage');
+      const applyRender = () => {
+        const ui = UI_TEXT[currentLang];
+        const trackObj = TRACK_DATA[currentTrack];
+        const d = trackObj[currentLang];
+
+        document.documentElement.lang = currentLang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('langToggle').textContent = currentLang === 'zh' ? 'EN' : '中';
+        document.getElementById('reportDocId').textContent = trackObj.docId;
+
+        // Static UI strings
+        document.querySelectorAll('[data-i18n]').forEach(el => {
+          const key = el.getAttribute('data-i18n');
+          if (ui[key] !== undefined) {
+            if (key === 'halfwayText') {
+              el.innerHTML = ui[key];
+            } else {
+              el.textContent = ui[key];
+            }
+          }
+        });
+
+        document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+          const key = el.getAttribute('data-i18n-ph');
+          if (ui[key]) el.placeholder = ui[key];
+        });
+        document.getElementById('fCategory').placeholder = d.phCategory;
+
+        // Active Tab States
+        document.querySelectorAll('.track-tab').forEach(tab => {
+          const isAct = tab.getAttribute('data-track') === currentTrack;
+          tab.classList.toggle('active', isAct);
+          tab.setAttribute('aria-selected', isAct ? 'true' : 'false');
+        });
+
+        // Module 01
+        document.getElementById('m1Title').textContent = d.m1Title;
+        document.getElementById('m1Lead').textContent = d.m1Lead;
+        document.getElementById('m1Kpis').innerHTML = d.kpis.map(k => `
+          <article class="kpi-card">
+            <div class="kpi-top">
+              <span class="kpi-label">${k.label}</span>
+              <span class="kpi-chip">${k.chip}</span>
+            </div>
+            <div class="kpi-val mono ${k.accent ? 'accent' : ''}">${k.val}</div>
+            <p class="kpi-note">${k.note}</p>
+          </article>
+        `).join('');
+
+        document.getElementById('m1LandTitle').textContent = d.landTitle;
+        document.getElementById('m1LandSub').textContent = d.landSub;
+        document.getElementById('m1Landscape').innerHTML = d.landscape.map(t => `
+          <div class="tier-card ${t.opp ? 'opportunity' : ''}">
+            <span class="tier-tag">${t.tag}</span>
+            <h3 class="tier-h">${t.h}</h3>
+            <p class="tier-p">${t.p}</p>
+            <div class="tier-meta">${t.meta}</div>
+          </div>
+        `).join('');
+
+        // Module 02
+        document.getElementById('m2Title').textContent = d.m2Title;
+        document.getElementById('m2Lead').textContent = d.m2Lead;
+        document.getElementById('m2Pains').innerHTML = d.pains.map(p => `
+          <article class="pain-card">
+            <div class="pain-index">
+              <span class="pain-num">${p.num}</span>
+            </div>
+            <h3 class="pain-title">${p.title}</h3>
+            <div class="contrast-block bad">
+              <span class="contrast-lbl">${ui.lblBad}</span>
+              ${p.bad}
+            </div>
+            <div class="contrast-block good">
+              <span class="contrast-lbl">${ui.lblGood}</span>
+              ${p.good}
+            </div>
+            <div class="pain-impact">
+              <span class="dot-em"></span>
+              <span>${p.impact}</span>
+            </div>
+          </article>
+        `).join('');
+
+        // Module 03
+        document.getElementById('m3Title').textContent = d.m3Title;
+        document.getElementById('m3Lead').textContent = d.m3Lead;
+        document.getElementById('m3Dirs').innerHTML = d.dirs.map(dir => `
+          <article class="dir-card ${dir.story ? 'story' : ''}">
+            <div class="dir-top">
+              <span class="dir-type">${dir.type}</span>
+              <span class="dir-dur mono">${dir.dur}</span>
+            </div>
+            <h3 class="dir-title">${dir.title}</h3>
+            <div class="dir-block">
+              <div class="dir-block-lbl">${ui.lblHook}</div>
+              <div class="hook-quote">${dir.hookQuote}</div>
+              <p class="dir-text">${dir.hookNote}</p>
+            </div>
+            <div class="dir-block">
+              <div class="dir-block-lbl">${ui.lblVisual}</div>
+              <p class="dir-text">${dir.visual}</p>
+            </div>
+            <div class="dir-block">
+              <div class="dir-block-lbl">${ui.lblPool}</div>
+              <p class="dir-text">${dir.pool}</p>
+            </div>
+            <a class="dir-cta-link" href="#unlockGate">${ui.dirCta}</a>
+          </article>
+        `).join('');
+
+        // Locked Modules 04, 05, 06 Summaries & Blurred Backdrop Tables
+        document.getElementById('lock4P').textContent = d.lock4P;
+        document.getElementById('lock5P').textContent = d.lock5P;
+        document.getElementById('lock6P').textContent = d.lock6P;
+        document.getElementById('blurM4Title').textContent = d.m4BlurHead;
+        document.getElementById('blurM4Table').innerHTML = buildTableHtml(d.m4Rows);
+        document.getElementById('blurM5Title').textContent = d.m5BlurHead;
+        document.getElementById('blurM5Table').innerHTML = buildTableHtml(d.m5Rows);
+
+        // Update voucher copy if already unlocked
+        if (lastReportCode) {
+          updateVoucherDescription();
+        }
+      };
+
+      if (animate) {
+        stage.classList.add('switching');
+        setTimeout(() => {
+          applyRender();
+          stage.classList.remove('switching');
+        }, 160);
+      } else {
+        applyRender();
+      }
+    }
+
+    function updateVoucherDescription() {
+      const comp = document.getElementById('fCompany').value.trim();
+      const cat = document.getElementById('fCategory').value.trim();
+      const el = document.getElementById('voucherDesc');
+      if (currentLang === 'zh') {
+        el.innerHTML = `尊敬的 <strong>${escapeHtml(comp)}</strong>，我们已登记您的品类需求（<strong>${escapeHtml(cat)}</strong>）。请微信扫码右侧二维码或搜索微信号 <strong class="mono">${WECHAT_ID}</strong>，把上方专属编号发给标哥，即可立即领取完整版调研报告与同品类实测样片！`;
+      } else {
+        el.innerHTML = `Thank you, <strong>${escapeHtml(comp)}</strong>. Your request for <strong>${escapeHtml(cat)}</strong> is logged. Scan Biao Ge's QR code or add WeChat <strong class="mono">${WECHAT_ID}</strong> and send your Report ID above to receive the full report & matching category reels immediately.`;
+      }
+    }
+
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    /* ==================== EVENT LISTENERS ==================== */
+    // Track switcher
+    document.querySelectorAll('.track-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const nextTrack = btn.getAttribute('data-track');
+        if (nextTrack !== currentTrack) {
+          currentTrack = nextTrack;
+          renderAll(true);
+        }
+      });
+    });
+
+    // Language toggle
+    document.getElementById('langToggle').addEventListener('click', () => {
+      currentLang = currentLang === 'zh' ? 'en' : 'zh';
+      renderAll(false);
+    });
+
+    // Interactive Craft Comparison Slider
+    const compareRange = document.getElementById('compareRange');
+    const compareAfterWrap = document.getElementById('compareAfterWrap');
+    const compareDivider = document.getElementById('compareDivider');
+
+    function updateCompareSlider(val) {
+      const pct = Math.max(8, Math.min(92, Number(val)));
+      compareAfterWrap.style.clipPath = `inset(0 0 0 ${pct}%)`;
+      compareDivider.style.left = pct + '%';
+    }
+    compareRange.addEventListener('input', e => updateCompareSlider(e.target.value));
+    updateCompareSlider(52);
+
+    // Lead Form -> Exclusive Report Code Voucher
+    const unlockForm = document.getElementById('unlockForm');
+    const voucherBox = document.getElementById('voucherBox');
+
+    unlockForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const prefix = TRACK_DATA[currentTrack].codePrefix;
+      const rand = Math.floor(1000 + Math.random() * 9000);
+      lastReportCode = `${prefix}-2026-${rand}`;
+
+      document.getElementById('voucherCodeVal').textContent = lastReportCode;
+      updateVoucherDescription();
+
+      unlockForm.style.display = 'none';
+      voucherBox.classList.add('show');
+      showToast(currentLang === 'zh' ? `已生成专属报告编号：${lastReportCode}` : `Report ID generated: ${lastReportCode}`);
+    });
+
+    document.getElementById('resetFormBtn').addEventListener('click', () => {
+      voucherBox.classList.remove('show');
+      unlockForm.style.display = 'flex';
+    });
+
+    document.getElementById('copyCodeBtn').addEventListener('click', () => {
+      copyText(lastReportCode, currentLang === 'zh' ? `已复制报告编号 ${lastReportCode}` : `Copied ${lastReportCode}`);
+    });
+
+    document.getElementById('copyGreetingBtn').addEventListener('click', () => {
+      const cat = document.getElementById('fCategory').value.trim();
+      const msg = currentLang === 'zh'
+        ? `标哥你好，我在流域科技试读了调研报告，专属编号 ${lastReportCode}（品类：${cat}），想解锁完整版报告及同品类实测样片。微信号：${WECHAT_ID}`
+        : `Hi Biao Ge, I read the Flowfield diagnostic preview. My Report ID is ${lastReportCode} (Category: ${cat}). WeChat: ${WECHAT_ID}`;
+      copyText(msg, currentLang === 'zh' ? '已复制报告编号与话术，去微信发给标哥吧！' : 'Copied Report ID & message — send to Biao Ge on WeChat!');
+    });
+
+    // Copy WeChat ID Buttons
+    ['copyWxBtn', 'modalCopyWxBtn'].forEach(id => {
+      document.getElementById(id).addEventListener('click', () => {
+        copyText(WECHAT_ID, currentLang === 'zh' ? `已复制标哥微信号：${WECHAT_ID}` : `Copied WeChat ID: ${WECHAT_ID}`);
+      });
+    });
+
+    // Mobile Dock Buttons & QR Modal
+    const qrModal = document.getElementById('qrModal');
+    document.getElementById('dockUnlockBtn').addEventListener('click', () => {
+      document.getElementById('unlockGate').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+    document.getElementById('dockQrBtn').addEventListener('click', () => qrModal.classList.add('open'));
+    document.getElementById('closeQrModalBtn').addEventListener('click', () => qrModal.classList.remove('open'));
+    qrModal.addEventListener('click', e => { if (e.target === qrModal) qrModal.classList.remove('open'); });
+
+    // Support URL Query Parameter ?track=pethome or ?track=apparel
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('track') === 'pethome' || params.get('track') === 'pet') {
+      currentTrack = 'pethome';
+    }
+    if (params.get('lang') === 'en') {
+      currentLang = 'en';
+    }
+
+    renderAll(false);
+  </script>
+</body>
+</html>

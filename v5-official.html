@@ -1,0 +1,4787 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flowfield 流域科技｜全球出海商业内容团队 · 达人 UGC 种草 × 广电级剧情带货</title>
+  <meta name="description" content="Flowfield（流域科技）是由前广电编导、前滴滴/字节产品专家、千万级 GMV TikTok 操盘手与 AI 专著作者直管的高客单海外商业内容团队。以人工专家、真实数据与内容生产中台，为中国出海品牌与跨境大卖规模化交付高转化海外视频资产。" />
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <style>
+    /* ==========================================================================
+       Flowfield V5 Official — Light-Studio × Deep Forest Architectural System
+       Unified with card-mingjian.html visual DNA (#F6F9F8 / #FFFFFF / #122E28 / #177E67)
+       ========================================================================== */
+    :root {
+      --bg: #F6F9F8;
+      --surface: #FFFFFF;
+      --surface-soft: #EEF5F2;
+      --surface-tint: #E8F6F2;
+      --border: #E2EBE7;
+      --border-strong: #C9DBD3;
+      --ink: #102420;
+      --ink-2: #3D524D;
+      --muted: #647973;
+      --brand: #177E67;
+      --brand-hover: #126653;
+      --brand-mint: #54BDA4;
+      --brand-border: #BFE5DA;
+      --forest: #122E28;
+      --forest-deep: #0B1E1A;
+      --forest-card: rgba(255, 255, 255, 0.06);
+      --forest-border: rgba(255, 255, 255, 0.14);
+      --warn: #D9534F;
+      --gold: #C89B54;
+      --container: min(1200px, 92%);
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 4px 18px rgba(16, 36, 32, 0.045);
+      --shadow-md: 0 16px 40px rgba(16, 36, 32, 0.085);
+      --shadow-lg: 0 26px 68px rgba(11, 30, 26, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    img, video {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button {
+      font-family: inherit;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    .container {
+      width: var(--container);
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    /* ==================== Top Sticky Header ==================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      transition: box-shadow 0.25s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(16, 36, 32, 0.06);
+    }
+
+    .nav-inner {
+      width: var(--container);
+      margin: 0 auto;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-img {
+      height: 28px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink-2);
+      position: relative;
+      padding: 6px 0;
+      white-space: nowrap;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: var(--brand);
+      border-radius: 2px;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.22s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--brand);
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.active::after {
+      transform: scaleX(1);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .lang-btn {
+      height: 36px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: none;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sm {
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    .btn-lg {
+      height: 50px;
+      padding: 0 24px;
+      font-size: 15px;
+      border-radius: 14px;
+    }
+
+    .btn-brand {
+      background: var(--brand);
+      color: #FFFFFF;
+      box-shadow: 0 10px 24px rgba(23, 126, 103, 0.22);
+    }
+
+    .btn-brand:hover {
+      background: var(--brand-hover);
+      box-shadow: 0 14px 28px rgba(23, 126, 103, 0.28);
+    }
+
+    .btn-dark {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .btn-dark:hover {
+      background: #1B4239;
+    }
+
+    .btn-outline {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-drawer {
+      display: none;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 4% 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer-links a {
+      padding: 11px 12px;
+      border-radius: 10px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    /* ==================== Hero Section (Apple Keynote Cinema × Light Studio) ==================== */
+    .hero-section {
+      position: relative;
+      padding: 34px 0 64px;
+      background:
+        radial-gradient(ellipse 85% 42% at 50% -10%, rgba(84, 189, 164, 0.18), transparent 64%),
+        radial-gradient(rgba(16, 36, 32, 0.032) 1px, transparent 1px),
+        var(--bg);
+      background-size: 100% 100%, 20px 20px, 100% 100%;
+    }
+
+    .hero-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--brand-border);
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 700;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--brand-mint);
+      box-shadow: 0 0 0 4px rgba(84, 189, 164, 0.22);
+    }
+
+    /* Discreet Internal AB Narrative Switcher */
+    .ab-switcher {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .ab-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      padding: 0 8px 0 10px;
+      white-space: nowrap;
+    }
+
+    .ab-btn {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .ab-btn.active {
+      background: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .hero-header-copy {
+      max-width: 900px;
+      margin: 0 auto 30px;
+      text-align: center;
+    }
+
+    .hero-title {
+      font-size: clamp(32px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.12;
+      letter-spacing: -0.032em;
+      color: var(--ink);
+    }
+
+    .hero-title .accent {
+      color: var(--brand);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      margin: 18px auto 0;
+      max-width: 760px;
+      font-size: clamp(15px, 1.8vw, 18.5px);
+      color: var(--ink-2);
+      line-height: 1.65;
+      font-weight: 400;
+    }
+
+    .hero-cta-row {
+      margin-top: 26px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Cinema 16:9 Multi-Screen Showreel Stage */
+    .showreel-stage {
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 0%, rgba(84, 189, 164, 0.22), transparent 65%),
+        linear-gradient(155deg, #13312B 0%, #0A1B18 65%, #071412 100%);
+      border-radius: 28px;
+      padding: 20px;
+      border: 1px solid rgba(84, 189, 164, 0.24);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      color: #FFFFFF;
+    }
+
+    .showreel-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .slot-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(84, 189, 164, 0.38);
+      font-size: 12px;
+      font-weight: 700;
+      color: #DDF7F0;
+    }
+
+    .rec-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #FF6B5E;
+      box-shadow: 0 0 10px #FF6B5E;
+    }
+
+    .showreel-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ctrl-pill {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      color: #FFFFFF;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.2s ease;
+    }
+
+    .ctrl-pill:hover {
+      background: rgba(84, 189, 164, 0.28);
+      border-color: var(--brand-mint);
+    }
+
+    .showreel-viewport {
+      position: relative;
+      display: grid;
+      grid-template-columns: 0.72fr 1.26fr 0.72fr;
+      gap: 16px;
+      align-items: center;
+      min-height: 410px;
+    }
+
+    .reel-screen {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #06110F;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      cursor: pointer;
+      transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.25s ease;
+    }
+
+    .reel-screen.side {
+      aspect-ratio: 9 / 13.2;
+      opacity: 0.62;
+      transform: scale(0.95);
+    }
+
+    .reel-screen.side:hover {
+      opacity: 0.9;
+      transform: scale(0.98);
+      border-color: rgba(84, 189, 164, 0.5);
+    }
+
+    .reel-screen.main {
+      aspect-ratio: 16 / 10.5;
+      border: 1.5px solid rgba(84, 189, 164, 0.55);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      cursor: default;
+    }
+
+    .reel-screen video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .reel-screen.main video {
+      object-fit: cover;
+    }
+
+    .reel-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(7, 20, 18, 0.35) 0%, transparent 38%, rgba(7, 20, 18, 0.88) 100%);
+    }
+
+    .reel-overlay-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      z-index: 2;
+    }
+
+    .reel-tag {
+      background: rgba(11, 30, 26, 0.78);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #E7FAF5;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .reel-metric-pill {
+      background: rgba(23, 126, 103, 0.92);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .reel-overlay-bottom {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 16px;
+      z-index: 2;
+    }
+
+    .reel-caption-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.3;
+    }
+
+    .reel-caption-sub {
+      font-size: 12.5px;
+      color: rgba(235, 248, 244, 0.82);
+      margin-top: 4px;
+    }
+
+    .side-play-hint {
+      position: absolute;
+      inset: auto 12px 12px 12px;
+      z-index: 2;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+    }
+
+    .side-play-hint span {
+      display: block;
+      font-size: 11px;
+      color: var(--brand-mint);
+      margin-top: 2px;
+    }
+
+    /* Showreel Segment Switcher Strip */
+    .showreel-playlist {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .playlist-item {
+      text-align: left;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 12px;
+      padding: 9px 11px;
+      color: rgba(255, 255, 255, 0.78);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .playlist-item:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .playlist-item.active {
+      background: rgba(84, 189, 164, 0.2);
+      border-color: var(--brand-mint);
+      color: #FFFFFF;
+    }
+
+    .pl-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--brand-mint);
+    }
+
+    .pl-name {
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-top: 3px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Hero Trust Bar Below Stage */
+    .hero-proof-bar {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+      display: grid;
+      grid-template-columns: 1.55fr repeat(3, 1fr);
+      gap: 16px;
+      align-items: center;
+    }
+
+    .proof-item {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding-left: 16px;
+      border-left: 1px solid var(--border);
+    }
+
+    .proof-item:first-child {
+      padding-left: 0;
+      border-left: none;
+    }
+
+    .proof-val {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .proof-val em {
+      font-style: normal;
+      color: var(--brand);
+    }
+
+    .proof-lbl {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    /* ==================== Shared Full-Width Band Styles ==================== */
+    .band {
+      padding: 84px 0;
+      position: relative;
+    }
+
+    .band-white {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    .band-mint {
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .band-forest {
+      background:
+        radial-gradient(ellipse 65% 50% at 85% 0%, rgba(84, 189, 164, 0.16), transparent 62%),
+        linear-gradient(180deg, #122E28 0%, #0D231E 100%);
+      color: #FFFFFF;
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-bottom: 34px;
+    }
+
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+
+    .band-forest .sec-kicker {
+      color: var(--brand-mint);
+    }
+
+    .sec-kicker::before {
+      content: "";
+      width: 18px;
+      height: 2.5px;
+      border-radius: 2px;
+      background: currentColor;
+    }
+
+    .sec-title {
+      font-size: clamp(26px, 3.4vw, 38px);
+      font-weight: 800;
+      letter-spacing: -0.028em;
+      line-height: 1.18;
+      color: var(--ink);
+    }
+
+    .band-forest .sec-title {
+      color: #FFFFFF;
+    }
+
+    .sec-desc {
+      margin-top: 10px;
+      max-width: 700px;
+      font-size: 15px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+
+    .band-forest .sec-desc {
+      color: rgba(230, 245, 240, 0.78);
+    }
+
+    /* ==================== Horizontal Tabs ==================== */
+    .primary-tabs {
+      display: inline-flex;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 5px;
+      border-radius: 16px;
+      gap: 6px;
+      margin-bottom: 22px;
+      max-width: 100%;
+      overflow-x: auto;
+    }
+
+    .band-forest .primary-tabs {
+      background: rgba(255, 255, 255, 0.07);
+      border-color: var(--forest-border);
+    }
+
+    .p-tab {
+      border: none;
+      background: transparent;
+      color: var(--ink-2);
+      font-size: 14.5px;
+      font-weight: 700;
+      padding: 11px 20px;
+      border-radius: 12px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .band-forest .p-tab {
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .p-tab.active {
+      background: var(--forest);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(18, 46, 40, 0.18);
+    }
+
+    .band-forest .p-tab.active {
+      background: #FFFFFF;
+      color: var(--forest);
+    }
+
+    .tab-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(23, 126, 103, 0.14);
+      color: var(--brand);
+    }
+
+    .p-tab.active .tab-badge {
+      background: rgba(84, 189, 164, 0.25);
+      color: #B4F0E0;
+    }
+
+    .band-forest .p-tab.active .tab-badge {
+      background: var(--surface-tint);
+      color: var(--brand);
+    }
+
+    .sub-filters {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .filter-pill {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .filter-pill:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+    }
+
+    .filter-pill.active {
+      background: var(--surface-tint);
+      border-color: var(--brand);
+      color: var(--brand);
+      font-weight: 700;
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+    }
+
+    /* ==================== Section 1: UGC Video Grid & Drama Storyboards ==================== */
+    .ugc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .video-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .video-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-mint);
+      box-shadow: var(--shadow-md);
+    }
+
+    .vc-media {
+      position: relative;
+      aspect-ratio: 16 / 12.2;
+      background: #0F231F;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .vc-media video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .vc-scrim {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(180deg, rgba(16, 36, 32, 0.32) 0%, transparent 46%, rgba(16, 36, 32, 0.78) 100%);
+    }
+
+    .vc-cat {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand);
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+    }
+
+    .vc-tag {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(18, 46, 40, 0.8);
+      backdrop-filter: blur(6px);
+      color: #DDF7F0;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
+    }
+
+    .vc-play-btn {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.28);
+      transition: transform 0.2s ease;
+    }
+
+    .vc-media:hover .vc-play-btn {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .vc-tap-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      font-size: 11px;
+      font-weight: 600;
+      color: #FFFFFF;
+      background: rgba(16, 36, 32, 0.74);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .vc-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 1;
+    }
+
+    .vc-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.38;
+    }
+
+    .vc-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 6px;
+    }
+
+    .vm-cell {
+      text-align: center;
+    }
+
+    .vm-val {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.2;
+    }
+
+    .vm-val.highlight {
+      color: var(--brand);
+    }
+
+    .vm-lbl {
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .vc-footer-actions {
+      margin-top: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .xray-toggle {
+      flex: 1;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+
+    .xray-toggle:hover,
+    .xray-toggle.open {
+      border-color: var(--brand);
+      background: var(--surface-tint);
+      color: var(--brand);
+    }
+
+    .xray-drawer {
+      display: none;
+      margin-top: 4px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border-strong);
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .xray-drawer.open {
+      display: flex;
+    }
+
+    .xray-row {
+      display: grid;
+      grid-template-columns: 52px 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      align-items: start;
+    }
+
+    .xray-time {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--surface-tint);
+      border: 1px solid var(--brand-border);
+      border-radius: 6px;
+      padding: 2px 5px;
+      text-align: center;
+    }
+
+    .xray-text strong {
+      color: var(--ink);
+      margin-right: 4px;
+    }
+
+    .xray-text span {
+      color: var(--ink-2);
+    }
+
+    /* Overseas Drama / Story Commerce Grid */
+    .drama-banner {
+      background: linear-gradient(120deg, var(--forest) 0%, #19453B 100%);
+      color: #FFFFFF;
+      border-radius: 20px;
+      padding: 22px 26px;
+      margin-bottom: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .drama-banner h3 {
+      font-size: 19px;
+      font-weight: 800;
+    }
+
+    .drama-banner p {
+      font-size: 13.5px;
+      color: rgba(235, 248, 244, 0.82);
+      margin-top: 4px;
+      max-width: 680px;
+    }
+
+    .drama-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .drama-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .drama-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--brand-mint);
+    }
+
+    .drama-visual {
+      position: relative;
+      height: 174px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      overflow: hidden;
+      background: linear-gradient(145deg, #122E28 0%, #1B4B40 100%);
+    }
+
+    .drama-visual img.bg-photo {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+    }
+
+    .drama-visual.pixar {
+      background: linear-gradient(135deg, #193C4D 0%, #177E67 55%, #37A58C 100%);
+    }
+
+    .drama-visual.twist {
+      background: linear-gradient(135deg, #272235 0%, #122E28 60%, #1B5A4C 100%);
+    }
+
+    .drama-visual-top {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .drama-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+    }
+
+    .drama-tier {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(84, 189, 164, 0.25);
+      color: #DDF7F0;
+    }
+
+    .drama-visual-bottom {
+      position: relative;
+      z-index: 2;
+    }
+
+    .drama-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+
+    .drama-meta {
+      font-size: 12px;
+      color: rgba(235, 248, 244, 0.8);
+      margin-top: 4px;
+    }
+
+    .drama-body {
+      padding: 16px 18px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1;
+    }
+
+    .storyboard-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .sb-step {
+      display: grid;
+      grid-template-columns: 58px 1fr;
+      gap: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      padding: 7px 9px;
+      border-radius: 10px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+    }
+
+    .sb-act {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .sb-desc {
+      color: var(--ink-2);
+    }
+
+    .drama-nda-note {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+    }
+
+    .drama-nda-note a {
+      color: var(--brand);
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    /* ==================== Comparison Slider (#compare) ==================== */
+    .compare-wrap {
+      margin-top: 56px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .compare-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .compare-quick-btns {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cmp-qbtn {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-2);
+      cursor: pointer;
+    }
+
+    .cmp-qbtn:hover,
+    .cmp-qbtn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #0D1F1B;
+      border: 2px solid var(--forest);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+      box-shadow: var(--shadow-md);
+    }
+
+    .cmp-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+
+    .cmp-left-layer {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 50% 0 0);
+      z-index: 2;
+    }
+
+    .cmp-badge {
+      position: absolute;
+      top: 16px;
+      z-index: 4;
+      padding: 8px 14px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      pointer-events: none;
+      max-width: 44%;
+    }
+
+    .cmp-badge-left {
+      left: 16px;
+      background: rgba(180, 42, 42, 0.88);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 180, 180, 0.35);
+    }
+
+    .cmp-badge-right {
+      right: 16px;
+      background: rgba(18, 46, 40, 0.9);
+      color: #FFFFFF;
+      border: 1px solid rgba(84, 189, 164, 0.55);
+      text-align: right;
+    }
+
+    .cmp-badge small {
+      font-size: 11px;
+      font-weight: 500;
+      opacity: 0.9;
+    }
+
+    .cmp-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 3px;
+      background: #FFFFFF;
+      z-index: 5;
+      transform: translateX(-50%);
+      box-shadow: 0 0 18px rgba(0, 0, 0, 0.55);
+      pointer-events: none;
+    }
+
+    .cmp-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: #FFFFFF;
+      color: var(--forest);
+      border: 3px solid var(--brand);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .cmp-range-input {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 6;
+      margin: 0;
+    }
+
+    .compare-points {
+      margin-top: 20px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .cp-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+
+    .cp-bad {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--warn);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cp-good {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-top: 6px;
+    }
+
+    .cp-detail {
+      font-size: 12.5px;
+      color: var(--ink-2);
+      margin-top: 6px;
+      line-height: 1.55;
+    }
+
+    /* ==================== Section 2: Sectors & Platforms (Dark Forest Contrast Band) ==================== */
+    .sector-panel-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--forest-border);
+      border-radius: 24px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .sector-left h3 {
+      font-size: clamp(21px, 2.5vw, 28px);
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+    }
+
+    .sector-lead {
+      margin-top: 10px;
+      font-size: 14.5px;
+      color: rgba(235, 248, 244, 0.8);
+      line-height: 1.65;
+    }
+
+    .sector-pain-box {
+      margin-top: 20px;
+      background: rgba(0, 0, 0, 0.24);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .sp-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #FFB4A8;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .sp-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 13.5px;
+      color: rgba(255, 255, 255, 0.86);
+    }
+
+    .sp-list li::before {
+      content: "×";
+      color: #FF877A;
+      font-weight: 800;
+      margin-right: 8px;
+    }
+
+    .sector-right {
+      background: #FFFFFF;
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .sr-tag {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--surface-tint);
+      border: 1px solid var(--brand-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .sr-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .sr-list li {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.5;
+    }
+
+    .sr-list li::before {
+      content: "✓";
+      color: var(--brand);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .sr-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    .srm-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .srm-val {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .srm-lbl {
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .platforms-strip {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .plat-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--forest-border);
+      border-radius: 16px;
+      padding: 16px 18px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .plat-card:hover {
+      border-color: var(--brand-mint);
+      background: rgba(84, 189, 164, 0.12);
+    }
+
+    .plat-name {
+      font-size: 15.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .plat-role {
+      font-size: 12.5px;
+      color: rgba(225, 245, 238, 0.76);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    /* ==================== Section 3: Process Timeline & Content Mid-Platform ==================== */
+    .process-layout {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .journey-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .j-step {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .j-step.active {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-md);
+    }
+
+    .j-trigger {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .j-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .j-num {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--brand);
+      font-size: 15px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: all 0.2s ease;
+    }
+
+    .j-step.active .j-num {
+      background: var(--brand);
+      color: #FFFFFF;
+    }
+
+    .j-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .j-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .j-chevron {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg);
+      color: var(--ink-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 800;
+      flex-shrink: 0;
+      transition: transform 0.22s ease;
+    }
+
+    .j-step.active .j-chevron {
+      transform: rotate(180deg);
+      background: var(--surface-tint);
+      color: var(--brand);
+    }
+
+    .j-body {
+      display: none;
+      padding: 0 20px 20px 74px;
+    }
+
+    .j-step.active .j-body {
+      display: block;
+    }
+
+    .j-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+      margin-bottom: 12px;
+    }
+
+    .j-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .j-meta-pill {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .j-meta-pill strong {
+      display: block;
+      color: var(--brand);
+      margin-bottom: 2px;
+    }
+
+    /* Mid-Platform Architecture Card */
+    .midplatform-card {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid rgba(84, 189, 164, 0.25);
+    }
+
+    .mp-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .mp-title {
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    .mp-placeholder-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(84, 189, 164, 0.2);
+      border: 1px solid rgba(84, 189, 164, 0.45);
+      color: #C9F5E8;
+      white-space: nowrap;
+    }
+
+    .mp-diagram {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mp-layer {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 14px;
+      padding: 13px 15px;
+    }
+
+    .mp-layer.highlight {
+      background: rgba(84, 189, 164, 0.15);
+      border-color: rgba(84, 189, 164, 0.48);
+    }
+
+    .mp-layer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--brand-mint);
+      margin-bottom: 6px;
+    }
+
+    .mp-nodes {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .mp-node {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 8px;
+      background: rgba(11, 30, 26, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #ECF8F5;
+    }
+
+    .mp-arrow {
+      text-align: center;
+      font-size: 12px;
+      color: var(--brand-mint);
+      line-height: 1;
+      opacity: 0.8;
+    }
+
+    .mp-studio-preview {
+      margin-top: 14px;
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      aspect-ratio: 16 / 7.2;
+    }
+
+    .mp-studio-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .mp-studio-cap {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 10px 12px;
+      background: linear-gradient(180deg, transparent, rgba(11, 30, 26, 0.92));
+      font-size: 11.5px;
+      color: #DDF7F0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* ==================== Section 4: Team & 5+ Books Authority ==================== */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .member-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--brand-mint);
+      box-shadow: var(--shadow-md);
+    }
+
+    .member-photo-box {
+      position: relative;
+      padding: 14px 14px 0;
+      background: linear-gradient(180deg, #E8F6F2 0%, #F6F9F8 100%);
+    }
+
+    .member-photo-frame {
+      position: relative;
+      border-radius: 15px;
+      overflow: hidden;
+      aspect-ratio: 4 / 4.5;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 8px 22px rgba(16, 36, 32, 0.1);
+      background: #DCE8E3;
+    }
+
+    .member-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      filter: contrast(1.03) saturate(1.02) brightness(1.02);
+    }
+
+    /* Unified Studio Rim-Light Overlay */
+    .member-photo-frame::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(84, 189, 164, 0.06) 0%, transparent 45%, rgba(18, 46, 40, 0.18) 100%);
+      pointer-events: none;
+    }
+
+    .member-body {
+      padding: 14px 15px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .member-name-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .member-name {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .member-en {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .member-role {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--brand);
+    }
+
+    .member-creds {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 2px;
+    }
+
+    .cred-chip {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      padding: 3px 7px;
+      border-radius: 6px;
+      line-height: 1.3;
+    }
+
+    .member-bio {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-top: 2px;
+    }
+
+    .member-cta {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--brand);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Books Authority Wall */
+    .books-wrap {
+      margin-top: 54px;
+      padding-top: 44px;
+      border-top: 1px solid var(--border);
+    }
+
+    .books-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .book-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 18px;
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 16px;
+      align-items: center;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-mint);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .book-cover {
+      width: 92px;
+      aspect-ratio: 3 / 4.15;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 10px 22px rgba(16, 36, 32, 0.16);
+      border: 1px solid var(--border);
+      background: var(--forest);
+      position: relative;
+      flex-shrink: 0;
+    }
+
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Editorial CSS Hardcover for New/Upcoming Books (Zero Fake URLs) */
+    .book-cover.hardcover {
+      padding: 10px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #FFFFFF;
+      background: linear-gradient(155deg, #177E67 0%, #122E28 65%, #0A1B17 100%);
+      border-left: 5px solid #54BDA4;
+    }
+
+    .book-cover.hardcover.alt {
+      background: linear-gradient(155deg, #1E3A5F 0%, #122E28 70%, #0A1B17 100%);
+      border-left-color: #C89B54;
+    }
+
+    .hc-kicker {
+      font-size: 8.5px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: #A4ECDA;
+      text-transform: uppercase;
+    }
+
+    .hc-title {
+      font-size: 11px;
+      font-weight: 800;
+      line-height: 1.28;
+    }
+
+    .hc-pub {
+      font-size: 8.5px;
+      color: rgba(255, 255, 255, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.2);
+      padding-top: 4px;
+    }
+
+    .book-info {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 0;
+    }
+
+    .book-pub {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--brand);
+    }
+
+    .book-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .book-credits {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .jd-verify-link {
+      margin-top: 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--forest);
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      padding: 5px 11px;
+      border-radius: 999px;
+      text-decoration: none;
+      width: fit-content;
+      transition: all 0.18s ease;
+    }
+
+    .jd-verify-link:hover {
+      border-color: var(--brand);
+      color: var(--brand);
+      background: var(--surface-tint);
+    }
+
+    .book-card.ongoing {
+      background: linear-gradient(135deg, #E8F6F2 0%, #FFFFFF 100%);
+      border: 1.5px dashed var(--brand-mint);
+      grid-template-columns: 1fr;
+      align-content: center;
+      padding: 22px;
+    }
+
+    /* ==================== Section 5: PLG Half-Report Conversion (#plg-report) ==================== */
+    .plg-band {
+      padding: 78px 0 84px;
+      background:
+        radial-gradient(ellipse 70% 50% at 20% 0%, rgba(84, 189, 164, 0.18), transparent 60%),
+        var(--bg);
+      border-top: 1px solid var(--border);
+    }
+
+    .plg-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .plg-main-card {
+      background: var(--surface);
+      border: 1.5px solid var(--brand-border);
+      border-radius: 26px;
+      padding: 32px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .plg-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--brand);
+      background: var(--surface-tint);
+      border: 1px solid var(--brand-border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      width: fit-content;
+    }
+
+    .plg-title {
+      font-size: clamp(23px, 2.8vw, 32px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.22;
+      letter-spacing: -0.025em;
+    }
+
+    .plg-split-preview {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .plg-half-box {
+      border-radius: 15px;
+      padding: 15px 16px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+    }
+
+    .plg-half-box.locked {
+      background: linear-gradient(180deg, #F0F6F4 0%, #E7F0ED 100%);
+      border-style: dashed;
+      border-color: var(--border-strong);
+    }
+
+    .plg-half-h {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--brand);
+      margin-bottom: 6px;
+    }
+
+    .plg-half-box.locked .plg-half-h {
+      color: var(--forest);
+    }
+
+    .plg-half-box ul {
+      list-style: none;
+      font-size: 12.5px;
+      color: var(--ink-2);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .category-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .cat-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink-2);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .cat-chip.active,
+    .cat-chip:hover {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #FFFFFF;
+    }
+
+    .plg-input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+    }
+
+    .plg-input {
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .plg-input:focus {
+      border-color: var(--brand);
+      background: #FFFFFF;
+      box-shadow: 0 0 0 3px rgba(23, 126, 103, 0.12);
+    }
+
+    /* Right Side: Biao Ge Private Unlock Card */
+    .plg-contact-card {
+      background: var(--forest);
+      color: #FFFFFF;
+      border-radius: 26px;
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .contact-person {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      width: 100%;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .contact-person img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      object-position: top;
+      border: 2px solid var(--brand-mint);
+    }
+
+    .qr-frame {
+      width: 184px;
+      height: 184px;
+      border-radius: 18px;
+      background: #FFFFFF;
+      padding: 10px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
+    }
+
+    .qr-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      border-radius: 10px;
+    }
+
+    .contact-btn-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 9px;
+    }
+
+    /* ==================== Footer ==================== */
+    .site-footer {
+      background: var(--forest-deep);
+      color: rgba(235, 248, 244, 0.78);
+      padding: 46px 0 38px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 28px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: #FFFFFF;
+      font-weight: 800;
+      font-size: 16px;
+    }
+
+    .footer-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 13px;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(235, 248, 244, 0.78);
+    }
+
+    .footer-links a:hover {
+      color: var(--brand-mint);
+    }
+
+    .footer-bottom {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: rgba(235, 248, 244, 0.56);
+    }
+
+    /* ==================== Modals & Toast ==================== */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(11, 30, 26, 0.74);
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .video-modal-box {
+      width: min(860px, 100%);
+      max-height: 90vh;
+      background: #0F231F;
+      border: 1px solid rgba(84, 189, 164, 0.35);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      color: #FFFFFF;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .vm-player-col {
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 9 / 16;
+      max-height: 82vh;
+    }
+
+    .vm-player-col video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .vm-info-col {
+      padding: 24px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(11, 30, 26, 0.82);
+      color: #FFFFFF;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    .report-modal-box {
+      width: min(640px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-radius: 24px;
+      padding: 26px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 84px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--forest);
+      color: #FFFFFF;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 100;
+      box-shadow: var(--shadow-md);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Mobile Bottom Dock */
+    .mobile-dock {
+      display: none;
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 55;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      grid-template-columns: 1fr 1.45fr;
+      gap: 10px;
+      box-shadow: 0 -8px 24px rgba(16, 36, 32, 0.08);
+    }
+
+    /* ==================== Responsive Breakpoints (Tablet & iPhone 15 Pro Max 430px) ==================== */
+    @media (max-width: 1080px) {
+      .team-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .books-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .process-layout,
+      .plg-grid,
+      .sector-panel-card {
+        grid-template-columns: 1fr;
+      }
+      .showreel-viewport {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .reel-screen.side {
+        display: none;
+      }
+      .reel-screen.main {
+        aspect-ratio: 16 / 10;
+      }
+      .showreel-playlist {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 820px) {
+      body {
+        padding-bottom: 76px;
+      }
+      .nav-links,
+      .nav-cta-desktop {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .mobile-dock {
+        display: grid;
+      }
+      .hero-proof-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        padding: 16px;
+      }
+      .proof-item {
+        padding-left: 0;
+        border-left: none;
+      }
+      .ugc-grid,
+      .drama-grid,
+      .compare-points,
+      .platforms-strip,
+      .books-grid {
+        grid-template-columns: 1fr;
+      }
+      .team-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .video-modal-box {
+        grid-template-columns: 1fr;
+      }
+      .vm-player-col {
+        max-height: 52vh;
+        aspect-ratio: auto;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .nav-inner {
+        height: 60px;
+      }
+      .brand-logo-img {
+        height: 23px;
+      }
+      .hero-section {
+        padding: 20px 0 46px;
+      }
+      .ab-switcher {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .ab-label {
+        display: none;
+      }
+      .ab-btn {
+        flex: 1;
+        text-align: center;
+        padding: 6px 8px;
+      }
+      .showreel-stage {
+        padding: 14px;
+        border-radius: 20px;
+      }
+      .reel-screen.main {
+        aspect-ratio: 4 / 4.4;
+      }
+      .showreel-playlist {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .band {
+        padding: 58px 0;
+      }
+      .compare-wrap,
+      .plg-main-card,
+      .plg-contact-card,
+      .sector-panel-card {
+        padding: 20px;
+      }
+      .plg-split-preview,
+      .plg-input-row,
+      .j-meta-grid {
+        grid-template-columns: 1fr;
+      }
+      .j-body {
+        padding: 0 16px 18px 16px;
+      }
+      .team-grid {
+        grid-template-columns: 1fr;
+      }
+      .cmp-badge {
+        top: 10px;
+        padding: 6px 9px;
+        font-size: 11px;
+        max-width: 48%;
+      }
+      .cmp-badge small {
+        display: none;
+      }
+      .cmp-handle {
+        width: 40px;
+        height: 40px;
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== Top Sticky Navigation (Zero Left Sidebar) ==================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="nav-inner">
+      <a class="brand-link" href="#top" aria-label="Flowfield 流域科技">
+        <img class="brand-logo-img" src="./assets/web-logo.png" alt="Flowfield 流域科技" />
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#showcase" data-i18n="navShowcase">作品与战绩</a>
+        <a href="#sectors" data-i18n="navSectors">服务对象</a>
+        <a href="#process" data-i18n="navProcess">交付流程</a>
+        <a href="#team" data-i18n="navTeam">核心团队</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="lang-btn" id="langToggle" type="button">EN</button>
+        <a class="btn btn-brand btn-sm nav-cta-desktop" href="#plg-report" data-i18n="navCta">获取半份产品调研</a>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="菜单">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#showcase" data-i18n="navShowcase">作品与战绩</a>
+        <a href="#sectors" data-i18n="navSectors">服务对象</a>
+        <a href="#process" data-i18n="navProcess">交付流程</a>
+        <a href="#team" data-i18n="navTeam">核心团队</a>
+        <a href="./v5-cards-hub.html" data-i18n="navCardsHub">5位主创电子名片总览 ↗</a>
+      </div>
+      <a class="btn btn-brand btn-lg" style="width:100%;" href="#plg-report" data-i18n="navCta">获取半份产品调研</a>
+    </div>
+  </header>
+
+  <!-- ==================== HERO: Brand Authority + Apple-Keynote Cinema Showreel ==================== -->
+  <section class="hero-section" id="top">
+    <div class="container">
+      <div class="hero-top-bar">
+        <div class="hero-eyebrow">
+          <span class="pulse-dot"></span>
+          <span data-i18n="heroBadge">人工广电编导 × 真实爆款数据 × 规模交付中台</span>
+        </div>
+
+        <!-- Low-key Internal AB Narrative Toggle (Default A) -->
+        <div class="ab-switcher" role="group" aria-label="首屏叙事切换">
+          <span class="ab-label" data-i18n="abLabel">首屏叙事</span>
+          <button class="ab-btn active" type="button" data-hero-mode="A" data-i18n="abModeA">A：品牌高位大片版</button>
+          <button class="ab-btn" type="button" data-hero-mode="B" data-i18n="abModeB">B：500条规模直切版</button>
+        </div>
+      </div>
+
+      <div class="hero-header-copy">
+        <h1 class="hero-title" id="heroTitle"></h1>
+        <p class="hero-subtitle" id="heroSubtitle"></p>
+        <div class="hero-cta-row">
+          <a class="btn btn-brand btn-lg" href="#plg-report" data-i18n="heroCtaPrimary">免费试读半份产品出海调研 →</a>
+          <a class="btn btn-outline btn-lg" href="#showcase" data-i18n="heroCtaSecondary">查看 110万+ 实测成片与脚本拆解</a>
+        </div>
+      </div>
+
+      <!-- Cinema 16:9 Multi-Screen Showreel Stage -->
+      <div class="showreel-stage" aria-label="Flowfield Showreel 品牌混剪舞台">
+        <div class="showreel-topbar">
+          <div class="slot-badge">
+            <span class="rec-dot"></span>
+            <span data-i18n="showreelSlot">品牌 60s 宣传片正式位（待也比导入终版） · 当前实测爆款联播预览</span>
+          </div>
+          <div class="showreel-controls">
+            <button class="ctrl-pill" id="reelPlayPauseBtn" type="button">⏸ <span data-i18n="ctrlPause">暂停</span></button>
+            <button class="ctrl-pill" id="reelMuteBtn" type="button">🔇 <span data-i18n="ctrlUnmute">开启原声</span></button>
+            <button class="ctrl-pill" id="reelExpandBtn" type="button">⛶ <span data-i18n="ctrlExpand">脚本拆解</span></button>
+          </div>
+        </div>
+
+        <div class="showreel-viewport">
+          <!-- Left Preview Screen -->
+          <div class="reel-screen side" id="reelPrevCard" title="切换到上一条片段">
+            <video id="reelPrevVideo" muted loop playsinline preload="none"></video>
+            <div class="reel-scrim"></div>
+            <div class="side-play-hint">
+              <div id="reelPrevTitle"></div>
+              <span id="reelPrevMetric"></span>
+            </div>
+          </div>
+
+          <!-- Center Cinema Main Screen -->
+          <div class="reel-screen main">
+            <video id="reelMainVideo" muted loop playsinline autoplay preload="metadata"></video>
+            <div class="reel-scrim"></div>
+            <div class="reel-overlay-top">
+              <span class="reel-tag" id="reelMainCat"></span>
+              <span class="reel-metric-pill" id="reelMainMetric"></span>
+            </div>
+            <div class="reel-overlay-bottom">
+              <div class="reel-caption-title" id="reelMainTitle"></div>
+              <div class="reel-caption-sub" id="reelMainHook"></div>
+            </div>
+          </div>
+
+          <!-- Right Preview Screen -->
+          <div class="reel-screen side" id="reelNextCard" title="切换到下一条片段">
+            <video id="reelNextVideo" muted loop playsinline preload="none"></video>
+            <div class="reel-scrim"></div>
+            <div class="side-play-hint">
+              <div id="reelNextTitle"></div>
+              <span id="reelNextMetric"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="showreel-playlist" id="reelPlaylist"></div>
+      </div>
+
+      <!-- One-line Hero Authority Proof Strip -->
+      <div class="hero-proof-bar">
+        <div class="proof-item">
+          <div class="proof-val" data-i18n="proof1Val">1款产品 → <em>多语种/千人达人</em>规模产出</div>
+          <div class="proof-lbl" data-i18n="proof1Lbl">达人 UGC 种草 + 广电级海外剧情双引擎交付</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-val"><em>110万+</em> <span data-i18n="proof2Unit">实测播放</span></div>
+          <div class="proof-lbl" data-i18n="proof2Lbl">单条自然跑爆 60.3万 · 最高互动率 2.03%</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-val"><em>5位</em> <span data-i18n="proof3Unit">主创直管</span></div>
+          <div class="proof-lbl" data-i18n="proof3Lbl">前广电编导 × 滴滴/字节 × 千万级 GMV 操盘</div>
+        </div>
+        <div class="proof-item">
+          <div class="proof-val"><em>5本</em> <span data-i18n="proof4Unit">权威专著</span></div>
+          <div class="proof-lbl" data-i18n="proof4Lbl">清华大学出版社等出版 · 京东图书可核验</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 1: SHOWCASE & QUALITY COMPARE (#showcase) ==================== -->
+  <section class="band band-white" id="showcase">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="s1Kicker">01 · PORTFOLIO & VERIFIED PROOF</div>
+          <h2 class="sec-title" data-i18n="s1Title">作品展示与实战战绩</h2>
+          <p class="sec-desc" data-i18n="s1Desc">拒绝纯模板代工与假大空概念片。所有成片按「达人 UGC 种草带货」与「海外剧情/短剧带货」双主线交付，每条均由广电编导把关质感，以真实播放与互动数据验收。</p>
+        </div>
+      </div>
+
+      <!-- Primary Horizontal Tabs -->
+      <div class="primary-tabs" role="tablist">
+        <button class="p-tab active" type="button" data-showcase-tab="ugc">
+          <span data-i18n="tabUgc">① 达人 UGC 种草带货</span>
+          <span class="tab-badge">7 <span data-i18n="tabLiveCount">条实测可播</span></span>
+        </button>
+        <button class="p-tab" type="button" data-showcase-tab="drama">
+          <span data-i18n="tabDrama">② 海外剧情 / 短剧带货</span>
+          <span class="tab-badge" data-i18n="tabBroadcast">广电编导壁垒</span>
+        </button>
+      </div>
+
+      <!-- Tab Panel A: Influencer UGC Seeding Commerce -->
+      <div class="tab-panel active" id="panel-ugc">
+        <div class="sub-filters" id="ugcFilters">
+          <button class="filter-pill active" type="button" data-ugc-filter="all" data-i18n="fAll">全部实测 (7)</button>
+          <button class="filter-pill" type="button" data-ugc-filter="unboxing" data-i18n="fUnboxing">第一视角开箱</button>
+          <button class="filter-pill" type="button" data-ugc-filter="pain" data-i18n="fPain">痛点反转</button>
+          <button class="filter-pill" type="button" data-ugc-filter="multilang" data-i18n="fMultilang">多语种本地化</button>
+        </div>
+        <div class="ugc-grid" id="ugcGrid"></div>
+      </div>
+
+      <!-- Tab Panel B: Overseas Drama / Micro-Drama Commerce -->
+      <div class="tab-panel" id="panel-drama">
+        <div class="drama-banner">
+          <div>
+            <h3 data-i18n="dramaBannerH">前广东广播电视台编导直控 · 突破同质化流量的内容护城河</h3>
+            <p data-i18n="dramaBannerP">当同行还在用低质口播卷价格，我们用 45–60 秒高情绪张力的真人微短剧、皮克斯 3D 叙事与反转情景剧，让高客单品牌在欧美信息流里自然破圈。为保护客户商业机密，以下为脱敏结构分镜演示位。</p>
+          </div>
+          <a class="btn btn-ghost-light btn-sm" href="#plg-report" data-i18n="dramaBannerBtn">私信标哥看脱敏成片 ↗</a>
+        </div>
+
+        <div class="sub-filters" id="dramaFilters">
+          <button class="filter-pill active" type="button" data-drama-filter="all" data-i18n="dfAll">全部剧场样式 (6)</button>
+          <button class="filter-pill" type="button" data-drama-filter="live" data-i18n="dfLive">真人微短剧带货</button>
+          <button class="filter-pill" type="button" data-drama-filter="pixar" data-i18n="dfPixar">皮克斯 3D 风格</button>
+          <button class="filter-pill" type="button" data-drama-filter="twist" data-i18n="dfTwist">反转情景剧</button>
+        </div>
+
+        <div class="drama-grid" id="dramaGrid"></div>
+      </div>
+
+      <!-- Quality Contrast Comparison Slider (#compare) -->
+      <div class="compare-wrap" id="compare">
+        <div class="compare-head">
+          <div>
+            <div class="sec-kicker" data-i18n="cmpKicker">VISUAL CRAFT BENCHMARK</div>
+            <h3 class="sec-title" style="font-size: clamp(22px, 2.8vw, 30px);" data-i18n="cmpTitle">一眼看穿差距：普通低价 AI 批量货 vs 流域广电把关成片</h3>
+            <p class="sec-desc" style="margin-top:6px;" data-i18n="cmpDesc">左右拖动滑块，直观看清 480p 粗糙穿帮与 1080p 真实面料锁帧之间的转化鸿沟。</p>
+          </div>
+          <div class="compare-quick-btns">
+            <button class="cmp-qbtn" type="button" data-cmp-pos="82" data-i18n="cmpBtnLeft">看左侧粗糙穿帮</button>
+            <button class="cmp-qbtn active" type="button" data-cmp-pos="50" data-i18n="cmpBtnMid">50% 居中对比</button>
+            <button class="cmp-qbtn" type="button" data-cmp-pos="18" data-i18n="cmpBtnRight">看右侧流域成片</button>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compareStage">
+          <!-- Right Base Layer: Flowfield 1080p Broadcast-Reviewed Craft -->
+          <img class="cmp-img" src="./assets/compare-flowfield-craft.jpg" alt="流域 1080p 广电把关成片" />
+
+          <!-- Left Clipped Layer: Generic AI 480p (v5 path with graceful fallback to existing compare-generic-ai.jpg) -->
+          <div class="cmp-left-layer" id="cmpLeftLayer">
+            <img class="cmp-img" src="./assets/compare-generic-ai-v5.jpg" onerror="this.onerror=null;this.src='./assets/compare-generic-ai.jpg';" alt="普通低价 480p 粗糙 AI 穿帮对比图" />
+          </div>
+
+          <div class="cmp-badge cmp-badge-left">
+            <span data-i18n="cmpLeftTitle">480p 低清画质 · 普通低价 AI 批量货</span>
+            <small data-i18n="cmpLeftSub">塑胶蜡感假皮肤 · 手指与拉链穿帮 · 欧美用户 1 秒划走</small>
+          </div>
+
+          <div class="cmp-badge cmp-badge-right">
+            <span data-i18n="cmpRightTitle">1080p 广电把关成片 · Flowfield 流域交付</span>
+            <small data-i18n="cmpRightSub">自然街头暖光 · 420GSM 面料五金 1:1 锁帧 · 高转化实拍感</small>
+          </div>
+
+          <div class="cmp-divider" id="cmpDivider">
+            <div class="cmp-handle">⇄</div>
+          </div>
+          <input class="cmp-range-input" id="cmpRange" type="range" min="4" max="96" value="50" aria-label="拖动对比画质反差" />
+        </div>
+
+        <div class="compare-points" id="comparePoints"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 2: SECTORS & PLATFORMS (#sectors, Deep Forest Contrast) ==================== -->
+  <section class="band band-forest" id="sectors">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="s2Kicker">02 · WHO WE SERVE</div>
+          <h2 class="sec-title" data-i18n="s2Title">服务对象与出海赛道</h2>
+          <p class="sec-desc" data-i18n="s2Desc">我们不做低客单散户工具，只服务对海外商业转化、品牌形象与内容产能有明确高标准的三类出海决策者。</p>
+        </div>
+      </div>
+
+      <div class="primary-tabs" id="sectorTabs" role="tablist">
+        <button class="p-tab active" type="button" data-sector="brand" data-i18n="secTab1">上市企业与出海品牌</button>
+        <button class="p-tab" type="button" data-sector="matrix" data-i18n="secTab2">多账号矩阵跨境大卖</button>
+        <button class="p-tab" type="button" data-sector="factory" data-i18n="secTab3">供应链工厂转型白牌</button>
+      </div>
+
+      <div class="sector-panel-card" id="sectorDetailCard"></div>
+
+      <div class="platforms-strip">
+        <div class="plat-card">
+          <div class="plat-name">TikTok Shop</div>
+          <div class="plat-role" data-i18n="plat1">自然流测爆 + 达人 UGC 带货挂车 + 多账号矩阵日更供血</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name">Instagram Reels</div>
+          <div class="plat-role" data-i18n="plat2">高审美生活方式种草 + 广电级剧情短片，拉升品牌溢价</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name">Amazon Listing</div>
+          <div class="plat-role" data-i18n="plat3">主图视频与品牌故事片，1:1 真实还原材质细节，显著拉升转化率</div>
+        </div>
+        <div class="plat-card">
+          <div class="plat-name" data-i18n="plat4Name">独立站 & 广告投流</div>
+          <div class="plat-role" data-i18n="plat4">Meta / TikTok Ads 高消耗创意矩阵，快速迭代前 3 秒钩子压低 CPA</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 3: DELIVERY PROCESS & MID-PLATFORM (#process) ==================== -->
+  <section class="band band-mint" id="process">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="s3Kicker">03 · DELIVERY WORKFLOW & PLATFORM</div>
+          <h2 class="sec-title" data-i18n="s3Title">交付流程与内容中台</h2>
+          <p class="sec-desc" data-i18n="s3Desc">从选品策略诊断到 500+ 条规模稳定交付，每一步都有清晰验收节点与主创直管责任人，让规模放量像精密工程一样可控。</p>
+        </div>
+      </div>
+
+      <div class="process-layout">
+        <!-- Interactive Click-to-Expand User Journey Timeline -->
+        <div class="journey-steps" id="journeySteps"></div>
+
+        <!-- Flowfield Content Production Mid-Platform Architecture Visual -->
+        <aside class="midplatform-card" aria-label="流域内容生产中台示意图">
+          <div class="mp-header">
+            <div>
+              <div class="mp-title" data-i18n="mpTitle">流域内容生产中台示意图</div>
+              <div style="font-size:12.5px;color:rgba(225,245,238,0.75);margin-top:3px;" data-i18n="mpSub">AI 作为内部工程底座，人工专家掌握策略与终审权</div>
+            </div>
+            <span class="mp-placeholder-tag" data-i18n="mpReplaceTag">可替换为伊登正式中台截图</span>
+          </div>
+
+          <div class="mp-diagram">
+            <div class="mp-layer">
+              <div class="mp-layer-head">
+                <span data-i18n="mpL1">L1 · 人工专家策略输入层</span>
+                <span class="mono">HUMAN STRATEGY</span>
+              </div>
+              <div class="mp-nodes">
+                <span class="mp-node" data-i18n="mpN1">跨境选品诊断</span>
+                <span class="mp-node" data-i18n="mpN2">欧美痛点脚本库</span>
+                <span class="mp-node" data-i18n="mpN3">广电分镜母版</span>
+              </div>
+            </div>
+            <div class="mp-arrow">↓</div>
+
+            <div class="mp-layer highlight">
+              <div class="mp-layer-head">
+                <span data-i18n="mpL2">L2 · 流域内部多智能体生产中台</span>
+                <span class="mono">INTERNAL AI ENGINE</span>
+              </div>
+              <div class="mp-nodes">
+                <span class="mp-node" data-i18n="mpN4">1:1 商品材质锁帧</span>
+                <span class="mp-node" data-i18n="mpN5">多语种原生口型配音</span>
+                <span class="mp-node" data-i18n="mpN6">千人达人场景变体管线</span>
+                <span class="mp-node" data-i18n="mpN7">自动合规去重校验</span>
+              </div>
+            </div>
+            <div class="mp-arrow">↓</div>
+
+            <div class="mp-layer">
+              <div class="mp-layer-head">
+                <span data-i18n="mpL3">L3 · 广电级人工逐帧终审 × 数据复盘闭环</span>
+                <span class="mono">QC & DATA LOOP</span>
+              </div>
+              <div class="mp-nodes">
+                <span class="mp-node" data-i18n="mpN8">前广电编导逐条把关</span>
+                <span class="mp-node" data-i18n="mpN9">完播/互动数据回流</span>
+                <span class="mp-node" data-i18n="mpN10">爆款结构自动扩量</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mp-studio-preview">
+            <img src="./assets/studio-command-center.jpg" alt="流域科技内容工程中心与审片室实景概念图" />
+            <div class="mp-studio-cap">
+              <span data-i18n="mpStudioCap">AI 内容工程中心 × 广电编导审片交付室</span>
+              <span class="mono" style="color:var(--brand-mint);">1080P QC</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 4: CORE TEAM & 5+ BOOKS AUTHORITY (#team) ==================== -->
+  <section class="band band-white" id="team">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <div class="sec-kicker" data-i18n="s4Kicker">04 · FOUNDING TEAM & AUTHORITY</div>
+          <h2 class="sec-title" data-i18n="s4Title">核心主创团队与权威背书</h2>
+          <p class="sec-desc" data-i18n="s4Desc">绝非层层外包的草台班子。5 位全职主创直接下场带项目，履历公开可查、专著在京东图书实时可核验。点击任意主创头像进入其专属个人电子名片。</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="./v5-cards-hub.html" data-i18n="viewAllCards">查看 5 人电子名片总览 ↗</a>
+      </div>
+
+      <div class="team-grid" id="teamGrid"></div>
+
+      <!-- 5 Published / Co-authored Books + Ongoing Series + JD Books Verification Links -->
+      <div class="books-wrap">
+        <div class="books-head">
+          <div>
+            <div class="sec-kicker" data-i18n="booksKicker">PUBLISHED METHODOLOGY · JD BOOKS VERIFIABLE</div>
+            <h3 class="sec-title" style="font-size: clamp(22px, 2.8vw, 30px);" data-i18n="booksTitle">5 本权威出版专著 + 持续出版中</h3>
+            <p class="sec-desc" style="margin-top:6px;" data-i18n="booksDesc">我们把实战跑通的 AI 多智能体内容工程方法论写进了清华大学出版社、中国水利水电出版社等权威专著，每本均可直达京东图书核验。</p>
+          </div>
+        </div>
+
+        <div class="books-grid" id="booksGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SECTION 5: BOTTOM PLG HALF-REPORT CONVERSION (#plg-report) ==================== -->
+  <section class="plg-band" id="plg-report">
+    <div class="container">
+      <div class="plg-grid">
+        <div class="plg-main-card">
+          <div>
+            <div class="plg-badge" data-i18n="plgBadge">高客单专属诊断 · 拒绝廉价流水线样片</div>
+            <h2 class="plg-title" style="margin-top:14px;" data-i18n="plgTitle">免费获取《您的产品出海短视频初步调研报告》（试读半份）</h2>
+            <p class="sec-desc" style="margin-top:10px;max-width:none;" data-i18n="plgDesc">好内容始于精准商业诊断，而非盲目拍样片。选择您所在出海赛道，立即在线试读前半份干货诊断；后半份 30 天放量排期、广电剧情完整分镜与同品类脱敏样片，由标哥 1v1 微信解锁。</p>
+          </div>
+
+          <div class="plg-split-preview">
+            <div class="plg-half-box">
+              <div class="plg-half-h" data-i18n="plgFreeH">🔓 前 50% 立即免费在线试读</div>
+              <ul>
+                <li data-i18n="plgFree1">• 目标市场与 TikTok / IG 流量机会扫描</li>
+                <li data-i18n="plgFree2">• 竞品内容失血与投流亏钱痛点拆解</li>
+                <li data-i18n="plgFree3">• 3 套可直接落地的 UGC + 剧情爆款方向</li>
+              </ul>
+            </div>
+            <div class="plg-half-box locked">
+              <div class="plg-half-h" data-i18n="plgLockH">🔒 后 50% 私信标哥 1v1 解锁</div>
+              <ul>
+                <li data-i18n="plgLock1">• 30 天 500 条测爆放量排期与矩阵分配</li>
+                <li data-i18n="plgLock2">• 1 分钟广电级海外剧情带货完整分镜脚本</li>
+                <li data-i18n="plgLock3">• 同品类已验证 10万+ 播放脱敏实测样片</li>
+              </ul>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:12.5px;font-weight:800;color:var(--ink);margin-bottom:9px;" data-i18n="plgSelectCat">1. 选择您的核心出海品类（试读样本将自动匹配）：</div>
+            <div class="category-chips" id="plgCatChips">
+              <button class="cat-chip active" type="button" data-cat="apparel" data-i18n="catApparel">跨境服饰 / 女装白牌</button>
+              <button class="cat-chip" type="button" data-cat="pet" data-i18n="catPet">宠物用品</button>
+              <button class="cat-chip" type="button" data-cat="home" data-i18n="catHome">家居家纺 / 软装</button>
+              <button class="cat-chip" type="button" data-cat="electronics" data-i18n="cat3c">3C / 户外工具</button>
+              <button class="cat-chip" type="button" data-cat="beauty" data-i18n="catBeauty">美容个护 / 配饰</button>
+            </div>
+          </div>
+
+          <form class="plg-input-row" id="plgForm">
+            <input class="plg-input" id="plgProductInput" type="text" placeholder="选填：输入您的产品名称或主打类目（如：大码修身连衣裙 / 智能猫砂盆）" data-i18n-ph="plgPlaceholder" />
+            <button class="btn btn-brand btn-lg" type="submit" data-i18n="plgSubmitBtn">立即试读前半份报告 ↗</button>
+          </form>
+
+          <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;color:var(--muted);">
+            <span data-i18n="plgPrivacy">严格保密客户品名与数据 · 绝不公开展示任何客户品牌或报价</span>
+            <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" style="color:var(--brand);font-weight:800;text-decoration:none;" data-i18n="plgDirectOpen">直接新窗口打开试读样板 ↗</a>
+          </div>
+        </div>
+
+        <!-- Right: Direct Contact with Biao Ge -->
+        <aside class="plg-contact-card">
+          <div class="contact-person">
+            <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg" alt="标哥 商务与增长负责人" />
+            <div>
+              <div style="font-size:16px;font-weight:800;" data-i18n="bgCardName">标哥 · 商务与增长负责人</div>
+              <div style="font-size:12px;color:var(--brand-mint);font-weight:600;" data-i18n="bgCardRole">解锁后半份完整报告 & 预约看同品类样片</div>
+            </div>
+          </div>
+
+          <div class="qr-frame">
+            <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/contact-mingjian.png" alt="流域科技商务微信二维码" />
+          </div>
+
+          <div style="font-size:12.5px;color:rgba(235,248,244,0.82);line-height:1.55;" data-i18n="bgQrTip">
+            微信扫码直连商务团队，发送「品类 + 目标市场」，1v1 解锁完整调研报告与脱敏实测成片
+          </div>
+
+          <div class="contact-btn-grid">
+            <button class="btn btn-brand" style="height:42px;font-size:13px;" id="copyWxBtn" type="button" data-i18n="btnCopyWx">复制微信号</button>
+            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="tel:+8613900000001" data-i18n="btnCall">一键拨号</a>
+            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="https://wa.me/8613900000001" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="./card-biaoge.html" data-i18n="btnBgCard">标哥名片 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== Footer ==================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="footer-brand">
+            <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" alt="Flowfield" />
+            <span>Flowfield · <span data-i18n="footerCompany">流域科技</span></span>
+          </div>
+          <p style="font-size:13px;margin-top:8px;max-width:420px;color:rgba(235,248,244,0.68);" data-i18n="footerTagline">
+            人工专家 × 真实数据 × 规模交付驱动的高客单海外商业内容团队。
+          </p>
+        </div>
+
+        <div class="footer-links">
+          <a href="#showcase" data-i18n="navShowcase">作品与战绩</a>
+          <a href="#sectors" data-i18n="navSectors">服务对象</a>
+          <a href="#process" data-i18n="navProcess">交付流程</a>
+          <a href="#team" data-i18n="navTeam">核心团队</a>
+          <a href="./plg-research-sample.html" data-i18n="footerPlg">调研报告试读</a>
+          <a href="./v5-cards-hub.html" data-i18n="footerCards">主创电子名片</a>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 深圳市流域云图科技有限公司 · Flowfield Global · flowfieldglobal.com</span>
+        <span data-i18n="footerNote">V5 商务定稿版 · 保护客户商业机密，站内不公开客户品牌与报价</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Dock -->
+  <div class="mobile-dock">
+    <a class="btn btn-outline" style="height:42px;font-size:13px;" href="./card-biaoge.html" data-i18n="dockContact">联系标哥</a>
+    <a class="btn btn-brand" style="height:42px;font-size:13px;" href="#plg-report" data-i18n="dockReport">免费试读半份调研 →</a>
+  </div>
+
+  <!-- Cinema Video & Script X-Ray Lightbox Modal -->
+  <div class="modal-overlay" id="videoModal" aria-hidden="true">
+    <div class="video-modal-box">
+      <button class="modal-close-btn" id="closeVideoModal" type="button" aria-label="关闭">×</button>
+      <div class="vm-player-col">
+        <video id="modalVideoPlayer" controls playsinline></video>
+      </div>
+      <div class="vm-info-col">
+        <div>
+          <span class="reel-tag" id="modalVideoCat"></span>
+          <h3 id="modalVideoTitle" style="font-size:19px;font-weight:800;margin-top:10px;line-height:1.35;"></h3>
+        </div>
+        <div id="modalVideoMetrics" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;"></div>
+        <div style="border-top:1px solid rgba(255,255,255,0.12);padding-top:14px;">
+          <div style="font-size:12px;font-weight:800;color:var(--brand-mint);margin-bottom:10px;" data-i18n="modalXrayTitle">15s 爆款脚本结构拆解</div>
+          <div id="modalVideoXray" style="display:flex;flex-direction:column;gap:9px;"></div>
+        </div>
+        <div style="margin-top:auto;padding-top:12px;">
+          <a class="btn btn-brand" style="width:100%;height:44px;" href="#plg-report" id="modalGoReport" data-i18n="modalCta">免费试读同类型产品调研报告 →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PLG Quick Preview Modal (Opens & Links directly to ./plg-research-sample.html) -->
+  <div class="modal-overlay" id="reportModal" aria-hidden="true">
+    <div class="report-modal-box">
+      <button class="modal-close-btn" id="closeReportModal" type="button" aria-label="关闭" style="background:var(--forest);">×</button>
+      <div class="plg-badge" id="rmBadge">已为您匹配出海初步调研样板</div>
+      <h3 style="font-size:21px;font-weight:800;color:var(--ink);margin-top:12px;line-height:1.3;" id="rmTitle"></h3>
+      <p style="font-size:13.5px;color:var(--ink-2);margin-top:8px;line-height:1.6;" id="rmDesc"></p>
+      <div style="margin-top:16px;background:var(--bg);border:1px solid var(--border);border-radius:14px;padding:15px;font-size:13px;color:var(--ink-2);display:flex;flex-direction:column;gap:8px;" id="rmBullets"></div>
+      <div style="margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;">
+        <a class="btn btn-brand btn-lg" style="flex:1;" id="rmOpenLink" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" data-i18n="rmOpenBtn">立即打开完整试读页（前 50% 免费）↗</a>
+        <a class="btn btn-outline btn-lg" href="./card-biaoge.html" data-i18n="rmContactBtn">私信标哥解锁后 50%</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">已复制</div>
+
+  <script>
+    /* ==========================================================================
+       Verified Media & Structured Business Data (Strictly from media-manifest.json)
+       Zero fabricated URLs · Zero exposed client handles/permalinks · Zero pricing
+       ========================================================================== */
+    const VIDEOS = [
+      {
+        id: "dzcelxyvh6-01",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp",
+        tags: ["unboxing", "multilang"],
+        tagLabelZh: "第一视角开箱",
+        tagLabelEn: "POV Unboxing",
+        catZh: "配饰皮具",
+        catEn: "Accessories",
+        titleZh: "多卡位腕带零钱包 · 第一视角现金实装演示",
+        titleEn: "Wristlet Card Wallet · POV Cash & Card Load Test",
+        playsZh: "60.3万",
+        playsEn: "603K",
+        likes: "1,398",
+        collects: "368",
+        er: "0.33%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "手持高饱和亮粉卡包居中定帧，桌面铺开纸币与银行卡瞬间抓眼", noteEn: "Centered vivid wristlet over laid-out cash & cards grabs instant visual attention." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "拉链顺滑开合 + 皮质压纹与缝线近景 1:1 零畸变还原", noteEn: "Smooth zipper motion with 1:1 zero-distortion leather grain & stitching." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "实装多张卡与硬币展示容量与便携腕带，消除「太小装不下」疑虑", noteEn: "Live card & coin loading proves capacity, removing size hesitation." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "利落单手拎起收尾，自然引导点击小黄车/独立站立即选色", noteEn: "Clean one-hand carry wrap drives immediate color selection & checkout." }
+        ]
+      },
+      {
+        id: "hngv4riug7-01",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg",
+        tags: ["unboxing"],
+        tagLabelZh: "居家实景开箱",
+        tagLabelEn: "Home Unboxing",
+        catZh: "箱包通勤",
+        catEn: "Bags & Commute",
+        titleZh: "莫兰迪棕大容量旅行托特包 · 居家实景开箱",
+        titleEn: "Taupe Weekender Tote · Authentic Home Unboxing",
+        playsZh: "31.4万",
+        playsEn: "314K",
+        likes: "954",
+        collects: "316",
+        er: "0.44%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "真实居家床品自然光环境入镜，彻底消解生硬棚拍广告感", noteEn: "Authentic daylight home setting eliminates studio ad fatigue." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "手部真实按压包身展示哑光皮感与挺括廓形，配件肩带同框", noteEn: "Natural hand press shows matte texture and structured silhouette." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "防尘袋与分层拉链细节呈现，建立高性价比品质信任", noteEn: "Dust bag and inner zipper pockets build immediate quality trust." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "短途差旅/健身一包搞定场景锚定，促成即时收藏与加购", noteEn: "Weekend trip & gym use-case anchor prompts high save rates." }
+        ]
+      },
+      {
+        id: "fq9czyepq5-01",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg",
+        tags: ["multilang"],
+        tagLabelZh: "欧美本土种草",
+        tagLabelEn: "Localized UGC",
+        catZh: "服饰穿搭",
+        catEn: "Apparel Try-On",
+        titleZh: "欧美修身坑条背心连衣裙 · 镜前试穿种草",
+        titleEn: "Ribbed Bodycon Dress · Native Mirror Try-On UGC",
+        playsZh: "10.1万",
+        playsEn: "101K",
+        likes: "1,329",
+        collects: "424",
+        er: "2.03%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "真实欧美审美达人自信镜前开场，互动率高达 2.03%", noteEn: "Authentic Western creator mirror hook achieves 2.03% engagement." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "肩带字母织带与收腰剪裁版型清晰锁帧，不走形不穿帮", noteEn: "Strap weave & waist tailoring locked 1:1 with zero warping." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "自然走动与转身展示弹力贴合度，还原真实上身效果", noteEn: "Natural turn and movement proves stretch & true-to-size fit." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "收藏 424 / 转发 302 强种草结构，直接带动同款转化", noteEn: "424 saves & 302 shares drive sustained organic conversion." }
+        ]
+      },
+      {
+        id: "dzcelxyvh6-02",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.webp",
+        tags: ["pain"],
+        tagLabelZh: "痛点反转",
+        tagLabelEn: "Pain Reversal",
+        catZh: "配饰皮具",
+        catEn: "Accessories",
+        titleZh: "翻包杂乱痛点切入 · 零钱与小物件收纳反转",
+        titleEn: "Messy Bag Pain Hook · Coin & Essentials Organizer",
+        playsZh: "4.5万",
+        playsEn: "45K",
+        likes: "84",
+        collects: "17",
+        er: "0.25%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "双手翻找散落硬币与杂物的经典 POV 焦虑开场，直击共鸣", noteEn: "Relatable messy-bag POV triggers instant pain recognition." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "快速切入收纳卡包方案，展示拉链隔层井然有序", noteEn: "Fast cut to zipped divider solution restores visual order." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "收纳前后同包对比，直观呈现找东西省时省心", noteEn: "Before/after comparison demonstrates instant daily utility." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "高复购实用小单品收口，降低决策门槛", noteEn: "Low-friction practical CTA drives impulse checkouts." }
+        ]
+      },
+      {
+        id: "hngv4riug7-02",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.jpg",
+        tags: ["unboxing"],
+        tagLabelZh: "礼盒质感开箱",
+        tagLabelEn: "Gift Unboxing",
+        catZh: "箱包通勤",
+        catEn: "Bags & Commute",
+        titleZh: "复古深棕皮质翻盖斜挎包 · 礼盒拆箱质感特写",
+        titleEn: "Espresso Leather Flap Bag · Gift Box Unboxing",
+        playsZh: "2.3万",
+        playsEn: "23K",
+        likes: "53",
+        collects: "6",
+        er: "0.30%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "烫金礼袋与黑棕皮包同框拆箱，营造轻奢礼赠惊喜感", noteEn: "Foil gift bag unboxing elevates perceived brand value." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "复古按扣金属件与皮面柔光特写，放大质感价值", noteEn: "Close-up hardware clasp & soft leather reflection highlight craft." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "多角度展示车线与包身厚度，打破低价廉价疑虑", noteEn: "Multi-angle stitching inspection eliminates cheap-look doubts." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "约会/送礼双场景收口，引导点击看配色", noteEn: "Date & gifting scene close encourages browsing colorways." }
+        ]
+      },
+      {
+        id: "oolzzshnl6-01",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.webp",
+        tags: ["pain", "unboxing"],
+        tagLabelZh: "装机痛点实测",
+        tagLabelEn: "Capacity Proof",
+        catZh: "箱包通勤",
+        catEn: "Bags & Commute",
+        titleZh: "樱花粉通勤电脑托特包 · 笔记本装机实测",
+        titleEn: "Blush Commuter Tote · Laptop Capacity Test",
+        playsZh: "2.0万",
+        playsEn: "20K",
+        likes: "17",
+        collects: "8",
+        er: "0.12%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "办公书桌直接将整台笔记本滑入托特包，0 废话功能验证", noteEn: "Zero-fluff laptop slide-in test hooks commuters in 2 seconds." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "展示内胆拉链袋与樱花粉柔和色泽，兼顾颜值与实用", noteEn: "Padded divider & soft blush tone balance aesthetics and function." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "搭配同色系化妆包与笔记本实测，通勤人群一眼代入", noteEn: "Full work-day loadout demo resonates with office & campus buyers." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "直击学生党与职场女性刚需，稳定承接搜索与推荐流量", noteEn: "Targeted utility close captures steady search & feed demand." }
+        ]
+      },
+      {
+        id: "oolzzshnl6-02",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-02.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-02.webp",
+        tags: ["multilang"],
+        tagLabelZh: "多语种本地化",
+        tagLabelEn: "Localized Aesthetic",
+        catZh: "配饰皮具",
+        catEn: "Accessories",
+        titleZh: "波西米亚编织提花卡包 · 自然光面料纹路特写",
+        titleEn: "Woven Geometric Wristlet · Daylight Texture Close-Up",
+        playsZh: "1.5万",
+        playsEn: "15K",
+        likes: "30",
+        collects: "5",
+        er: "0.26%",
+        xray: [
+          { range: "0-3s", stageZh: "痛点钩子", stageEn: "Pain Hook", noteZh: "自然窗光实拍美式复古编织提花纹，质感差异化一眼出挑", noteEn: "Window daylight highlights boho woven texture for instant differentiation." },
+          { range: "3-8s", stageZh: "实物锁帧", stageEn: "Product Lock", noteZh: "皮革贴标、织物肌理与拉链金属扣清晰锐利", noteEn: "Woven jacquard, leather patch & zipper clasp stay razor sharp." },
+          { range: "8-12s", stageZh: "信任证明", stageEn: "Proof", noteZh: "原木桌面与生活化背景增强真实度，无精修失真感", noteEn: "Warm wooden desk context removes over-edited ad skepticism." },
+          { range: "12-15s", stageZh: "转化收口", stageEn: "CTA Close", noteZh: "细分审美人群精准测爆样本，适合多花色矩阵放量", noteEn: "Built for multi-pattern matrix scaling across US/EU niches." }
+        ]
+      }
+    ];
+
+    const DRAMA_CASES = [
+      {
+        type: "live",
+        styleClass: "",
+        photo: "./assets/product-curtain-rollo.webp",
+        badgeZh: "真人微短剧带货 · 热门品类",
+        badgeEn: "Live Micro-Drama · Hot Niche",
+        tierZh: "45s 欧式家居软装",
+        tierEn: "45s EU Home Decor",
+        titleZh: "《柏林租房改造：房东以为我砸了墙》",
+        titleEn: "\"Berlin Rental Makeover: The Landlord Thought I Drilled\"",
+        metaZh: "适配品类：免打孔定制罗马帘 / 高客单软装",
+        metaEn: "Category: No-Drill Roman Blinds / Premium Home",
+        steps: [
+          { actZh: "0-5s 冲突", actEn: "0-5s Hook", zh: "房东突击查房怒气冲冲推门，镜头直指客厅新装的极简罗马帘。", en: "Landlord inspects apartment angrily, staring at newly fitted blinds." },
+          { actZh: "5-18s 反转", actEn: "5-18s Twist", zh: "租客淡定轻扯侧链，展示免打孔卡扣结构，窗框零损伤。", en: "Tenant calmly shows zero-drill clamp frame with untouched walls." },
+          { actZh: "18-35s 锁帧", actEn: "18-35s Lock", zh: "德系午后柔光穿透半透织物，拉近展示面料肌理与隔热实测。", en: "Golden afternoon light filters through weave; macro fabric lock." },
+          { actZh: "35-45s 收口", actEn: "35-45s CTA", zh: "房东反问「你哪里买的，我家也要装」，自然切入独立站选尺。", en: "Landlord asks for the link for his own home; smooth site CTA." }
+        ]
+      },
+      {
+        type: "pixar",
+        styleClass: "pixar",
+        photo: "",
+        badgeZh: "皮克斯 3D 风格 · 热门品类",
+        badgeEn: "Pixar 3D Style · Hot Niche",
+        tierZh: "50s 宠物智能用品",
+        tierEn: "50s Smart Pet Tech",
+        titleZh: "《高冷布偶猫的午夜密谋：拒绝脏砂盆》",
+        titleEn: "\"Midnight Cat Rebellion: Rejecting the Messy Litter Box\"",
+        metaZh: "适配品类：智能除臭猫砂盆 / 自动喂食器",
+        metaEn: "Category: Smart Litter Box / Auto Feeder",
+        steps: [
+          { actZh: "0-5s 拟人", actEn: "0-5s Hook", zh: "皮克斯级电影毛发质感猫咪皱眉捏鼻，吐槽铲屎官加班忘铲砂。", en: "Pixar-grade expressive cat complains about overflowing litter box." },
+          { actZh: "5-20s 戏点", actEn: "5-20s Plot", zh: "两只猫密谋把主人拖鞋藏起来，直到客厅亮起智能仓柔光。", en: "Cats plot revenge until the sleek self-cleaning pod lights up." },
+          { actZh: "20-40s 植入", actEn: "20-40s Demo", zh: "真实产品 3D 与实拍无缝衔接：静音滚筒+防夹红外感应可视化。", en: "Seamless transition to real product: silent cycle & safety sensor." },
+          { actZh: "40-50s 收口", actEn: "40-50s CTA", zh: "猫咪满意打呼噜，字幕引出「把铲屎自由还给上班族」。", en: "Happy purring finale with crisp busy-pet-owner conversion hook." }
+        ]
+      },
+      {
+        type: "twist",
+        styleClass: "twist",
+        photo: "",
+        badgeZh: "反转情景剧 · 热门品类",
+        badgeEn: "Twist Sitcom · Hot Niche",
+        tierZh: "60s 欧美服饰白牌",
+        tierEn: "60s Apparel Brand",
+        titleZh: "《闺蜜婚礼前 10 分钟：大码礼服拉链崩了》",
+        titleEn: "\"10 Minutes Before the Wedding: Zipper Emergency\"",
+        metaZh: "适配品类：欧美大码女装 / 塑形通勤服饰",
+        metaEn: "Category: Plus-Size Dresses / Shapewear",
+        steps: [
+          { actZh: "0-6s 危机", actEn: "0-6s Crisis", zh: "更衣室突发拉链卡死危机，紧迫倒计时音效瞬间锁住欧美女性停留。", en: "Dressing-room zipper panic with countdown audio locks retention." },
+          { actZh: "6-22s 破局", actEn: "6-22s Pivot", zh: "闺蜜递出高弹重磅坑条连衣裙，3 秒套上显瘦收腰不勒副乳。", en: "Friend hands over high-stretch ribbed dress; effortless 3-sec fit." },
+          { actZh: "22-45s 实证", actEn: "22-45s Proof", zh: "转身走秀+坐下吃甜品零卷边，精准击碎大码买家尺码顾虑。", en: "Walking & sitting test shows zero roll-up and true comfort." },
+          { actZh: "45-60s 收口", actEn: "45-60s CTA", zh: "全场夸爆以为是 300 美元大牌，悬念反转促成高客单加购。", en: "Guests assume it's a $300 designer piece; drives high-AOV clicks." }
+        ]
+      },
+      {
+        type: "live",
+        styleClass: "",
+        photo: "./assets/studio-command-center.jpg",
+        badgeZh: "真人微短剧带货 · 冷门高毛利",
+        badgeEn: "Live Micro-Drama · Niche B2C",
+        tierZh: "55s 庭院五金工具",
+        tierEn: "55s Yard Power Tools",
+        titleZh: "《德州老爸赌输了修草坪，邻居看呆了》",
+        titleEn: "\"Texas Dad Lost a Bet — And Stunned the Whole Block\"",
+        metaZh: "适配品类：锂电无刷庭院工具 / 精密五金",
+        metaEn: "Category: Cordless Yard Tools / Precision Hardware",
+        steps: [
+          { actZh: "0-5s 赌约", actEn: "0-5s Bet", zh: "美式郊区邻居打赌：谁周末修剪灌木耗时超过 20 分钟请烤肉。", en: "Suburban BBQ bet: finish hedge trimming in under 20 minutes." },
+          { actZh: "5-22s 爽感", actEn: "5-22s Action", zh: "切入高扭矩锂电锯，单手轻盈利落切割粗枝，ASMR 切削解压。", en: "One-hand brushless power cut with crisp ASMR sound design." },
+          { actZh: "22-42s 参数", actEn: "22-42s Specs", zh: "电池续航与安全双锁近景实拍，用生活戏把冷门参数讲透。", en: "Battery endurance & dual-safety lock demonstrated in-scene." },
+          { actZh: "42-55s 收口", actEn: "42-55s CTA", zh: "8 分钟完工喝起冰啤酒，邻居连夜求独立站链接。", en: "Done in 8 minutes; neighbor demands the store URL on the spot." }
+        ]
+      },
+      {
+        type: "pixar",
+        styleClass: "pixar",
+        photo: "",
+        badgeZh: "皮克斯 3D 风格 · 冷门高毛利",
+        badgeEn: "Pixar 3D Style · Niche B2C",
+        tierZh: "45s 汽配 / 户外电源",
+        tierEn: "45s Auto / Power Station",
+        titleZh: "《露营地停电夜：一盏灯救了全营地气氛》",
+        titleEn: "\"Campsite Blackout: One Compact Station Saved the Night\"",
+        metaZh: "适配品类：户外储能电源 / 车载应急装备",
+        metaEn: "Category: Portable Power / Car Emergency Gear",
+        steps: [
+          { actZh: "0-5s 氛围", actEn: "0-5s Mood", zh: "电影感星空营地突然全场熄灯，咖啡机与投影仪同时罢工。", en: "Cinematic starry campsite blacks out mid-movie & coffee brew." },
+          { actZh: "5-20s 英雄", actEn: "5-20s Hero", zh: "3D 拟人化电流小精灵跃入储能主机，瞬间点亮多口快充接口。", en: "Animated energy spark wakes the multi-port power station." },
+          { actZh: "20-36s 实证", actEn: "20-36s Proof", zh: "切回实拍特写：同时带动车载冰箱、手冲壶与笔记本满载运行。", en: "Live close-up powering fridge, kettle & laptop simultaneously." },
+          { actZh: "36-45s 收口", actEn: "36-45s CTA", zh: "高客单痛点自然种草，适合独立站与 Amazon 品牌旗舰页。", en: "Premium trust close tailored for DTC & Amazon Brand Stores." }
+        ]
+      },
+      {
+        type: "twist",
+        styleClass: "twist",
+        photo: "",
+        badgeZh: "反转情景剧 · 热门高复购",
+        badgeEn: "Twist Sitcom · High Repeat",
+        tierZh: "45s 美容个护仪器",
+        tierEn: "45s Beauty Devices",
+        titleZh: "《美容院老板娘问我：你最近去哪家做的？》",
+        titleEn: "\"My Aesthetician Asked Which Clinic I Switched To\"",
+        metaZh: "适配品类：家用美容仪 / 护肤精华礼盒",
+        metaEn: "Category: Home Beauty Device / Skincare",
+        steps: [
+          { actZh: "0-5s 悬念", actEn: "0-5s Hook", zh: "闺蜜聚会皮肤透亮惊艳，连开美容院的朋友都以为她偷偷做医美。", en: "Radiant glow makes even a spa-owner friend suspect a clinic visit." },
+          { actZh: "5-20s 揭秘", actEn: "5-20s Reveal", zh: "包里掏出极简金属质感美容仪，展示早晚 5 分钟居家流程。", en: "Sleek metallic device pulled from bag; 5-min home routine shown." },
+          { actZh: "20-36s 细节", actEn: "20-36s Detail", zh: "温感探头与精华吸收细腻特写，零夸大违规词，过审率极高。", en: "Compliant macro shots of absorption & craftsmanship; high ad-approval." },
+          { actZh: "36-45s 收口", actEn: "36-45s CTA", zh: "对比单次护理账单形成心智锚定，丝滑导流品牌官网。", en: "Value-anchor contrast drives high-intent DTC traffic." }
+        ]
+      }
+    ];
+
+    const COMPARE_POINTS = [
+      {
+        badZh: "× 480p 塑胶蜡感假皮肤",
+        badEn: "× 480p Wax-Like AI Skin",
+        goodZh: "✓ 自然街头暖光实拍质感",
+        goodEn: "✓ Natural Golden-Hour KOC Look",
+        detailZh: "美式自然光影 + 35mm 浅景深，彻底去除廉价棚拍与塑料感，建立欧美原生达人信任。",
+        detailEn: "Authentic daylight & 35mm depth-of-field eliminate cheap AI sheen and stop 1-second skips."
+      },
+      {
+        badZh: "× 手指与五金拉链微融穿帮",
+        badEn: "× Melted Fingers & Warped Zippers",
+        goodZh: "✓ 420GSM 面料与五金 1:1 锁帧",
+        goodEn: "✓ 1:1 Locked Fabric & Hardware",
+        detailZh: "织物纹理、缝线与哑光金属件锐利不形变，真实还原高客单产品的材质溢价。",
+        detailEn: "Stitching, fabric grain, and matte hardware stay razor-sharp to defend brand pricing power."
+      },
+      {
+        badZh: "× 脱离消费语境的模板堆砌",
+        badEn: "× Generic Off-Culture Templates",
+        goodZh: "✓ 广电编导逐条把关转化手势",
+        goodEn: "✓ TV-Director QC on Every Cut",
+        detailZh: "真实手部互动、克制自然的表情与节奏停顿，直接托起完播率、收藏率与点击转化。",
+        detailEn: "Natural hand demos and deliberate pacing lift watch-through, saves, and real conversion."
+      }
+    ];
+
+    const SECTORS_DATA = {
+      brand: {
+        titleZh: "上市企业与出海品牌：守住品牌调性红线，规模化建设全球内容资产",
+        titleEn: "Listed Enterprises & Global Brands: Protect Brand Equity at Global Scale",
+        leadZh: "适合年营收亿级以上、重视品牌溢价与合规审核的出海品牌。我们以广电级导演审美把关每一帧，让您用更可控的周期跑出欧美本土大片与千人种草矩阵。",
+        leadEn: "Built for established brands with strict visual guidelines. Our TV-director supervision protects brand equity while scaling localized Reels, TikTok, and DTC story assets.",
+        painsZh: [
+          "海外本地实拍排期长达 2–3 个月，单条成本极高，难以高频迭代",
+          "市面上低价 AI 工具视频塑料感重，极易拉低品牌定位与复购信任",
+          "多语种市场（美/欧/拉美）缺乏本土叙事洞察，内容水土不服"
+        ],
+        painsEn: [
+          "Overseas shoots take 2–3 months with prohibitive costs for iterative testing",
+          "Low-end AI batch videos look plastic and erode premium brand perception",
+          "Multi-region campaigns lack native storytelling and cultural nuance"
+        ],
+        solTagZh: "流域品牌全案交付解法",
+        solTagEn: "Flowfield Brand Solution",
+        solsZh: [
+          "商品外观 1:1 锁帧工艺 + 广电级调色与镜头验收，严守品牌 VI 红线",
+          "达人 UGC 种草 + 1 分钟广电级海外剧情带货双轨并行，兼顾声量与销量",
+          "5 位核心主创直管专班，签严格保密协议，全流程数据复盘迭代"
+        ],
+        solsEn: [
+          "1:1 product texture locking + broadcast-level color & QC standards",
+          "Dual-engine delivery: Native Creator UGC + 60s Story Commerce",
+          "Direct 5-founder oversight under strict NDA with full performance reviews"
+        ],
+        m1ValZh: "100% 人工终审",
+        m1ValEn: "100% Human QC",
+        m1LblZh: "前广电编导逐帧质检不穿帮",
+        m1LblEn: "Broadcast director frame-by-frame review",
+        m2ValZh: "多语种同步",
+        m2ValEn: "Multi-Region",
+        m2LblZh: "英 / 德 / 西 / 法原生本地化",
+        m2LblEn: "Native EN / DE / ES / FR localization"
+      },
+      matrix: {
+        titleZh: "多账号矩阵跨境大卖：告别铺货内卷，打造稳态跑量的新一代内容发动机",
+        titleEn: "Multi-Account Cross-Border Power Sellers: Sustainable Creative Fuel",
+        leadZh: "精准适配从铺货向精品白牌/服饰大码女装转型的跨境大卖（如多店群、多 TK 矩阵团队）。解决“起号慢、素材衰减快、实拍扛不住产能”的核心卡点。",
+        leadEn: "Engineered for high-volume sellers transitioning from wholesale to private-label brands across multi-account TikTok & Meta matrices.",
+        painsZh: [
+          "几十个 TikTok 账号日更需求庞大，传统寄样实拍与混剪早已触及上限",
+          "爆款视频生命周期只有 7–14 天，投流团队天天喊缺高转化新素材",
+          "试过纯 AI 软件批量跑，但画质糊、穿帮多，账号限流且转化极差"
+        ],
+        painsEn: [
+          "Dozens of accounts require relentless daily volume that studio shoots cannot match",
+          "Winning creatives fatigue in 7–14 days, starving media buyers",
+          "DIY AI tools trigger low retention, visual glitches, and poor ROAS"
+        ],
+        solTagZh: "流域矩阵测爆与放量解法",
+        solTagEn: "Flowfield Matrix Scaling Solution",
+        solsZh: [
+          "先出 20 条高精度样片实测，用真实平台完播与互动数据锁定跑量模型",
+          "数据验证后通过流域内容中台 200 → 500+ 条稳定放量，每条画面结构去重",
+          "千万级 GMV 操盘手 Leo 协同复盘，把爆款钩子反哺下一轮矩阵生产"
+        ],
+        solsEn: [
+          "Validate winners with 20 precision pilot cuts before scaling spend",
+          "Scale 200 → 500+ non-duplicate cuts via Flowfield's internal content hub",
+          "Co-reviewed with $10M+ GMV TikTok operator Leo for continuous hook iteration"
+        ],
+        m1ValZh: "20 → 500+ 条",
+        m1ValEn: "20 → 500+ Cuts",
+        m1LblZh: "科学阶梯式测爆与规模放量",
+        m1LblEn: "Data-gated pilot-to-scale cadence",
+        m2ValZh: "高原创去重",
+        m2ValEn: "Anti-Fatigue",
+        m2LblZh: "多场景/多达人/多钩子持续供血",
+        m2LblEn: "Multi-persona, multi-hook matrix supply"
+      },
+      factory: {
+        titleZh: "供应链工厂转型白牌：把好产品翻译成欧美消费者一眼下单的商业故事",
+        titleEn: "Factories Going DTC & Private Label: Turn Great Supply Into Global Demand",
+        leadZh: "适合拥有强供应链与好产品、但缺乏海外内容编导与运营团队的制造型企业。无需自建高薪试错团队，交钥匙获得一整套海外内容与增长打法。",
+        leadEn: "Built for strong manufacturers launching overseas private labels without spending 6 months hiring an in-house overseas creative team.",
+        painsZh: [
+          "懂生产懂品质，但拍出来的视频全是工厂参数，欧美消费者根本不买账",
+          "在深圳/海外自建编导+剪辑+TK运营团队，半年试错成本高且难出结果",
+          "不清楚首推哪款 SKU、该打 TikTok 还是 Amazon 独立站"
+        ],
+        painsEn: [
+          "Factory-centric spec videos fail to connect with Western consumer emotions",
+          "Building an in-house overseas creative & TikTok team is slow and risky",
+          "Unclear hero SKU selection and channel-fit video strategy"
+        ],
+        solTagZh: "流域交钥匙出海内容解法",
+        solTagEn: "Flowfield Turnkey Launch Solution",
+        solsZh: [
+          "8 年跨境实战操盘手标哥带队做选品诊断，先出具《出海短视频初步调研报告》",
+          "帮工厂提炼欧美消费痛点，把冷门制造优势拍成真实生活场景与反转剧情",
+          "从首轮 20 条测品验证到 500 条铺量，全周期透明对接，少走 90% 弯路"
+        ],
+        solsEn: [
+          "8-year cross-border veteran Biao Ge leads SKU audit & preliminary market report",
+          "Translates engineering strengths into authentic Western lifestyle & story hooks",
+          "Turnkey execution from 20-cut SKU validation to 500-cut market penetration"
+        ],
+        m1ValZh: "0 团队试错",
+        m1ValEn: "Zero Hiring Lag",
+        m1LblZh: "直接接入 5 位全职资深主创",
+        m1LblEn: "Instant access to 5 full-time founders",
+        m2ValZh: "先调研后开工",
+        m2ValEn: "Audit First",
+        m2LblZh: "用策略调研锚定首推爆品方向",
+        m2LblEn: "Data-backed hero SKU direction first"
+      }
+    };
+
+    const JOURNEY_STEPS = [
+      {
+        num: "01",
+        titleZh: "选品与策略诊断",
+        titleEn: "SKU Audit & Strategy Diagnosis",
+        subZh: "拒绝盲目开拍 · 输出专属《出海短视频初步调研报告》",
+        subEn: "No blind shooting · Dedicated Overseas Short-Video Research Report",
+        descZh: "商务与跨境增长团队深度扫描您的目标市场、竞品流量结构与评论区痛点，锁定最具爆款潜力的主力 SKU，并规划达人 UGC 种草与广电级剧情带货的组合比例。",
+        descEn: "Our cross-border growth leads audit your target market, competitor hooks, and buyer pain points to pinpoint hero SKUs and the optimal UGC + Story mix.",
+        ownerZh: "标哥 + Leo（选品与流量策略）",
+        ownerEn: "Biao Ge + Leo (Growth & Traffic)",
+        deliverZh: "《产品出海调研报告》+ 3套核心脚本方向",
+        deliverEn: "Market Research Report + 3 Core Angles"
+      },
+      {
+        num: "02",
+        titleZh: "20 条样片实测",
+        titleEn: "20-Video Precision Pilot",
+        subZh: "先验质感再进大单 · 真实平台数据跑出获胜模型",
+        subEn: "Verify craft first · Validate winning hooks on live platforms",
+        descZh: "针对 1–2 个核心 SKU 先行交付 20 条精品样片，覆盖第一视角开箱、痛点反转与多语种变体。广电编导逐帧锁死产品细节，投放/自然流实测完播与互动，淘汰弱方向。",
+        descEn: "We produce 20 high-craft pilot cuts for 1–2 flagship SKUs across POV unboxing, pain hooks, and localized angles—broadcast-QC'd and tested on real traffic.",
+        ownerZh: "也比（广电编导质感把关）",
+        ownerEn: "Yebi (Broadcast Quality Gate)",
+        deliverZh: "20 条 1080p 实测样片 + 初期数据诊断",
+        deliverEn: "20x 1080p Pilot Cuts + Early Data Audit"
+      },
+      {
+        num: "03",
+        titleZh: "200 条数据放量",
+        titleEn: "200-Video Data-Driven Scaling",
+        subZh: "放大已验证爆款结构 · 多账号多语种并发铺量",
+        subEn: "Amplify proven hooks across accounts & languages",
+        descZh: "基于样片期跑出的高完播/高收藏结构，启动流域内容生产中台进行多场景、多达人形象与多语种矩阵扩展，同时穿插广电级海外微短剧拉高品牌破圈势能。",
+        descEn: "Winning structures from the pilot enter Flowfield's internal content hub to scale across personas, scenes, and languages—paired with broadcast story ads.",
+        ownerZh: "伊登 + 也比（中台工程 × 导演审片）",
+        ownerEn: "Yeadon + Yebi (Hub Engine × Direction)",
+        deliverZh: "200 条高去重矩阵成片 + 剧情破圈片",
+        deliverEn: "200 Unique Matrix Cuts + Hero Story Ads"
+      },
+      {
+        num: "04",
+        titleZh: "500+ 条规模交付与复盘",
+        titleEn: "500+ Scale Delivery & Monthly Review",
+        subZh: "稳态内容供血 · 沉淀品牌可复用的海外视频资产库",
+        subEn: "Steady creative supply · Compounding brand video asset library",
+        descZh: "建立月度/季度常态化交付节奏，稳定支撑 TikTok Shop 矩阵、IG Reels 与独立站投流消耗；每周同步核心播放与互动复盘，持续把爆款规律反哺下一周期创作。",
+        descEn: "Structured monthly/quarterly delivery sustains TikTok Shop, Reels, and paid ads—backed by weekly data reviews that compound winning creative learnings.",
+        ownerZh: "5 位全职主创联合复盘迭代",
+        ownerEn: "All 5 Founders · Ongoing Optimization",
+        deliverZh: "500+ 规模化交付资产 + 周期增长复盘",
+        deliverEn: "500+ Scaled Assets + Growth Review Decks"
+      }
+    ];
+
+    const TEAM_MEMBERS = [
+      {
+        id: "biaoge",
+        cardUrl: "./card-biaoge.html",
+        photo: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/biaoge-v2.jpg",
+        nameZh: "标哥",
+        nameEn: "Biao Ge",
+        roleZh: "联合创始人 · 商务与增长负责人",
+        roleEn: "Co-Founder · Growth & BD Lead",
+        credsZh: ["8年跨境卖家实战", "选品与出海定位", "大客户交付统筹", "AI专著编委"],
+        credsEn: ["8 Yrs Cross-Border", "SKU Positioning", "Key Account Lead", "Book Co-Editor"],
+        bioZh: "8 年一线跨境卖家经验，深谙铺货转白牌与高客单选品逻辑，直面老板聊透真实商业转化。",
+        bioEn: "8 years on the cross-border frontlines; guides SKU selection, brand positioning, and ROI-focused execution."
+      },
+      {
+        id: "mingjian",
+        cardUrl: "./card-mingjian.html",
+        photo: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/mingjian-v2.jpg",
+        nameZh: "明鉴",
+        nameEn: "Mingjian",
+        roleZh: "CEO · 产品与自动化专家",
+        roleEn: "CEO · Product & Automation",
+        credsZh: ["前滴滴/字节产品", "服务上市企业客户", "RPA自动化专家", "多本AI专著编委"],
+        credsEn: ["Ex-Didi & ByteDance", "Listed-Co Advisor", "RPA Specialist", "AI Book Co-Editor"],
+        bioZh: "前滴滴、字节跳动产品经理，长期服务上市企业与高客单大客户，主导流域商业化与交付标准体系。",
+        bioEn: "Former Didi & ByteDance PM serving listed enterprises; architects Flowfield's commercial delivery system."
+      },
+      {
+        id: "yebi",
+        cardUrl: "./card-yebi.html",
+        photo: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yebi-v2.jpg",
+        nameZh: "也比",
+        nameEn: "Yebi",
+        roleZh: "内容总监 · 资深广电编导",
+        roleEn: "Content Director · TV Director",
+        credsZh: ["前广东广播电视台编导", "海外剧情带货总导", "广电级逐帧质检", "爆款叙事操盘"],
+        credsEn: ["Ex-Guangdong TV", "Story Ads Director", "Broadcast QC Gate", "Viral Narrative"],
+        bioZh: "前广东广播电视台资深编导，专注海外微短剧与高转化商业叙事，亲自守牢每一条成片的广电质感。",
+        bioEn: "Former Guangdong TV director leading overseas micro-drama commerce and frame-by-frame creative quality."
+      },
+      {
+        id: "leo",
+        cardUrl: "./card-leo.html",
+        photo: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/leo-v2.jpg",
+        nameZh: "Leo",
+        nameEn: "Leo",
+        roleZh: "TikTok 运营负责人",
+        roleEn: "Head of TikTok Operations",
+        credsZh: ["5年TikTok实战", "千万级GMV操盘", "从0到1冷启", "矩阵测爆复盘"],
+        credsEn: ["5 Yrs TikTok Ops", "$10M+ GMV Track", "0-to-1 Launches", "Matrix Scaling"],
+        bioZh: "5 年 TikTok 一线操盘，亲历多个品牌千万级 GMV 增长，主导 20 条测爆模型与 500 条矩阵复盘。",
+        bioEn: "5 years operating TikTok with $10M+ GMV experience; runs 20-cut testing and matrix scaling analytics."
+      },
+      {
+        id: "yeadon",
+        cardUrl: "./card-yeadon.html",
+        photo: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/yeadon-v2.jpg",
+        nameZh: "伊登",
+        nameEn: "Yeadon",
+        roleZh: "CTO · AI Agent 架构师",
+        roleEn: "CTO · AI Agent Architect",
+        credsZh: ["清华出版社作者", "内容中台总架构", "多智能体工程专家", "规模交付底座"],
+        credsEn: ["Tsinghua Press Author", "Hub Architect", "Multi-Agent Expert", "Scale Infrastructure"],
+        bioZh: "清华大学出版社 AI 专著作者，负责流域内部内容生产中台、商品锁帧管线与高并发规模化交付落地。",
+        bioEn: "Tsinghua University Press author; leads Flowfield's internal multi-agent content production platform."
+      }
+    ];
+
+    const BOOKS = [
+      {
+        titleZh: "《扣子开发 AI Agent 智能体应用》",
+        titleEn: "Building AI Agent Apps with Coze",
+        pubZh: "清华大学出版社",
+        pubEn: "Tsinghua University Press",
+        creditsZh: "伊登等著 · 智能体工程代表作",
+        creditsEn: "Authored by Yeadon et al.",
+        coverUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-kouzi.png",
+        jdUrl: "https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8"
+      },
+      {
+        titleZh: "《OpenClaw 权威指南》",
+        titleEn: "The Definitive Guide to OpenClaw",
+        pubZh: "中国水利水电出版社",
+        pubEn: "China Water & Power Press",
+        creditsZh: "明鉴、伊登、也比、标哥、Leo 等核心编委",
+        creditsEn: "Co-edited by Mingjian, Yeadon, Yebi, Biao Ge & Leo",
+        coverUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-openclaw.jpg",
+        jdUrl: "https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97"
+      },
+      {
+        titleZh: "《OPC 多智能体团队搭建与应用指南》",
+        titleEn: "OPC Multi-Agent Team Architecture & Practice",
+        pubZh: "中国水利水电出版社",
+        pubEn: "China Water & Power Press",
+        creditsZh: "流域科技核心团队成员参编",
+        creditsEn: "Co-authored by Flowfield Core Team",
+        coverUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/team/book-opc.jpg",
+        jdUrl: "https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97"
+      },
+      {
+        titleZh: "《AI 商业智能体实战指南（联合共创）》",
+        titleEn: "AI Commercial Agents in Action (Co-Created)",
+        pubZh: "权威出版社 · 新书出版位",
+        pubEn: "National Press · New Release Slot",
+        creditsZh: "流域核心主创联合共创 · 商业内容落地范式",
+        creditsEn: "Co-created by Flowfield Founding Team",
+        hardcover: { kicker: "CO-CREATED EDITION", shortZh: "AI 商业智能体实战指南", pub: "新书出版位", alt: false },
+        jdUrl: "https://search.jd.com/Search?keyword=AI%20%E5%95%86%E4%B8%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97"
+      },
+      {
+        titleZh: "《OPC 企业级多智能体进阶实战》",
+        titleEn: "OPC Enterprise Multi-Agent Advanced Practice",
+        pubZh: "OPC 系列 · 新书出版位",
+        pubEn: "OPC Series · New Release Slot",
+        creditsZh: "流域科技编委团队 · 规模化交付系统专著",
+        creditsEn: "Flowfield Editorial Committee",
+        hardcover: { kicker: "OPC ENTERPRISE SERIES", shortZh: "OPC 企业级多智能体进阶实战", pub: "OPC 系列新书", alt: true },
+        jdUrl: "https://search.jd.com/Search?keyword=OPC%20%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E9%98%B6%E5%AE%9E%E6%88%98"
+      }
+    ];
+
+    const HERO_MODES = {
+      A: {
+        titleZh: '为全球出海品牌，打造<span class="accent">广电级规模化</span>商业内容资产',
+        titleEn: 'Broadcast-Grade <span class="accent">Commercial Video Scale</span> for Global Brands',
+        subZh: '我们不是自助 AI 软件工具，而是由前广电编导、前滴滴/字节产品专家、千万级 GMV 操盘手与 AI 专著作者直管的海外商业内容团队。人工把关每一帧审美，数据验证每一条转化。',
+        subEn: 'Not a DIY AI tool—an elite overseas commercial content team led by ex-TV directors, ex-ByteDance/Didi product leads, $10M+ GMV TikTok operators, and published AI authors.'
+      },
+      B: {
+        titleZh: '1 款产品，一次锁定 <span class="accent">500+ 条</span>欧美高转化带货成片',
+        titleEn: 'One Hero SKU. <span class="accent">500+ High-Converting</span> Overseas Commerce Videos.',
+        subZh: '达人 UGC 种草带货 + 广电级海外剧情短剧双引擎：先做 20 条高精度样片实测跑通模型，再借流域内部内容生产中台稳定放量至 500+ 条，直接服务上市品牌与跨境大卖矩阵。',
+        subEn: 'Dual-engine Creator UGC + Broadcast Micro-Drama: validate winning angles with 20 precision pilots, then scale cleanly to 500+ unique assets via our internal content hub.'
+      }
+    };
+
+    const I18N = {
+      zh: {
+        navShowcase: "作品与战绩",
+        navSectors: "服务对象",
+        navProcess: "交付流程",
+        navTeam: "核心团队",
+        navCta: "获取半份产品调研",
+        navCardsHub: "5位主创电子名片总览 ↗",
+        heroBadge: "人工广电编导 × 真实爆款数据 × 规模交付中台",
+        abLabel: "首屏叙事",
+        abModeA: "A：品牌高位大片版",
+        abModeB: "B：500条规模直切版",
+        heroCtaPrimary: "免费试读半份产品出海调研 →",
+        heroCtaSecondary: "查看 110万+ 实测成片与脚本拆解",
+        showreelSlot: "品牌 60s 宣传片正式位（待也比导入终版） · 当前实测爆款联播预览",
+        ctrlPause: "暂停",
+        ctrlPlay: "播放",
+        ctrlUnmute: "开启原声",
+        ctrlMute: "静音",
+        ctrlExpand: "脚本拆解",
+        proof1Val: "1款产品 → <em>多语种/千人达人</em>规模产出",
+        proof1Lbl: "达人 UGC 种草 + 广电级海外剧情双引擎交付",
+        proof2Unit: "实测播放",
+        proof2Lbl: "单条自然跑爆 60.3万 · 最高互动率 2.03%",
+        proof3Unit: "主创直管",
+        proof3Lbl: "前广电编导 × 滴滴/字节 × 千万级 GMV 操盘",
+        proof4Unit: "权威专著",
+        proof4Lbl: "清华大学出版社等出版 · 京东图书可核验",
+        s1Kicker: "01 · PORTFOLIO & VERIFIED PROOF",
+        s1Title: "作品展示与实战战绩",
+        s1Desc: "拒绝纯模板代工与假大空概念片。所有成片按「达人 UGC 种草带货」与「海外剧情/短剧带货」双主线交付，每条均由广电编导把关质感，以真实播放与互动数据验收。",
+        tabUgc: "① 达人 UGC 种草带货",
+        tabLiveCount: "条实测可播",
+        tabDrama: "② 海外剧情 / 短剧带货",
+        tabBroadcast: "广电编导壁垒",
+        fAll: "全部实测 (7)",
+        fUnboxing: "第一视角开箱",
+        fPain: "痛点反转",
+        fMultilang: "多语种本地化",
+        dramaBannerH: "前广东广播电视台编导直控 · 突破同质化流量的内容护城河",
+        dramaBannerP: "当同行还在用低质口播卷价格，我们用 45–60 秒高情绪张力的真人微短剧、皮克斯 3D 叙事与反转情景剧，让高客单品牌在欧美信息流里自然破圈。为保护客户商业机密，以下为脱敏结构分镜演示位。",
+        dramaBannerBtn: "私信标哥看脱敏成片 ↗",
+        dfAll: "全部剧场样式 (6)",
+        dfLive: "真人微短剧带货",
+        dfPixar: "皮克斯 3D 风格",
+        dfTwist: "反转情景剧",
+        cmpKicker: "VISUAL CRAFT BENCHMARK",
+        cmpTitle: "一眼看穿差距：普通低价 AI 批量货 vs 流域广电把关成片",
+        cmpDesc: "左右拖动滑块，直观看清 480p 粗糙穿帮与 1080p 真实面料锁帧之间的转化鸿沟。",
+        cmpBtnLeft: "看左侧粗糙穿帮",
+        cmpBtnMid: "50% 居中对比",
+        cmpBtnRight: "看右侧流域成片",
+        cmpLeftTitle: "480p 低清画质 · 普通低价 AI 批量货",
+        cmpLeftSub: "塑胶蜡感假皮肤 · 手指与拉链穿帮 · 欧美用户 1 秒划走",
+        cmpRightTitle: "1080p 广电把关成片 · Flowfield 流域交付",
+        cmpRightSub: "自然街头暖光 · 420GSM 面料五金 1:1 锁帧 · 高转化实拍感",
+        s2Kicker: "02 · WHO WE SERVE",
+        s2Title: "服务对象与出海赛道",
+        s2Desc: "我们不做低客单散户工具，只服务对海外商业转化、品牌形象与内容产能有明确高标准的三类出海决策者。",
+        secTab1: "上市企业与出海品牌",
+        secTab2: "多账号矩阵跨境大卖",
+        secTab3: "供应链工厂转型白牌",
+        plat1: "自然流测爆 + 达人 UGC 带货挂车 + 多账号矩阵日更供血",
+        plat2: "高审美生活方式种草 + 广电级剧情短片，拉升品牌溢价",
+        plat3: "主图视频与品牌故事片，1:1 真实还原材质细节，显著拉升转化率",
+        plat4Name: "独立站 & 广告投流",
+        plat4: "Meta / TikTok Ads 高消耗创意矩阵，快速迭代前 3 秒钩子压低 CPA",
+        s3Kicker: "03 · DELIVERY WORKFLOW & PLATFORM",
+        s3Title: "交付流程与内容中台",
+        s3Desc: "从选品策略诊断到 500+ 条规模稳定交付，每一步都有清晰验收节点与主创直管责任人，让规模放量像精密工程一样可控。",
+        mpTitle: "流域内容生产中台示意图",
+        mpSub: "AI 作为内部工程底座，人工专家掌握策略与终审权",
+        mpReplaceTag: "可替换为伊登正式中台截图",
+        mpL1: "L1 · 人工专家策略输入层",
+        mpN1: "跨境选品诊断",
+        mpN2: "欧美痛点脚本库",
+        mpN3: "广电分镜母版",
+        mpL2: "L2 · 流域内部多智能体生产中台",
+        mpN4: "1:1 商品材质锁帧",
+        mpN5: "多语种原生口型配音",
+        mpN6: "千人达人场景变体管线",
+        mpN7: "自动合规去重校验",
+        mpL3: "L3 · 广电级人工逐帧终审 × 数据复盘闭环",
+        mpN8: "前广电编导逐条把关",
+        mpN9: "完播/互动数据回流",
+        mpN10: "爆款结构自动扩量",
+        mpStudioCap: "AI 内容工程中心 × 广电编导审片交付室",
+        s4Kicker: "04 · FOUNDING TEAM & AUTHORITY",
+        s4Title: "核心主创团队与权威背书",
+        s4Desc: "绝非层层外包的草台班子。5 位全职主创直接下场带项目，履历公开可查、专著在京东图书实时可核验。点击任意主创头像进入其专属个人电子名片。",
+        viewAllCards: "查看 5 人电子名片总览 ↗",
+        booksKicker: "PUBLISHED METHODOLOGY · JD BOOKS VERIFIABLE",
+        booksTitle: "5 本权威出版专著 + 持续出版中",
+        booksDesc: "我们把实战跑通的 AI 多智能体内容工程方法论写进了清华大学出版社、中国水利水电出版社等权威专著，每本均可直达京东图书核验。",
+        plgBadge: "高客单专属诊断 · 拒绝廉价流水线样片",
+        plgTitle: "免费获取《您的产品出海短视频初步调研报告》（试读半份）",
+        plgDesc: "好内容始于精准商业诊断，而非盲目拍样片。选择您所在出海赛道，立即在线试读前半份干货诊断；后半份 30 天放量排期、广电剧情完整分镜与同品类脱敏样片，由标哥 1v1 微信解锁。",
+        plgFreeH: "🔓 前 50% 立即免费在线试读",
+        plgFree1: "• 目标市场与 TikTok / IG 流量机会扫描",
+        plgFree2: "• 竞品内容失血与投流亏钱痛点拆解",
+        plgFree3: "• 3 套可直接落地的 UGC + 剧情爆款方向",
+        plgLockH: "🔒 后 50% 私信标哥 1v1 解锁",
+        plgLock1: "• 30 天 500 条测爆放量排期与矩阵分配",
+        plgLock2: "• 1 分钟广电级海外剧情带货完整分镜脚本",
+        plgLock3: "• 同品类已验证 10万+ 播放脱敏实测样片",
+        plgSelectCat: "1. 选择您的核心出海品类（试读样本将自动匹配）：",
+        catApparel: "跨境服饰 / 女装白牌",
+        catPet: "宠物用品",
+        catHome: "家居家纺 / 软装",
+        cat3c: "3C / 户外工具",
+        catBeauty: "美容个护 / 配饰",
+        plgPlaceholder: "选填：输入您的产品名称或主打类目（如：大码修身连衣裙 / 智能猫砂盆）",
+        plgSubmitBtn: "立即试读前半份报告 ↗",
+        plgPrivacy: "严格保密客户品名与数据 · 绝不公开展示任何客户品牌或报价",
+        plgDirectOpen: "直接新窗口打开试读样板 ↗",
+        bgCardName: "标哥 · 商务与增长负责人",
+        bgCardRole: "解锁后半份完整报告 & 预约看同品类样片",
+        bgQrTip: "微信扫码直连商务团队，发送「品类 + 目标市场」，1v1 解锁完整调研报告与脱敏实测成片",
+        btnCopyWx: "复制微信号",
+        btnCall: "一键拨号",
+        btnBgCard: "标哥名片 ↗",
+        footerCompany: "流域科技",
+        footerTagline: "人工专家 × 真实数据 × 规模交付驱动的高客单海外商业内容团队。",
+        footerPlg: "调研报告试读",
+        footerCards: "主创电子名片",
+        footerNote: "V5 商务定稿版 · 保护客户商业机密，站内不公开客户品牌与报价",
+        dockContact: "联系标哥",
+        dockReport: "免费试读半份调研 →",
+        modalXrayTitle: "15s 爆款脚本结构拆解",
+        modalCta: "免费试读同类型产品调研报告 →",
+        rmOpenBtn: "立即打开完整试读页（前 50% 免费）↗",
+        rmContactBtn: "私信标哥解锁后 50%"
+      },
+      en: {
+        navShowcase: "Work & Proof",
+        navSectors: "Who We Serve",
+        navProcess: "Delivery Process",
+        navTeam: "Core Team",
+        navCta: "Read Half-Report",
+        navCardsHub: "All 5 Founder Profiles ↗",
+        heroBadge: "TV Directors × Verified Viral Data × Scaled Content Hub",
+        abLabel: "Hero Mode",
+        abModeA: "A: Brand Flagship",
+        abModeB: "B: 500+ Scale Direct",
+        heroCtaPrimary: "Read Free Half-Report on Your Category →",
+        heroCtaSecondary: "Explore 1.1M+ Verified Reels & Breakdowns",
+        showreelSlot: "Official 60s Brand Film Slot (Final Cut Pending) · Live Verified Reels Preview",
+        ctrlPause: "Pause",
+        ctrlPlay: "Play",
+        ctrlUnmute: "Sound On",
+        ctrlMute: "Mute",
+        ctrlExpand: "Script X-Ray",
+        proof1Val: "1 Product → <em>Multi-Language / 1,000-Creator</em> Scale",
+        proof1Lbl: "Creator UGC Seeding + Broadcast Micro-Drama Commerce",
+        proof2Unit: "Verified Views",
+        proof2Lbl: "603K organic peak · Up to 2.03% engagement rate",
+        proof3Unit: "Direct Founders",
+        proof3Lbl: "Ex-TV Director × Ex-ByteDance/Didi × $10M+ GMV",
+        proof4Unit: "Published Books",
+        proof4Lbl: "Tsinghua Univ. Press & more · Verifiable on JD Books",
+        s1Kicker: "01 · PORTFOLIO & VERIFIED PROOF",
+        s1Title: "Work Showcase & Verified Performance",
+        s1Desc: "Zero cheap AI templates. Every deliverable runs along two commercial engines—Creator UGC Seeding and Broadcast Overseas Micro-Drama—reviewed frame-by-frame and proven by live metrics.",
+        tabUgc: "① Creator UGC Seeding",
+        tabLiveCount: "Live Verified Reels",
+        tabDrama: "② Overseas Micro-Drama Commerce",
+        tabBroadcast: "TV-Director Moat",
+        fAll: "All Verified (7)",
+        fUnboxing: "POV Unboxing",
+        fPain: "Pain Reversal",
+        fMultilang: "Localized UGC",
+        dramaBannerH: "Led by Ex-Guangdong TV Director · Break Through Ad Fatigue",
+        dramaBannerP: "While competitors fight a price war with generic clips, our 45–60s live micro-dramas, Pixar-3D stories, and twist sitcoms win attention for premium brands. Client identities remain strictly under NDA.",
+        dramaBannerBtn: "Request Private Full Reels ↗",
+        dfAll: "All Formats (6)",
+        dfLive: "Live Micro-Drama",
+        dfPixar: "Pixar 3D Style",
+        dfTwist: "Twist Sitcom",
+        cmpKicker: "VISUAL CRAFT BENCHMARK",
+        cmpTitle: "See the Difference: Cheap AI Batch vs. Flowfield Broadcast Craft",
+        cmpDesc: "Drag the slider to compare 480p glitchy AI output against 1080p fabric-locked commercial craft.",
+        cmpBtnLeft: "Inspect Left Flaws",
+        cmpBtnMid: "50% Split",
+        cmpBtnRight: "Inspect Flowfield Craft",
+        cmpLeftTitle: "480p Low-Res · Generic Cheap AI Batch",
+        cmpLeftSub: "Waxy plastic skin · Warped fingers & zippers · Skipped in 1 second",
+        cmpRightTitle: "1080p Broadcast-Reviewed · Flowfield Craft",
+        cmpRightSub: "Natural daylight · 1:1 locked 420GSM fabric & hardware · Native KOC trust",
+        s2Kicker: "02 · WHO WE SERVE",
+        s2Title: "Client Profiles & Overseas Channels",
+        s2Desc: "Built exclusively for high-standard brands, power sellers, and manufacturers who care about real conversion and brand equity.",
+        secTab1: "Listed & Global Brands",
+        secTab2: "Multi-Account Power Sellers",
+        secTab3: "Factories Going Private Label",
+        plat1: "Organic viral testing + Creator UGC cart videos + multi-account daily fuel",
+        plat2: "Aesthetic lifestyle seeding + broadcast story ads that defend brand pricing",
+        plat3: "Listing & brand videos locking 1:1 material craft to lift CVR",
+        plat4Name: "DTC & Paid Media",
+        plat4: "High-spend Meta & TikTok Ads creative matrices iterating 3-sec hooks to lower CPA",
+        s3Kicker: "03 · DELIVERY WORKFLOW & PLATFORM",
+        s3Title: "Delivery Process & Content Production Hub",
+        s3Desc: "From initial SKU diagnosis to 500+ scaled delivery, every milestone is founder-supervised and data-gated.",
+        mpTitle: "Flowfield Content Production Hub Architecture",
+        mpSub: "AI powers our internal backbone; human experts own strategy & final QC",
+        mpReplaceTag: "Ready for CTO Yeadon's Live Screenshot",
+        mpL1: "L1 · Human Expert Strategy Input",
+        mpN1: "SKU & Market Audit",
+        mpN2: "Western Pain Hook Library",
+        mpN3: "Broadcast Storyboards",
+        mpL2: "L2 · Internal Multi-Agent Production Hub",
+        mpN4: "1:1 Product Texture Lock",
+        mpN5: "Native Multi-Language Dubbing",
+        mpN6: "1,000-Persona Scene Pipeline",
+        mpN7: "Compliance & De-Dup Check",
+        mpL3: "L3 · Broadcast Human QC × Performance Loop",
+        mpN8: "Ex-TV Director Frame Review",
+        mpN9: "Retention & ER Data Feedback",
+        mpN10: "Automated Winner Scaling",
+        mpStudioCap: "AI Content Engineering Center × Broadcast Review Suite",
+        s4Kicker: "04 · FOUNDING TEAM & AUTHORITY",
+        s4Title: "Core Founding Team & Published Authority",
+        s4Desc: "Zero outsourcing layers. All 5 full-time founders directly run your project, backed by verifiable careers and 5 published books on JD Books. Click any founder to open their personal digital card.",
+        viewAllCards: "View All 5 Founder Cards ↗",
+        booksKicker: "PUBLISHED METHODOLOGY · JD BOOKS VERIFIABLE",
+        booksTitle: "5 Published Books + Ongoing Editorial Series",
+        booksDesc: "Our battle-tested multi-agent content engineering playbook is published by Tsinghua University Press and national publishers—verifiable directly on JD Books.",
+        plgBadge: "Consultative Diagnosis · No Cheap Free Samples",
+        plgTitle: "Get Your Free Half-Report: Overseas Short-Video Growth Audit",
+        plgDesc: "Great commerce video starts with sharp strategy, not blind samples. Pick your category to read the first 50% immediately; unlock the full 30-day 500-video schedule, storyboards, and NDA reels 1-on-1 with Biao Ge.",
+        plgFreeH: "🔓 First 50% Unlocked Instantly Online",
+        plgFree1: "• Target market & TikTok / IG traffic opportunity scan",
+        plgFree2: "• Competitor creative leak & ad-spend loss breakdown",
+        plgFree3: "• 3 ready-to-shoot UGC + Story viral creative angles",
+        plgLockH: "🔒 Second 50% Unlocked 1-on-1 via WeChat",
+        plgLock1: "• 30-day 500-video testing & multi-account matrix schedule",
+        plgLock2: "• Full 60s broadcast micro-drama shot-by-shot script",
+        plgLock3: "• Verified 100K+ view anonymized reels in your category",
+        plgSelectCat: "1. Select your overseas category (sample auto-matched):",
+        catApparel: "Apparel / Private Label",
+        catPet: "Pet Supplies",
+        catHome: "Home & Textiles",
+        cat3c: "3C / Outdoor Tools",
+        catBeauty: "Beauty & Accessories",
+        plgPlaceholder: "Optional: Product name or niche (e.g. Plus-size dress / Smart litter box)",
+        plgSubmitBtn: "Read First 50% Now ↗",
+        plgPrivacy: "Strict NDA protection · Never exposing client brands or public rate cards",
+        plgDirectOpen: "Open full sample page directly ↗",
+        bgCardName: "Biao Ge · Growth & BD Lead",
+        bgCardRole: "Unlock full report & private category reels",
+        bgQrTip: "Scan WeChat QR and message your category + target market to unlock the second half & private reels.",
+        btnCopyWx: "Copy WeChat ID",
+        btnCall: "Call Direct",
+        btnBgCard: "Biao Ge Card ↗",
+        footerCompany: "Flowfield",
+        footerTagline: "Human-led, data-verified overseas commercial content team built for scale.",
+        footerPlg: "Sample Research Report",
+        footerCards: "Founder Cards",
+        footerNote: "V5 Official Commercial Edition · Client NDA & Private Pricing Strictly Protected",
+        dockContact: "Contact Biao Ge",
+        dockReport: "Read Free Half-Report →",
+        modalXrayTitle: "15s Winning Script Breakdown",
+        modalCta: "Read Free Half-Report for This Category →",
+        rmOpenBtn: "Open Full Interactive Sample (50% Free) ↗",
+        rmContactBtn: "Unlock Remaining 50%"
+      }
+    };
+
+    /* ==================== State ==================== */
+    let lang = "zh";
+    let heroMode = "A";
+    let activeReelIdx = 0;
+    let isReelPlaying = true;
+    let isReelMuted = true;
+    let activeUgcFilter = "all";
+    let activeDramaFilter = "all";
+    let activeSector = "brand";
+    let activeJourneyIdx = 0;
+    let selectedPlgCat = "apparel";
+
+    const toastEl = document.getElementById("toast");
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    /* ==================== Hero Narrative AB Switcher ==================== */
+    function renderHeroCopy() {
+      const m = HERO_MODES[heroMode];
+      document.getElementById("heroTitle").innerHTML = lang === "zh" ? m.titleZh : m.titleEn;
+      document.getElementById("heroSubtitle").textContent = lang === "zh" ? m.subZh : m.subEn;
+      document.querySelectorAll("[data-hero-mode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.heroMode === heroMode);
+      });
+    }
+
+    document.querySelectorAll("[data-hero-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        heroMode = btn.dataset.heroMode;
+        renderHeroCopy();
+      });
+    });
+
+    /* ==================== Cinema Showreel Multi-Screen Player ==================== */
+    const showreelSubset = VIDEOS.slice(0, 5);
+    const mainVid = document.getElementById("reelMainVideo");
+    const prevVid = document.getElementById("reelPrevVideo");
+    const nextVid = document.getElementById("reelNextVideo");
+
+    function renderShowreel() {
+      const n = showreelSubset.length;
+      const cur = showreelSubset[activeReelIdx];
+      const prev = showreelSubset[(activeReelIdx - 1 + n) % n];
+      const next = showreelSubset[(activeReelIdx + 1) % n];
+
+      if (mainVid.getAttribute("data-id") !== cur.id) {
+        mainVid.setAttribute("data-id", cur.id);
+        mainVid.poster = cur.posterUrl;
+        mainVid.src = cur.videoUrl;
+        mainVid.muted = isReelMuted;
+        if (isReelPlaying) mainVid.play().catch(() => {});
+      }
+
+      if (prevVid.getAttribute("data-id") !== prev.id) {
+        prevVid.setAttribute("data-id", prev.id);
+        prevVid.poster = prev.posterUrl;
+        prevVid.src = prev.videoUrl;
+        prevVid.muted = true;
+        prevVid.play().catch(() => {});
+      }
+
+      if (nextVid.getAttribute("data-id") !== next.id) {
+        nextVid.setAttribute("data-id", next.id);
+        nextVid.poster = next.posterUrl;
+        nextVid.src = next.videoUrl;
+        nextVid.muted = true;
+        nextVid.play().catch(() => {});
+      }
+
+      document.getElementById("reelMainCat").textContent = (lang === "zh" ? cur.catZh : cur.catEn) + " · " + (lang === "zh" ? cur.tagLabelZh : cur.tagLabelEn);
+      document.getElementById("reelMainMetric").textContent = (lang === "zh" ? cur.playsZh + " 实测播放" : cur.playsEn + " Views") + " · ER " + cur.er;
+      document.getElementById("reelMainTitle").textContent = lang === "zh" ? cur.titleZh : cur.titleEn;
+      document.getElementById("reelMainHook").textContent = "0-3s: " + (lang === "zh" ? cur.xray[0].noteZh : cur.xray[0].noteEn);
+
+      document.getElementById("reelPrevTitle").textContent = lang === "zh" ? prev.catZh : prev.catEn;
+      document.getElementById("reelPrevMetric").textContent = (lang === "zh" ? prev.playsZh + " 播放" : prev.playsEn + " views") + " ←";
+      document.getElementById("reelNextTitle").textContent = lang === "zh" ? next.catZh : next.catEn;
+      document.getElementById("reelNextMetric").textContent = "→ " + (lang === "zh" ? next.playsZh + " 播放" : next.playsEn + " views");
+
+      const pl = document.getElementById("reelPlaylist");
+      pl.innerHTML = showreelSubset.map((v, idx) => `
+        <button class="playlist-item ${idx === activeReelIdx ? "active" : ""}" type="button" data-reel-idx="${idx}">
+          <div class="pl-top">
+            <span>0${idx + 1} · ${lang === "zh" ? v.catZh : v.catEn}</span>
+            <span>${lang === "zh" ? v.playsZh : v.playsEn}</span>
+          </div>
+          <div class="pl-name">${lang === "zh" ? v.titleZh : v.titleEn}</div>
+        </button>
+      `).join("");
+
+      pl.querySelectorAll("[data-reel-idx]").forEach(b => {
+        b.addEventListener("click", () => {
+          activeReelIdx = Number(b.dataset.reelIdx);
+          renderShowreel();
+        });
+      });
+
+      updateReelControlLabels();
+    }
+
+    function updateReelControlLabels() {
+      const pp = document.getElementById("reelPlayPauseBtn");
+      const mt = document.getElementById("reelMuteBtn");
+      pp.innerHTML = (isReelPlaying ? "⏸ " : "▶ ") + `<span>${isReelPlaying ? I18N[lang].ctrlPause : I18N[lang].ctrlPlay}</span>`;
+      mt.innerHTML = (isReelMuted ? "🔇 " : "🔊 ") + `<span>${isReelMuted ? I18N[lang].ctrlUnmute : I18N[lang].ctrlMute}</span>`;
+    }
+
+    document.getElementById("reelPrevCard").addEventListener("click", () => {
+      activeReelIdx = (activeReelIdx - 1 + showreelSubset.length) % showreelSubset.length;
+      renderShowreel();
+    });
+    document.getElementById("reelNextCard").addEventListener("click", () => {
+      activeReelIdx = (activeReelIdx + 1) % showreelSubset.length;
+      renderShowreel();
+    });
+    document.getElementById("reelPlayPauseBtn").addEventListener("click", () => {
+      isReelPlaying = !isReelPlaying;
+      if (isReelPlaying) mainVid.play().catch(() => {});
+      else mainVid.pause();
+      updateReelControlLabels();
+    });
+    document.getElementById("reelMuteBtn").addEventListener("click", () => {
+      isReelMuted = !isReelMuted;
+      mainVid.muted = isReelMuted;
+      updateReelControlLabels();
+    });
+    document.getElementById("reelExpandBtn").addEventListener("click", () => {
+      openVideoModal(showreelSubset[activeReelIdx]);
+    });
+
+    /* ==================== Section 1A: UGC Video Grid ==================== */
+    function renderUgcGrid() {
+      const list = activeUgcFilter === "all"
+        ? VIDEOS
+        : VIDEOS.filter(v => v.tags.includes(activeUgcFilter));
+
+      const lblPlay = lang === "zh" ? "播放" : "Views";
+      const lblLike = lang === "zh" ? "点赞" : "Likes";
+      const lblSave = lang === "zh" ? "收藏" : "Saves";
+      const lblEr = lang === "zh" ? "互动率" : "Eng. Rate";
+      const lblTap = lang === "zh" ? "点击开声全屏看" : "Tap for Sound";
+      const lblXrayBtn = lang === "zh" ? "展开 15s 脚本拆解 ↓" : "15s Script Breakdown ↓";
+
+      const grid = document.getElementById("ugcGrid");
+      grid.innerHTML = list.map(v => `
+        <article class="video-card">
+          <div class="vc-media" data-open-video="${v.id}">
+            <video muted loop playsinline preload="none" poster="${v.posterUrl}" data-lazy-video>
+              <source src="${v.videoUrl}" type="video/mp4" />
+            </video>
+            <div class="vc-scrim"></div>
+            <span class="vc-cat">${lang === "zh" ? v.catZh : v.catEn}</span>
+            <span class="vc-tag">${lang === "zh" ? v.tagLabelZh : v.tagLabelEn}</span>
+            <div class="vc-play-btn" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+            </div>
+            <span class="vc-tap-hint">${lblTap}</span>
+          </div>
+          <div class="vc-body">
+            <h3 class="vc-title">${lang === "zh" ? v.titleZh : v.titleEn}</h3>
+            <div class="vc-metrics">
+              <div class="vm-cell"><div class="vm-val highlight">${lang === "zh" ? v.playsZh : v.playsEn}</div><div class="vm-lbl">${lblPlay}</div></div>
+              <div class="vm-cell"><div class="vm-val">${v.likes}</div><div class="vm-lbl">${lblLike}</div></div>
+              <div class="vm-cell"><div class="vm-val">${v.collects}</div><div class="vm-lbl">${lblSave}</div></div>
+              <div class="vm-cell"><div class="vm-val ${parseFloat(v.er) >= 1 ? "highlight" : ""}">${v.er}</div><div class="vm-lbl">${lblEr}</div></div>
+            </div>
+            <div class="vc-footer-actions">
+              <button class="xray-toggle" type="button" data-xray-btn="${v.id}">${lblXrayBtn}</button>
+            </div>
+            <div class="xray-drawer" id="xray-${v.id}">
+              ${v.xray.map(step => `
+                <div class="xray-row">
+                  <span class="xray-time mono">${step.range}</span>
+                  <div class="xray-text">
+                    <strong>${lang === "zh" ? step.stageZh : step.stageEn}</strong>
+                    <span>${lang === "zh" ? step.noteZh : step.noteEn}</span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </article>
+      `).join("");
+
+      grid.querySelectorAll("[data-open-video]").forEach(el => {
+        const vid = el.querySelector("video[data-lazy-video]");
+        if (vid) {
+          el.addEventListener("mouseenter", () => { vid.play().catch(() => {}); });
+          el.addEventListener("mouseleave", () => { vid.pause(); });
+        }
+        el.addEventListener("click", () => {
+          const item = VIDEOS.find(x => x.id === el.dataset.openVideo);
+          if (item) openVideoModal(item);
+        });
+      });
+
+      grid.querySelectorAll("[data-xray-btn]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const drawer = document.getElementById("xray-" + btn.dataset.xrayBtn);
+          const opened = drawer.classList.toggle("open");
+          btn.classList.toggle("open", opened);
+          btn.textContent = opened
+            ? (lang === "zh" ? "收起脚本拆解 ↑" : "Hide Breakdown ↑")
+            : lblXrayBtn;
+        });
+      });
+    }
+
+    document.getElementById("ugcFilters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-ugc-filter]");
+      if (!btn) return;
+      activeUgcFilter = btn.dataset.ugcFilter;
+      document.querySelectorAll("[data-ugc-filter]").forEach(b => b.classList.toggle("active", b === btn));
+      renderUgcGrid();
+    });
+
+    /* ==================== Section 1B: Overseas Drama Storyboards ==================== */
+    function renderDramaGrid() {
+      const list = activeDramaFilter === "all"
+        ? DRAMA_CASES
+        : DRAMA_CASES.filter(d => d.type === activeDramaFilter);
+
+      const ndaText = lang === "zh" ? "客户成片严格保密 · 脱敏结构演示位" : "Client NDA · Anonymized Storyboard";
+      const askLink = lang === "zh" ? "预约看全片 →" : "Request Reel →";
+
+      document.getElementById("dramaGrid").innerHTML = list.map(d => `
+        <article class="drama-card">
+          <div class="drama-visual ${d.styleClass}">
+            ${d.photo ? `<img class="bg-photo" src="${d.photo}" alt="" />` : ""}
+            <div class="drama-visual-top">
+              <span class="drama-pill">${lang === "zh" ? d.badgeZh : d.badgeEn}</span>
+              <span class="drama-tier">${lang === "zh" ? d.tierZh : d.tierEn}</span>
+            </div>
+            <div class="drama-visual-bottom">
+              <div class="drama-title">${lang === "zh" ? d.titleZh : d.titleEn}</div>
+              <div class="drama-meta">${lang === "zh" ? d.metaZh : d.metaEn}</div>
+            </div>
+          </div>
+          <div class="drama-body">
+            <div class="storyboard-list">
+              ${d.steps.map(s => `
+                <div class="sb-step">
+                  <span class="sb-act">${lang === "zh" ? s.actZh : s.actEn}</span>
+                  <span class="sb-desc">${lang === "zh" ? s.zh : s.en}</span>
+                </div>
+              `).join("")}
+            </div>
+            <div class="drama-nda-note">
+              <span>🔒 ${ndaText}</span>
+              <a href="#plg-report">${askLink}</a>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.getElementById("dramaFilters").addEventListener("click", e => {
+      const btn = e.target.closest("[data-drama-filter]");
+      if (!btn) return;
+      activeDramaFilter = btn.dataset.dramaFilter;
+      document.querySelectorAll("[data-drama-filter]").forEach(b => b.classList.toggle("active", b === btn));
+      renderDramaGrid();
+    });
+
+    /* Primary Showcase Tab Switching */
+    document.querySelectorAll("[data-showcase-tab]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.showcaseTab;
+        document.querySelectorAll("[data-showcase-tab]").forEach(b => b.classList.toggle("active", b === btn));
+        document.getElementById("panel-ugc").classList.toggle("active", target === "ugc");
+        document.getElementById("panel-drama").classList.toggle("active", target === "drama");
+      });
+    });
+
+    /* ==================== Comparison Slider (#compare) ==================== */
+    const cmpRange = document.getElementById("cmpRange");
+    const cmpLeftLayer = document.getElementById("cmpLeftLayer");
+    const cmpDivider = document.getElementById("cmpDivider");
+
+    function setComparePos(pct) {
+      const clamped = Math.max(4, Math.min(96, Number(pct)));
+      cmpRange.value = clamped;
+      cmpLeftLayer.style.clipPath = `inset(0 ${100 - clamped}% 0 0)`;
+      cmpDivider.style.left = clamped + "%";
+    }
+
+    cmpRange.addEventListener("input", e => {
+      setComparePos(e.target.value);
+      document.querySelectorAll("[data-cmp-pos]").forEach(b => b.classList.remove("active"));
+    });
+
+    document.querySelectorAll("[data-cmp-pos]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setComparePos(btn.dataset.cmpPos);
+        document.querySelectorAll("[data-cmp-pos]").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    function renderComparePoints() {
+      document.getElementById("comparePoints").innerHTML = COMPARE_POINTS.map(p => `
+        <div class="cp-card">
+          <div class="cp-bad">${lang === "zh" ? p.badZh : p.badEn}</div>
+          <div class="cp-good">${lang === "zh" ? p.goodZh : p.goodEn}</div>
+          <div class="cp-detail">${lang === "zh" ? p.detailZh : p.detailEn}</div>
+        </div>
+      `).join("");
+    }
+
+    /* ==================== Section 2: Sectors ==================== */
+    function renderSectorDetail() {
+      const s = SECTORS_DATA[activeSector];
+      const painHeading = lang === "zh" ? "典型出海内容痛点" : "Core Growth Bottlenecks";
+      const ctaText = lang === "zh" ? "免费试读该赛道调研报告（前 50%）→" : "Read Free Half-Report for This Sector →";
+
+      document.getElementById("sectorDetailCard").innerHTML = `
+        <div class="sector-left">
+          <h3>${lang === "zh" ? s.titleZh : s.titleEn}</h3>
+          <p class="sector-lead">${lang === "zh" ? s.leadZh : s.leadEn}</p>
+          <div class="sector-pain-box">
+            <div class="sp-label">${painHeading}</div>
+            <ul class="sp-list">
+              ${(lang === "zh" ? s.painsZh : s.painsEn).map(p => `<li>${p}</li>`).join("")}
+            </ul>
+          </div>
+        </div>
+        <div class="sector-right">
+          <div>
+            <span class="sr-tag">${lang === "zh" ? s.solTagZh : s.solTagEn}</span>
+            <ul class="sr-list">
+              ${(lang === "zh" ? s.solsZh : s.solsEn).map(item => `<li>${item}</li>`).join("")}
+            </ul>
+          </div>
+          <div>
+            <div class="sr-metrics">
+              <div class="srm-box">
+                <div class="srm-val">${lang === "zh" ? s.m1ValZh : s.m1ValEn}</div>
+                <div class="srm-lbl">${lang === "zh" ? s.m1LblZh : s.m1LblEn}</div>
+              </div>
+              <div class="srm-box">
+                <div class="srm-val">${lang === "zh" ? s.m2ValZh : s.m2ValEn}</div>
+                <div class="srm-lbl">${lang === "zh" ? s.m2LblZh : s.m2LblEn}</div>
+              </div>
+            </div>
+            <a class="btn btn-brand" style="width:100%;height:44px;margin-top:14px;" href="#plg-report">${ctaText}</a>
+          </div>
+        </div>
+      `;
+    }
+
+    document.getElementById("sectorTabs").addEventListener("click", e => {
+      const btn = e.target.closest("[data-sector]");
+      if (!btn) return;
+      activeSector = btn.dataset.sector;
+      document.querySelectorAll("[data-sector]").forEach(b => b.classList.toggle("active", b === btn));
+      renderSectorDetail();
+    });
+
+    /* ==================== Section 3: Journey Timeline ==================== */
+    function renderJourney() {
+      const lblOwner = lang === "zh" ? "直管主创" : "Lead Owner";
+      const lblDeliver = lang === "zh" ? "核心验收交付" : "Key Deliverable";
+
+      const container = document.getElementById("journeySteps");
+      container.innerHTML = JOURNEY_STEPS.map((st, idx) => `
+        <div class="j-step ${idx === activeJourneyIdx ? "active" : ""}">
+          <button class="j-trigger" type="button" data-journey-idx="${idx}">
+            <div class="j-head-left">
+              <div class="j-num mono">${st.num}</div>
+              <div>
+                <div class="j-title">${lang === "zh" ? st.titleZh : st.titleEn}</div>
+                <div class="j-sub">${lang === "zh" ? st.subZh : st.subEn}</div>
+              </div>
+            </div>
+            <span class="j-chevron">⌄</span>
+          </button>
+          <div class="j-body">
+            <p class="j-desc">${lang === "zh" ? st.descZh : st.descEn}</p>
+            <div class="j-meta-grid">
+              <div class="j-meta-pill">
+                <strong>${lblOwner}</strong>
+                <span>${lang === "zh" ? st.ownerZh : st.ownerEn}</span>
+              </div>
+              <div class="j-meta-pill">
+                <strong>${lblDeliver}</strong>
+                <span>${lang === "zh" ? st.deliverZh : st.deliverEn}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+
+      container.querySelectorAll("[data-journey-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeJourneyIdx = Number(btn.dataset.journeyIdx);
+          renderJourney();
+        });
+      });
+    }
+
+    /* ==================== Section 4: Team & Books ==================== */
+    function renderTeam() {
+      const viewCardLbl = lang === "zh" ? "查看个人名片" : "Open Digital Card";
+      document.getElementById("teamGrid").innerHTML = TEAM_MEMBERS.map(m => `
+        <a class="member-card" href="${m.cardUrl}">
+          <div class="member-photo-box">
+            <div class="member-photo-frame">
+              <img src="${m.photo}" alt="${m.nameZh} ${m.nameEn}" loading="eager" decoding="async" />
+            </div>
+          </div>
+          <div class="member-body">
+            <div class="member-name-row">
+              <span class="member-name">${lang === "zh" ? m.nameZh : m.nameEn}</span>
+              <span class="member-en">${lang === "zh" ? m.nameEn : m.nameZh}</span>
+            </div>
+            <div class="member-role">${lang === "zh" ? m.roleZh : m.roleEn}</div>
+            <div class="member-creds">
+              ${(lang === "zh" ? m.credsZh : m.credsEn).map(c => `<span class="cred-chip">${c}</span>`).join("")}
+            </div>
+            <p class="member-bio">${lang === "zh" ? m.bioZh : m.bioEn}</p>
+            <div class="member-cta">
+              <span>${viewCardLbl}</span>
+              <span>↗</span>
+            </div>
+          </div>
+        </a>
+      `).join("");
+    }
+
+    function renderBooks() {
+      const jdBtnLbl = lang === "zh" ? "京东图书核验 ↗" : "Verify on JD Books ↗";
+      const ongoingKicker = lang === "zh" ? "ONGOING SERIES · 2026–2027" : "ONGOING SERIES · 2026–2027";
+      const ongoingTitle = lang === "zh" ? "持续出版中 · 海外商业内容工程丛书" : "Publishing Ongoing · Global Content Engineering Series";
+      const ongoingDesc = lang === "zh"
+        ? "团队持续将一线 500+ 条出海带货实测数据与广电短剧方法论沉淀为公开出版专著，欢迎出版社与行业协会交流共创。"
+        : "Our team continuously publishes field-proven methodologies from 500+ scaled campaigns into industry-standard books.";
+      const ongoingLink = lang === "zh" ? "联系明鉴 / 伊登交流出版合作 →" : "Connect with Authors →";
+
+      document.getElementById("booksGrid").innerHTML = BOOKS.map(b => {
+        const coverHtml = b.coverUrl
+          ? `<div class="book-cover"><img src="${b.coverUrl}" alt="${b.titleZh}" loading="eager" decoding="async" /></div>`
+          : `<div class="book-cover hardcover ${b.hardcover.alt ? "alt" : ""}">
+              <div class="hc-kicker">${b.hardcover.kicker}</div>
+              <div class="hc-title">${b.hardcover.shortZh}</div>
+              <div class="hc-pub">${b.hardcover.pub}</div>
+            </div>`;
+        return `
+          <article class="book-card">
+            ${coverHtml}
+            <div class="book-info">
+              <div class="book-pub">${lang === "zh" ? b.pubZh : b.pubEn}</div>
+              <h4 class="book-title">${lang === "zh" ? b.titleZh : b.titleEn}</h4>
+              <div class="book-credits">${lang === "zh" ? b.creditsZh : b.creditsEn}</div>
+              <a class="jd-verify-link" href="${b.jdUrl}" target="_blank" rel="noopener noreferrer">${jdBtnLbl}</a>
+            </div>
+          </article>
+        `;
+      }).join("") + `
+        <article class="book-card ongoing">
+          <div class="book-info">
+            <div class="book-pub">${ongoingKicker}</div>
+            <h4 class="book-title">${ongoingTitle}</h4>
+            <div class="book-credits" style="margin-top:4px;">${ongoingDesc}</div>
+            <a class="jd-verify-link" href="./card-mingjian.html" style="margin-top:10px;">${ongoingLink}</a>
+          </div>
+        </article>
+      `;
+    }
+
+    /* ==================== Video Modal ==================== */
+    const videoModal = document.getElementById("videoModal");
+    const modalPlayer = document.getElementById("modalVideoPlayer");
+
+    function openVideoModal(v) {
+      modalPlayer.src = v.videoUrl;
+      modalPlayer.poster = v.posterUrl;
+      modalPlayer.muted = false;
+      document.getElementById("modalVideoCat").textContent = (lang === "zh" ? v.catZh : v.catEn) + " · " + (lang === "zh" ? v.tagLabelZh : v.tagLabelEn);
+      document.getElementById("modalVideoTitle").textContent = lang === "zh" ? v.titleZh : v.titleEn;
+
+      const mLabels = lang === "zh" ? ["播放", "点赞", "收藏", "互动率"] : ["Views", "Likes", "Saves", "Eng. Rate"];
+      const mVals = [lang === "zh" ? v.playsZh : v.playsEn, v.likes, v.collects, v.er];
+      document.getElementById("modalVideoMetrics").innerHTML = mVals.map((val, i) => `
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);border-radius:11px;padding:9px 6px;text-align:center;">
+          <div style="font-size:14.5px;font-weight:800;color:${i === 0 ? "var(--brand-mint)" : "#fff"};">${val}</div>
+          <div style="font-size:10.5px;color:rgba(255,255,255,0.68);margin-top:2px;">${mLabels[i]}</div>
+        </div>
+      `).join("");
+
+      document.getElementById("modalVideoXray").innerHTML = v.xray.map(step => `
+        <div style="display:grid;grid-template-columns:54px 1fr;gap:10px;font-size:12.5px;line-height:1.5;background:rgba(255,255,255,0.05);padding:9px 10px;border-radius:10px;">
+          <span class="mono" style="color:var(--brand-mint);font-weight:800;font-size:11.5px;">${step.range}</span>
+          <div>
+            <strong style="color:#fff;margin-right:5px;">${lang === "zh" ? step.stageZh : step.stageEn}</strong>
+            <span style="color:rgba(235,248,244,0.8);">${lang === "zh" ? step.noteZh : step.noteEn}</span>
+          </div>
+        </div>
+      `).join("");
+
+      videoModal.classList.add("open");
+      videoModal.setAttribute("aria-hidden", "false");
+      modalPlayer.play().catch(() => {});
+    }
+
+    function closeVideoModal() {
+      modalPlayer.pause();
+      modalPlayer.removeAttribute("src");
+      videoModal.classList.remove("open");
+      videoModal.setAttribute("aria-hidden", "true");
+    }
+
+    document.getElementById("closeVideoModal").addEventListener("click", closeVideoModal);
+    videoModal.addEventListener("click", e => { if (e.target === videoModal) closeVideoModal(); });
+    document.getElementById("modalGoReport").addEventListener("click", closeVideoModal);
+
+    /* ==================== PLG Half-Report Interaction ==================== */
+    const PLG_CAT_META = {
+      apparel: {
+        zh: "跨境服饰 / 女装白牌转型出海",
+        en: "Apparel / Private-Label Scaling",
+        track: "apparel"
+      },
+      pet: {
+        zh: "宠物用品高客单出海",
+        en: "Premium Pet Supplies",
+        track: "pet"
+      },
+      home: {
+        zh: "家居家纺 / 定制软装出海",
+        en: "Home & Custom Textiles",
+        track: "pet"
+      },
+      electronics: {
+        zh: "3C / 户外工具出海",
+        en: "3C & Outdoor Tools",
+        track: "pet"
+      },
+      beauty: {
+        zh: "美容个护 / 时尚配饰出海",
+        en: "Beauty & Accessories",
+        track: "apparel"
+      }
+    };
+
+    document.getElementById("plgCatChips").addEventListener("click", e => {
+      const chip = e.target.closest("[data-cat]");
+      if (!chip) return;
+      selectedPlgCat = chip.dataset.cat;
+      document.querySelectorAll("[data-cat]").forEach(c => c.classList.toggle("active", c === chip));
+    });
+
+    const reportModal = document.getElementById("reportModal");
+    document.getElementById("plgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const prod = document.getElementById("plgProductInput").value.trim();
+      const meta = PLG_CAT_META[selectedPlgCat];
+      const label = prod || (lang === "zh" ? meta.zh : meta.en);
+
+      document.getElementById("rmBadge").textContent = lang === "zh"
+        ? `已匹配试读样本 · ${meta.zh}`
+        : `Matched Sample · ${meta.en}`;
+      document.getElementById("rmTitle").textContent = lang === "zh"
+        ? `《${label} · 出海短视频初步调研报告（试读半份）》已就绪`
+        : `Overseas Short-Video Audit (First 50% Free): ${label}`;
+      document.getElementById("rmDesc").textContent = lang === "zh"
+        ? "您即将打开的交互样板包含前 50% 免费开放的市场扫描、竞品失血诊断与 3 套可直接落地的 UGC/剧情方向；后 50%（30天 500 条排期、广电完整分镜与同品类脱敏样片）可直接在页内扫码找标哥 1v1 解锁。"
+        : "Your interactive sample unlocks the first 50% immediately—market opportunity, competitor creative leaks, and 3 actionable video angles. Unlock the remaining 50% 1-on-1 with Biao Ge.";
+      document.getElementById("rmBullets").innerHTML = lang === "zh"
+        ? `<div>✓ <strong>模块 01：</strong>TikTok / IG 流量机会与内容竞争格局扫描</div>
+           <div>✓ <strong>模块 02：</strong>为什么 90% 同类卖家投流亏钱（3 大内容失血点）</div>
+           <div>✓ <strong>模块 03：</strong>3 套可直接开拍的达人 UGC + 广电剧情爆款方向</div>`
+        : `<div>✓ <strong>Module 01:</strong> TikTok / IG traffic opportunity & competition scan</div>
+           <div>✓ <strong>Module 02:</strong> Why 90% of category ads lose money (3 leaks)</div>
+           <div>✓ <strong>Module 03:</strong> 3 actionable UGC + Broadcast Story creative angles</div>`;
+
+      const query = `?track=${encodeURIComponent(meta.track)}${prod ? "&product=" + encodeURIComponent(prod) : ""}`;
+      document.getElementById("rmOpenLink").href = "./plg-research-sample.html" + query;
+
+      reportModal.classList.add("open");
+      reportModal.setAttribute("aria-hidden", "false");
+    });
+
+    function closeReportModal() {
+      reportModal.classList.remove("open");
+      reportModal.setAttribute("aria-hidden", "true");
+    }
+    document.getElementById("closeReportModal").addEventListener("click", closeReportModal);
+    reportModal.addEventListener("click", e => { if (e.target === reportModal) closeReportModal(); });
+
+    document.getElementById("copyWxBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("flowfield_biaoge").catch(() => {});
+      showToast(lang === "zh" ? "已复制标哥微信号：flowfield_biaoge" : "Copied WeChat ID: flowfield_biaoge");
+    });
+
+    /* ==================== Language Toggle (ZH / EN) ==================== */
+    function applyLanguage() {
+      document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("langToggle").textContent = lang === "zh" ? "EN" : "中";
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key] !== undefined) {
+          if (I18N[lang][key].includes("<em>")) el.innerHTML = I18N[lang][key];
+          else el.textContent = I18N[lang][key];
+        }
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        const key = el.getAttribute("data-i18n-ph");
+        if (I18N[lang][key]) el.placeholder = I18N[lang][key];
+      });
+      renderHeroCopy();
+      renderShowreel();
+      renderUgcGrid();
+      renderDramaGrid();
+      renderComparePoints();
+      renderSectorDetail();
+      renderJourney();
+      renderTeam();
+      renderBooks();
+    }
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLanguage();
+    });
+
+    /* ==================== Header Scroll, Mobile Drawer & Active Nav ==================== */
+    const siteHeader = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 12);
+    }, { passive: true });
+
+    const mobileDrawer = document.getElementById("mobileDrawer");
+    document.getElementById("mobileMenuBtn").addEventListener("click", () => {
+      mobileDrawer.classList.toggle("open");
+    });
+    mobileDrawer.querySelectorAll("a").forEach(a => {
+      a.addEventListener("click", () => mobileDrawer.classList.remove("open"));
+    });
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeVideoModal();
+        closeReportModal();
+      }
+    });
+
+    /* ==================== Init ==================== */
+    applyLanguage();
+    setComparePos(50);
+  </script>
+</body>
+</html>
