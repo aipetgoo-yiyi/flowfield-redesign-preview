@@ -425,7 +425,7 @@
       gap: 12px;
     }
 
-    /* Cinema 16:9 Multi-Screen Showreel Stage */
+    /* Cinema 16:9 Official Brand Showreel Stage */
     .showreel-stage {
       position: relative;
       background:
@@ -445,7 +445,7 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .slot-badge {
@@ -455,7 +455,7 @@
       padding: 6px 13px;
       border-radius: 999px;
       background: rgba(255, 255, 255, 0.09);
-      border: 1px solid rgba(84, 189, 164, 0.38);
+      border: 1px solid rgba(84, 189, 164, 0.42);
       font-size: 12px;
       font-weight: 700;
       color: #DDF7F0;
@@ -465,13 +465,14 @@
       width: 8px;
       height: 8px;
       border-radius: 50%;
-      background: #FF6B5E;
-      box-shadow: 0 0 10px #FF6B5E;
+      background: #54BDA4;
+      box-shadow: 0 0 10px #54BDA4;
     }
 
     .showreel-controls {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -488,7 +489,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      transition: background 0.2s ease;
+      transition: background 0.2s ease, border-color 0.2s ease;
     }
 
     .ctrl-pill:hover {
@@ -496,135 +497,93 @@
       border-color: var(--brand-mint);
     }
 
-    .showreel-viewport {
-      position: relative;
-      display: grid;
-      grid-template-columns: 0.72fr 1.26fr 0.72fr;
-      gap: 16px;
-      align-items: center;
-      min-height: 410px;
+    .ctrl-pill.accent-pill {
+      background: rgba(23, 126, 103, 0.9);
+      border-color: var(--brand-mint);
     }
 
-    .reel-screen {
+    .brand-film-wrap {
       position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
       border-radius: 20px;
       overflow: hidden;
-      background: #06110F;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      cursor: pointer;
-      transition: transform 0.35s ease, opacity 0.35s ease, border-color 0.25s ease;
+      background: #040B0A;
+      border: 1.5px solid rgba(84, 189, 164, 0.45);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
     }
 
-    .reel-screen.side {
-      aspect-ratio: 9 / 13.2;
-      opacity: 0.62;
-      transform: scale(0.95);
-    }
-
-    .reel-screen.side:hover {
-      opacity: 0.9;
-      transform: scale(0.98);
-      border-color: rgba(84, 189, 164, 0.5);
-    }
-
-    .reel-screen.main {
-      aspect-ratio: 16 / 10.5;
-      border: 1.5px solid rgba(84, 189, 164, 0.55);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      cursor: default;
-    }
-
-    .reel-screen video {
+    .brand-film-wrap video {
       width: 100%;
       height: 100%;
       object-fit: cover;
-    }
-
-    .reel-screen.main video {
-      object-fit: cover;
-    }
-
-    .reel-scrim {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background: linear-gradient(180deg, rgba(7, 20, 18, 0.35) 0%, transparent 38%, rgba(7, 20, 18, 0.88) 100%);
-    }
-
-    .reel-overlay-top {
-      position: absolute;
-      top: 14px;
-      left: 14px;
-      right: 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      z-index: 2;
-    }
-
-    .reel-tag {
-      background: rgba(11, 30, 26, 0.78);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      color: #E7FAF5;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .reel-metric-pill {
-      background: rgba(23, 126, 103, 0.92);
-      color: #FFFFFF;
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 999px;
-    }
-
-    .reel-overlay-bottom {
-      position: absolute;
-      left: 16px;
-      right: 16px;
-      bottom: 16px;
-      z-index: 2;
-    }
-
-    .reel-caption-title {
-      font-size: 17px;
-      font-weight: 800;
-      color: #FFFFFF;
-      line-height: 1.3;
-    }
-
-    .reel-caption-sub {
-      font-size: 12.5px;
-      color: rgba(235, 248, 244, 0.82);
-      margin-top: 4px;
-    }
-
-    .side-play-hint {
-      position: absolute;
-      inset: auto 12px 12px 12px;
-      z-index: 2;
-      font-size: 12px;
-      font-weight: 700;
-      color: #FFFFFF;
-    }
-
-    .side-play-hint span {
       display: block;
-      font-size: 11px;
-      color: var(--brand-mint);
-      margin-top: 2px;
+      cursor: pointer;
     }
 
-    /* Showreel Segment Switcher Strip */
+    .film-unmute-cta {
+      position: absolute;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(11, 30, 26, 0.86);
+      backdrop-filter: blur(12px);
+      border: 1.5px solid rgba(84, 189, 164, 0.72);
+      color: #FFFFFF;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      transition: transform 0.2s ease, background 0.2s ease, opacity 0.25s ease;
+      white-space: nowrap;
+    }
+
+    .film-unmute-cta:hover {
+      transform: translateX(-50%) translateY(-2px);
+      background: rgba(23, 126, 103, 0.95);
+    }
+
+    .film-unmute-cta.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .film-progress-track {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      z-index: 5;
+    }
+
+    .film-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #54BDA4, #F0C987);
+      transition: width 0.12s linear;
+    }
+
+    .film-timecode {
+      font-size: 11.5px;
+      color: rgba(221, 247, 240, 0.82);
+      padding: 0 8px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Showreel 6-Chapter Jump Bar */
     .showreel-playlist {
-      margin-top: 16px;
+      margin-top: 14px;
       display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
       gap: 8px;
     }
 
@@ -633,18 +592,19 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.12);
       border-radius: 12px;
-      padding: 9px 11px;
+      padding: 9px 10px;
       color: rgba(255, 255, 255, 0.78);
       cursor: pointer;
       transition: all 0.2s ease;
     }
 
     .playlist-item:hover {
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(84, 189, 164, 0.45);
     }
 
     .playlist-item.active {
-      background: rgba(84, 189, 164, 0.2);
+      background: rgba(84, 189, 164, 0.22);
       border-color: var(--brand-mint);
       color: #FFFFFF;
     }
@@ -653,6 +613,261 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--brand-mint);
+      margin-bottom: 3px;
+    }
+
+    .pl-name {
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: #FFFFFF;
+    }
+
+    /* Video-Extracted Proof Spotlight (Section 1) */
+    .verified-spotlight-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+
+    .verified-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .verified-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--brand-border);
+    }
+
+    .verified-media {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #081513;
+      overflow: hidden;
+    }
+
+    .verified-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .verified-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(11, 30, 26, 0.84);
+      border: 1px solid rgba(84, 189, 164, 0.45);
+      color: #DDF7F0;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .verified-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .verified-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+    }
+
+    .verified-desc {
+      font-size: 13px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+
+    .verified-foot {
+      margin-top: auto;
+      padding-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .verified-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .verified-pill {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand);
+    }
+
+    .jump-film-btn {
+      background: none;
+      border: none;
+      color: var(--brand);
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .jump-film-btn:hover {
+      text-decoration: underline;
+    }
+
+    /* 3 Cooperation Models Strip (Section 2) */
+    .coop-models-wrap {
+      margin-top: 28px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .coop-models-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .coop-models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .coop-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .coop-card:hover {
+      border-color: rgba(84, 189, 164, 0.55);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .coop-num {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--brand-mint);
+      letter-spacing: 0.08em;
+    }
+
+    .coop-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .coop-sub {
+      font-size: 13px;
+      color: rgba(235, 248, 244, 0.8);
+      line-height: 1.6;
+    }
+
+    .coop-thumb {
+      margin-top: 4px;
+      border-radius: 12px;
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .coop-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .coop-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+    }
+
+    .coop-tags span {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(84, 189, 164, 0.16);
+      color: #DDF7F0;
+    }
+
+    /* Unified 5-Founder Group Banner & 5 Capabilities Strip (Section 4) */
+    .team-banner-box {
+      border-radius: 24px;
+      overflow: hidden;
+      background: #081412;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+
+    .team-banner-img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      object-position: center center;
+      display: block;
+    }
+
+    .five-caps-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 1px;
+      background: rgba(255, 255, 255, 0.12);
+      border-top: 1px solid rgba(84, 189, 164, 0.25);
+    }
+
+    .cap-cell {
+      background: #0E221E;
+      padding: 14px 14px;
+      color: #FFFFFF;
+    }
+
+    .cap-cell-k {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .cap-cell-v {
+      font-size: 12px;
+      color: rgba(215, 242, 234, 0.8);
+      margin-top: 3px;
+    }
       font-size: 11px;
       font-weight: 700;
       color: var(--brand-mint);
@@ -2576,18 +2791,15 @@
       .sector-panel-card {
         grid-template-columns: 1fr;
       }
-      .showreel-viewport {
-        grid-template-columns: 1fr;
-        min-height: auto;
-      }
-      .reel-screen.side {
-        display: none;
-      }
-      .reel-screen.main {
-        aspect-ratio: 16 / 10;
-      }
       .showreel-playlist {
         grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+      .verified-spotlight-grid,
+      .coop-models-grid {
+        grid-template-columns: 1fr;
+      }
+      .five-caps-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -2655,14 +2867,19 @@
         padding: 6px 8px;
       }
       .showreel-stage {
-        padding: 14px;
+        padding: 12px;
         border-radius: 20px;
       }
-      .reel-screen.main {
-        aspect-ratio: 4 / 4.4;
+      .film-unmute-cta {
+        bottom: 14px;
+        padding: 8px 14px;
+        font-size: 12px;
       }
       .showreel-playlist {
         grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .five-caps-strip {
+        grid-template-columns: 1fr;
       }
       .band {
         padding: 58px 0;
@@ -2764,80 +2981,65 @@
         <p class="hero-subtitle" id="heroSubtitle"></p>
         <div class="hero-cta-row">
           <a class="btn btn-brand btn-lg" href="#plg-report" data-i18n="heroCtaPrimary">免费试读半份产品出海调研 →</a>
-          <a class="btn btn-outline btn-lg" href="#showcase" data-i18n="heroCtaSecondary">查看 110万+ 实测成片与脚本拆解</a>
+          <a class="btn btn-outline btn-lg" href="#showcase" data-i18n="heroCtaSecondary">查看 4,388万+ 战绩与成片拆解</a>
         </div>
       </div>
 
-      <!-- Cinema 16:9 Multi-Screen Showreel Stage -->
-      <div class="showreel-stage" aria-label="Flowfield Showreel 品牌混剪舞台">
+      <!-- Cinema 16:9 Official Brand Showreel (Yebi Final Cut 59s) -->
+      <div class="showreel-stage" id="heroShowreelStage" aria-label="流域科技 Flowfield 59秒官方品牌宣传片">
         <div class="showreel-topbar">
           <div class="slot-badge">
             <span class="rec-dot"></span>
-            <span data-i18n="showreelSlot">品牌 60s 宣传片正式位（待也比导入终版） · 当前实测爆款联播预览</span>
+            <span data-i18n="showreelSlot">流域云图 · 官方 59s 品牌宣传片 · 把卖点，拍成买点</span>
           </div>
           <div class="showreel-controls">
+            <span class="film-timecode mono" id="filmTimecode">00:00 / 00:59</span>
             <button class="ctrl-pill" id="reelPlayPauseBtn" type="button">⏸ <span data-i18n="ctrlPause">暂停</span></button>
-            <button class="ctrl-pill" id="reelMuteBtn" type="button">🔇 <span data-i18n="ctrlUnmute">开启原声</span></button>
-            <button class="ctrl-pill" id="reelExpandBtn" type="button">⛶ <span data-i18n="ctrlExpand">脚本拆解</span></button>
+            <button class="ctrl-pill accent-pill" id="reelMuteBtn" type="button">🔇 <span data-i18n="ctrlUnmute">开启原声</span></button>
+            <button class="ctrl-pill" id="reelFullscreenBtn" type="button">⛶ <span data-i18n="ctrlFullscreen">全屏观看</span></button>
           </div>
         </div>
 
-        <div class="showreel-viewport">
-          <!-- Left Preview Screen -->
-          <div class="reel-screen side" id="reelPrevCard" title="切换到上一条片段">
-            <video id="reelPrevVideo" muted loop playsinline preload="none"></video>
-            <div class="reel-scrim"></div>
-            <div class="side-play-hint">
-              <div id="reelPrevTitle"></div>
-              <span id="reelPrevMetric"></span>
-            </div>
-          </div>
-
-          <!-- Center Cinema Main Screen -->
-          <div class="reel-screen main">
-            <video id="reelMainVideo" muted loop playsinline autoplay preload="metadata"></video>
-            <div class="reel-scrim"></div>
-            <div class="reel-overlay-top">
-              <span class="reel-tag" id="reelMainCat"></span>
-              <span class="reel-metric-pill" id="reelMainMetric"></span>
-            </div>
-            <div class="reel-overlay-bottom">
-              <div class="reel-caption-title" id="reelMainTitle"></div>
-              <div class="reel-caption-sub" id="reelMainHook"></div>
-            </div>
-          </div>
-
-          <!-- Right Preview Screen -->
-          <div class="reel-screen side" id="reelNextCard" title="切换到下一条片段">
-            <video id="reelNextVideo" muted loop playsinline preload="none"></video>
-            <div class="reel-scrim"></div>
-            <div class="side-play-hint">
-              <div id="reelNextTitle"></div>
-              <span id="reelNextMetric"></span>
-            </div>
+        <div class="brand-film-wrap">
+          <video
+            id="heroBrandVideo"
+            src="./assets/hero-showreel-yebi.mp4"
+            poster="./assets/hero-showreel-poster.jpg"
+            muted
+            loop
+            playsinline
+            autoplay
+            preload="auto"
+          ></video>
+          <button class="film-unmute-cta" id="filmUnmuteOverlay" type="button">
+            <span>🔊</span>
+            <span data-i18n="filmUnmuteCta">点击开启原声 · 从头观看 59s 完整宣传片</span>
+          </button>
+          <div class="film-progress-track" id="filmProgressTrack" title="点击跳转进度">
+            <div class="film-progress-fill" id="filmProgressFill"></div>
           </div>
         </div>
 
         <div class="showreel-playlist" id="reelPlaylist"></div>
       </div>
 
-      <!-- One-line Hero Authority Proof Strip -->
+      <!-- One-line Hero Authority Proof Strip (Synced with Official Brand Film Data) -->
       <div class="hero-proof-bar">
         <div class="proof-item">
-          <div class="proof-val" data-i18n="proof1Val">1款产品 → <em>多语种/千人达人</em>规模产出</div>
-          <div class="proof-lbl" data-i18n="proof1Lbl">达人 UGC 种草 + 广电级海外剧情双引擎交付</div>
+          <div class="proof-val"><em>4,388万+</em> <span data-i18n="proof1Unit">单季实测播放</span></div>
+          <div class="proof-lbl" data-i18n="proof1Lbl">2026.09–11 真实后台 · 达人归因订单 58,513 单</div>
         </div>
         <div class="proof-item">
-          <div class="proof-val"><em>110万+</em> <span data-i18n="proof2Unit">实测播放</span></div>
-          <div class="proof-lbl" data-i18n="proof2Lbl">单条自然跑爆 60.3万 · 最高互动率 2.03%</div>
+          <div class="proof-val"><em>58,936条</em> <span data-i18n="proof2Unit">累计出海视频</span></div>
+          <div class="proof-lbl" data-i18n="proof2Lbl">单季成交 72,523 件 · 多国本地化成熟交付</div>
         </div>
         <div class="proof-item">
-          <div class="proof-val"><em>5位</em> <span data-i18n="proof3Unit">主创直管</span></div>
-          <div class="proof-lbl" data-i18n="proof3Lbl">前广电编导 × 滴滴/字节 × 千万级 GMV 操盘</div>
+          <div class="proof-val"><em>5位主创</em> <span data-i18n="proof3Unit">五种专业能力</span></div>
+          <div class="proof-lbl" data-i18n="proof3Lbl">TikTok 运营 × 跨境 × 自动化 × AI 影像 × 智能体</div>
         </div>
         <div class="proof-item">
-          <div class="proof-val"><em>5本</em> <span data-i18n="proof4Unit">权威专著</span></div>
-          <div class="proof-lbl" data-i18n="proof4Lbl">清华大学出版社等出版 · 京东图书可核验</div>
+          <div class="proof-val"><em>5本</em> <span data-i18n="proof4Unit">权威 AI 专著</span></div>
+          <div class="proof-lbl" data-i18n="proof4Lbl">清华 / 水利水电 / 机械工业出版社 · 京东可核验</div>
         </div>
       </div>
     </div>
@@ -2852,6 +3054,47 @@
           <h2 class="sec-title" data-i18n="s1Title">作品展示与实战战绩</h2>
           <p class="sec-desc" data-i18n="s1Desc">拒绝纯模板代工与假大空概念片。所有成片按「达人 UGC 种草带货」与「海外剧情/短剧带货」双主线交付，每条均由广电编导把关质感，以真实播放与互动数据验收。</p>
         </div>
+      </div>
+
+      <!-- Video-Extracted Verified Performance & Localization Spotlight -->
+      <div class="verified-spotlight-grid">
+        <article class="verified-card">
+          <div class="verified-media">
+            <img src="./assets/proof-gmv-dashboard.jpg" alt="流域云图 2026.09-11 单季达人归因GMV与4388万播放实测后台" loading="eager" />
+            <span class="verified-tag mono" data-i18n="ver1Tag">VERIFIED DATA · 2026.09.01 – 11.30</span>
+          </div>
+          <div class="verified-body">
+            <h3 class="verified-title" data-i18n="ver1Title">单季 4,388 万+ 播放 · 达人归因订单 58,513 单（成交 72,523 件）</h3>
+            <p class="verified-desc" data-i18n="ver1Desc">连续 3 个月真实后台归因数据：单季达人归因 GMV 达 6,802,045.64 PHP（约合人民币 70.91 万元），累计制作出海视频突破 58,936 条，用真实交易结果验证规模内容产能。</p>
+            <div class="verified-foot">
+              <div class="verified-pill-row">
+                <span class="verified-pill">43,882,493 播放</span>
+                <span class="verified-pill">58,513 订单</span>
+                <span class="verified-pill">58,936 条累计出片</span>
+              </div>
+              <button class="jump-film-btn" type="button" onclick="jumpToShowreel(1.5)" data-i18n="verJump1">看宣传片 00:01 实证 ↗</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="verified-card">
+          <div class="verified-media">
+            <img src="./assets/proof-one-dress-3countries.jpg" alt="同一条黑裙三种心动：墨西哥美国马来西亚三国本地化实证" loading="eager" />
+            <span class="verified-tag mono" data-i18n="ver2Tag">GLOBAL LOCALIZATION · 让卖点说当地话</span>
+          </div>
+          <div class="verified-body">
+            <h3 class="verified-title" data-i18n="ver2Title">同一条黑裙，三种心动 · 不是机翻，是懂当地人的买点翻译</h3>
+            <p class="verified-desc" data-i18n="ver2Desc">墨西哥讲露背性感（“¿Y la espalda? 转身，才是亮点”）、美国讲日常松弛（“Skip the heels. 长裙配球鞋，刚好”）、马来西亚讲一衣两穿（“Satu gaun, dua gaya. 单穿、叠穿，随你”）。</p>
+            <div class="verified-foot">
+              <div class="verified-pill-row">
+                <span class="verified-pill">墨西哥 MÉXICO</span>
+                <span class="verified-pill">美国 USA</span>
+                <span class="verified-pill">马来西亚 MALAYSIA</span>
+              </div>
+              <button class="jump-film-btn" type="button" onclick="jumpToShowreel(7)" data-i18n="verJump2">看宣传片 00:07 实拍 ↗</button>
+            </div>
+          </div>
+        </article>
       </div>
 
       <!-- Primary Horizontal Tabs -->
@@ -2979,6 +3222,55 @@
           <div class="plat-role" data-i18n="plat4">Meta / TikTok Ads 高消耗创意矩阵，快速迭代前 3 秒钩子压低 CPA</div>
         </div>
       </div>
+
+      <!-- 3 Commercial Cooperation Models (Synced with Brand Film 00:49-00:55) -->
+      <div class="coop-models-wrap">
+        <div class="coop-models-head">
+          <div>
+            <div class="sec-kicker" style="color:var(--brand-mint);" data-i18n="coopKicker">THREE COOPERATION MODELS</div>
+            <h3 style="font-size:clamp(20px,2.4vw,26px);font-weight:800;color:#fff;margin-top:4px;" data-i18n="coopTitle">三大商业合作模式 · 按企业阶段精准切入</h3>
+          </div>
+          <a class="btn btn-outline btn-sm" style="background:rgba(255,255,255,0.08);border-color:rgba(84,189,164,0.45);color:#fff;" href="#plg-report" data-i18n="coopCta">获取专属合作建议 →</a>
+        </div>
+
+        <div class="coop-models-grid">
+          <article class="coop-card">
+            <div class="coop-num mono">MODEL 01 · FULL DELIVERY</div>
+            <h4 class="coop-title" data-i18n="coop1Title">AI 出海视频规模交付</h4>
+            <p class="coop-sub" data-i18n="coop1Sub">产品想出海，视频怎么做？从卖点策划、多语种本土脚本到广电级成片交付，直接为您的海外账号矩阵与广告投流供血。</p>
+            <div class="coop-tags">
+              <span>卖点策划</span>
+              <span>多语种脚本</span>
+              <span>500+ 成片交付</span>
+            </div>
+          </article>
+
+          <article class="coop-card">
+            <div class="coop-num mono">MODEL 02 · ENABLEMENT</div>
+            <h4 class="coop-title" data-i18n="coop2Title">个人培训与企业赋能</h4>
+            <p class="coop-sub" data-i18n="coop2Sub">想学会自己做高转化出海 AI 视频？提供个人实操课与企业内训，手把手帮内部团队搭建可复制的内容制作流程。</p>
+            <div class="coop-thumb">
+              <img src="./assets/proof-offline-wall.jpg" alt="流域科技线下实操课与企业赋能实景大屏墙" loading="eager" />
+            </div>
+            <div class="coop-tags">
+              <span>个人实操课</span>
+              <span>企业内训赋能</span>
+              <span>自建制作流程</span>
+            </div>
+          </article>
+
+          <article class="coop-card">
+            <div class="coop-num mono">MODEL 03 · ENTERPRISE FDE</div>
+            <h4 class="coop-title" data-i18n="coop3Title">FDE 项目深度合作</h4>
+            <p class="coop-sub" data-i18n="coop3Sub">想让 AI 深度接入企业现有选品与投放业务？由核心架构师与编导驻场梳理需求，提供定制化工作流开发与企业系统对接。</p>
+            <div class="coop-tags">
+              <span>梳理业务需求</span>
+              <span>定制管线开发</span>
+              <span>企业系统对接</span>
+            </div>
+          </article>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -3070,6 +3362,33 @@
           <p class="sec-desc" data-i18n="s4Desc">绝非层层外包的草台班子。5 位全职主创直接下场带项目，履历公开可查、专著在京东图书实时可核验。点击任意主创头像进入其专属个人电子名片。</p>
         </div>
         <a class="btn btn-outline btn-sm" href="./v5-cards-hub.html" data-i18n="viewAllCards">查看 5 人电子名片总览 ↗</a>
+      </div>
+
+      <!-- Unified 5-Founder Studio Banner & 5 Core Capabilities (Synced with Brand Film 00:37-00:42) -->
+      <div class="team-banner-box">
+        <img class="team-banner-img" src="./assets/team-group-banner.jpg" alt="流域云图 AI 出海视频创作团队五位主创大合影：Leo、标哥、明鉴、也比、伊登" loading="eager" />
+        <div class="five-caps-strip">
+          <div class="cap-cell">
+            <div class="cap-cell-k" data-i18n="cap1K">① TikTok 运营</div>
+            <div class="cap-cell-v" data-i18n="cap1V">找准目标受众 · 矩阵测爆</div>
+          </div>
+          <div class="cap-cell">
+            <div class="cap-cell-k" data-i18n="cap2K">② 跨境电商</div>
+            <div class="cap-cell-v" data-i18n="cap2V">提炼产品卖点 · 选品转化</div>
+          </div>
+          <div class="cap-cell">
+            <div class="cap-cell-k" data-i18n="cap3K">③ 批量自动化</div>
+            <div class="cap-cell-v" data-i18n="cap3V">多版本批量出片 · 稳态交付</div>
+          </div>
+          <div class="cap-cell">
+            <div class="cap-cell-k" data-i18n="cap4K">④ AI 影像编导</div>
+            <div class="cap-cell-v" data-i18n="cap4V">设计脚本和分镜 · 广电把关</div>
+          </div>
+          <div class="cap-cell">
+            <div class="cap-cell-k" data-i18n="cap5K">⑤ AI 智能体</div>
+            <div class="cap-cell-v" data-i18n="cap5V">掌控创作工具 · 中台工程</div>
+          </div>
+        </div>
       </div>
 
       <div class="team-grid" id="teamGrid"></div>
@@ -3827,39 +4146,39 @@
         jdUrl: "https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97"
       },
       {
-        titleZh: "《AI 商业智能体实战指南（联合共创）》",
-        titleEn: "AI Commercial Agents in Action (Co-Created)",
-        pubZh: "权威出版社 · 新书出版位",
-        pubEn: "National Press · New Release Slot",
-        creditsZh: "流域核心主创联合共创 · 商业内容落地范式",
-        creditsEn: "Co-created by Flowfield Founding Team",
-        hardcover: { kicker: "CO-CREATED EDITION", shortZh: "AI 商业智能体实战指南", pub: "新书出版位", alt: false },
-        jdUrl: "https://search.jd.com/Search?keyword=AI%20%E5%95%86%E4%B8%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%9E%E6%88%98%E6%8C%87%E5%8D%97"
+        titleZh: "《多智能体协作系统：技术原理、框架解析与开发实战》",
+        titleEn: "Multi-Agent Collaboration Systems: Principles, Frameworks & Dev",
+        pubZh: "机械工业出版社",
+        pubEn: "China Machine Press",
+        creditsZh: "流域核心主创参编 · 多智能体架构与底层框架专著",
+        creditsEn: "Co-authored by Flowfield Core Team · Architecture & Frameworks",
+        coverUrl: "./assets/book-multiagent-blue.jpg",
+        jdUrl: "https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86"
       },
       {
-        titleZh: "《OPC 企业级多智能体进阶实战》",
-        titleEn: "OPC Enterprise Multi-Agent Advanced Practice",
-        pubZh: "OPC 系列 · 新书出版位",
-        pubEn: "OPC Series · New Release Slot",
-        creditsZh: "流域科技编委团队 · 规模化交付系统专著",
-        creditsEn: "Flowfield Editorial Committee",
-        hardcover: { kicker: "OPC ENTERPRISE SERIES", shortZh: "OPC 企业级多智能体进阶实战", pub: "OPC 系列新书", alt: true },
-        jdUrl: "https://search.jd.com/Search?keyword=OPC%20%E4%BC%81%E4%B8%9A%E7%BA%A7%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%9B%E9%98%B6%E5%AE%9E%E6%88%98"
+        titleZh: "《多智能体协作系统：设计模式、工程实践与实战进阶》",
+        titleEn: "Multi-Agent Collaboration Systems: Design Patterns & Engineering",
+        pubZh: "机械工业出版社",
+        pubEn: "China Machine Press",
+        creditsZh: "流域核心主创参编 · 企业级工程落地与规模化实践专著",
+        creditsEn: "Co-authored by Flowfield Core Team · Enterprise Engineering",
+        coverUrl: "./assets/book-multiagent-red.jpg",
+        jdUrl: "https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F"
       }
     ];
 
     const HERO_MODES = {
       A: {
-        titleZh: '为全球出海品牌，打造<span class="accent">广电级规模化</span>商业内容资产',
-        titleEn: 'Broadcast-Grade <span class="accent">Commercial Video Scale</span> for Global Brands',
-        subZh: '我们不是自助 AI 软件工具，而是由前广电编导、前滴滴/字节产品专家、千万级 GMV 操盘手与 AI 专著作者直管的海外商业内容团队。人工把关每一帧审美，数据验证每一条转化。',
-        subEn: 'Not a DIY AI tool—an elite overseas commercial content team led by ex-TV directors, ex-ByteDance/Didi product leads, $10M+ GMV TikTok operators, and published AI authors.'
+        titleZh: '把卖点，拍成<span class="accent">买点</span>。<br/>让全球好产品，说当地话。',
+        titleEn: 'Turn Product Features Into <span class="accent">Global Desire</span>.',
+        subZh: '我们不是自助 AI 软件工具，而是累计交付 58,936 条出海视频、单季实测 4,388 万+ 播放的精英内容团队。前广电编导、前滴滴/字节专家、千万级 GMV 操盘手与 5 本 AI 专著作者直管，人工把关审美，数据验证转化。',
+        subEn: 'Not a DIY AI tool—an elite overseas commercial content team with 58,936 videos delivered and 43.88M+ single-quarter verified views, directly led by ex-TV directors, ex-ByteDance/Didi leads, $10M+ GMV operators, and 5-book AI authors.'
       },
       B: {
-        titleZh: '1 款产品，一次锁定 <span class="accent">500+ 条</span>欧美高转化带货成片',
-        titleEn: 'One Hero SKU. <span class="accent">500+ High-Converting</span> Overseas Commerce Videos.',
-        subZh: '达人 UGC 种草带货 + 广电级海外剧情短剧双引擎：先做 20 条高精度样片实测跑通模型，再借流域内部内容生产中台稳定放量至 500+ 条，直接服务上市品牌与跨境大卖矩阵。',
-        subEn: 'Dual-engine Creator UGC + Broadcast Micro-Drama: validate winning angles with 20 precision pilots, then scale cleanly to 500+ unique assets via our internal content hub.'
+        titleZh: '累计交付 <span class="accent">58,936 条</span>，单次 500+ 条起订的海外精品带货引擎',
+        titleEn: '<span class="accent">58,936 Videos</span> Delivered · 500+ Crafted Commerce Scale.',
+        subZh: '把卖点拍成买点：先以 20 条高精度样片实测跑通高转化模型，再通过流域内部内容中台稳定放量至 500+ 条（达人 UGC + 广电级海外剧情双引擎），已验证单季 4,388 万+ 播放与 58,513 达人归因订单。',
+        subEn: 'Validate winning hooks with 20 precision pilot cuts, then scale cleanly to 500+ native overseas assets across Creator UGC and broadcast micro-drama—proven by 43.88M+ views and 58,513 creator-attributed orders.'
       }
     };
 
@@ -3876,21 +4195,49 @@
         abModeA: "A：品牌高位大片版",
         abModeB: "B：500条规模直切版",
         heroCtaPrimary: "免费试读半份产品出海调研 →",
-        heroCtaSecondary: "查看 110万+ 实测成片与脚本拆解",
-        showreelSlot: "品牌 60s 宣传片正式位（待也比导入终版） · 当前实测爆款联播预览",
+        heroCtaSecondary: "查看 4,388万+ 战绩与成片拆解",
+        showreelSlot: "流域云图 · 官方 59s 品牌宣传片 · 把卖点，拍成买点",
+        filmUnmuteCta: "点击开启原声 · 从头观看 59s 完整宣传片",
         ctrlPause: "暂停",
         ctrlPlay: "播放",
         ctrlUnmute: "开启原声",
         ctrlMute: "静音",
-        ctrlExpand: "脚本拆解",
-        proof1Val: "1款产品 → <em>多语种/千人达人</em>规模产出",
-        proof1Lbl: "达人 UGC 种草 + 广电级海外剧情双引擎交付",
-        proof2Unit: "实测播放",
-        proof2Lbl: "单条自然跑爆 60.3万 · 最高互动率 2.03%",
-        proof3Unit: "主创直管",
-        proof3Lbl: "前广电编导 × 滴滴/字节 × 千万级 GMV 操盘",
-        proof4Unit: "权威专著",
-        proof4Lbl: "清华大学出版社等出版 · 京东图书可核验",
+        ctrlFullscreen: "全屏观看",
+        proof1Unit: "单季实测播放",
+        proof1Lbl: "2026.09–11 真实后台 · 达人归因订单 58,513 单",
+        proof2Unit: "累计出海视频",
+        proof2Lbl: "单季成交 72,523 件 · 多国本地化成熟交付",
+        proof3Unit: "五种专业能力",
+        proof3Lbl: "TikTok 运营 × 跨境 × 自动化 × AI 影像 × 智能体",
+        proof4Unit: "权威 AI 专著",
+        proof4Lbl: "清华 / 水利水电 / 机械工业出版社 · 京东可核验",
+        ver1Tag: "VERIFIED DATA · 2026.09.01 – 11.30",
+        ver1Title: "单季 4,388 万+ 播放 · 达人归因订单 58,513 单（成交 72,523 件）",
+        ver1Desc: "连续 3 个月真实后台归因数据：单季达人归因 GMV 达 6,802,045.64 PHP（约合人民币 70.91 万元），累计制作出海视频突破 58,936 条，用真实交易结果验证规模内容产能。",
+        verJump1: "看宣传片 00:01 实证 ↗",
+        ver2Tag: "GLOBAL LOCALIZATION · 让卖点说当地话",
+        ver2Title: "同一条黑裙，三种心动 · 不是机翻，是懂当地人的买点翻译",
+        ver2Desc: "墨西哥讲露背性感（“¿Y la espalda? 转身，才是亮点”）、美国讲日常松弛（“Skip the heels. 长裙配球鞋，刚好”）、马来西亚讲一衣两穿（“Satu gaun, dua gaya. 单穿、叠穿，随你”）。",
+        verJump2: "看宣传片 00:07 实拍 ↗",
+        coopKicker: "THREE COOPERATION MODELS",
+        coopTitle: "三大商业合作模式 · 按企业阶段精准切入",
+        coopCta: "获取专属合作建议 →",
+        coop1Title: "AI 出海视频规模交付",
+        coop1Sub: "产品想出海，视频怎么做？从卖点策划、多语种本土脚本到广电级成片交付，直接为您的海外账号矩阵与广告投流供血。",
+        coop2Title: "个人培训与企业赋能",
+        coop2Sub: "想学会自己做高转化出海 AI 视频？提供个人实操课与企业内训，手把手帮内部团队搭建可复制的内容制作流程。",
+        coop3Title: "FDE 项目深度合作",
+        coop3Sub: "想让 AI 深度接入企业现有选品与投放业务？由核心架构师与编导驻场梳理需求，提供定制化工作流开发与企业系统对接。",
+        cap1K: "① TikTok 运营",
+        cap1V: "找准目标受众 · 矩阵测爆",
+        cap2K: "② 跨境电商",
+        cap2V: "提炼产品卖点 · 选品转化",
+        cap3K: "③ 批量自动化",
+        cap3V: "多版本批量出片 · 稳态交付",
+        cap4K: "④ AI 影像编导",
+        cap4V: "设计脚本和分镜 · 广电把关",
+        cap5K: "⑤ AI 智能体",
+        cap5V: "掌控创作工具 · 中台工程",
         s1Kicker: "01 · PORTFOLIO & VERIFIED PROOF",
         s1Title: "作品展示与实战战绩",
         s1Desc: "拒绝纯模板代工与假大空概念片。所有成片按「达人 UGC 种草带货」与「海外剧情/短剧带货」双主线交付，每条均由广电编导把关质感，以真实播放与互动数据验收。",
@@ -4008,21 +4355,49 @@
         abModeA: "A: Brand Flagship",
         abModeB: "B: 500+ Scale Direct",
         heroCtaPrimary: "Read Free Half-Report on Your Category →",
-        heroCtaSecondary: "Explore 1.1M+ Verified Reels & Breakdowns",
-        showreelSlot: "Official 60s Brand Film Slot (Final Cut Pending) · Live Verified Reels Preview",
+        heroCtaSecondary: "Explore 43.88M+ Verified Proof & Reels",
+        showreelSlot: "Flowfield · Official 59s Brand Showreel · Turn Features Into Desire",
+        filmUnmuteCta: "Click for Sound · Watch Full 59s Brand Film",
         ctrlPause: "Pause",
         ctrlPlay: "Play",
         ctrlUnmute: "Sound On",
         ctrlMute: "Mute",
-        ctrlExpand: "Script X-Ray",
-        proof1Val: "1 Product → <em>Multi-Language / 1,000-Creator</em> Scale",
-        proof1Lbl: "Creator UGC Seeding + Broadcast Micro-Drama Commerce",
-        proof2Unit: "Verified Views",
-        proof2Lbl: "603K organic peak · Up to 2.03% engagement rate",
-        proof3Unit: "Direct Founders",
-        proof3Lbl: "Ex-TV Director × Ex-ByteDance/Didi × $10M+ GMV",
+        ctrlFullscreen: "Fullscreen",
+        proof1Unit: "Quarterly Views",
+        proof1Lbl: "Verified 2026.09–11 · 58,513 Creator-Attributed Orders",
+        proof2Unit: "Videos Delivered",
+        proof2Lbl: "72,523 Items Sold · Multi-Country Native Localization",
+        proof3Unit: "5 Core Disciplines",
+        proof3Lbl: "TikTok Ops × E-Com × Automation × AI Cinema × Agents",
         proof4Unit: "Published Books",
-        proof4Lbl: "Tsinghua Univ. Press & more · Verifiable on JD Books",
+        proof4Lbl: "Tsinghua / China Machine Press · Verifiable on JD Books",
+        ver1Tag: "VERIFIED DATA · 2026.09.01 – 11.30",
+        ver1Title: "43.88M+ Quarterly Views · 58,513 Creator Orders (72,523 Items Sold)",
+        ver1Desc: "3 consecutive months of verified backend attribution: PHP 6,802,045.64 GMV (~RMB 709K) and 58,936 cumulative overseas videos produced—proving true scaled commerce impact.",
+        verJump1: "Jump to 00:01 in Film ↗",
+        ver2Tag: "GLOBAL LOCALIZATION · SPEAK LOCAL DESIRE",
+        ver2Title: "One Black Dress, Three Local Hooks — Cultural Translation, Not Subtitles",
+        ver2Desc: "Mexico highlights the open-back silhouette ('¿Y la espalda?'), USA leans into effortless sneakers ('Skip the heels.'), Malaysia highlights versatile layering ('Satu gaun, dua gaya.').",
+        verJump2: "Jump to 00:07 in Film ↗",
+        coopKicker: "THREE COOPERATION MODELS",
+        coopTitle: "Three Commercial Engagement Models Built Around Your Stage",
+        coopCta: "Get Tailored Scope →",
+        coop1Title: "AI Overseas Video Delivery",
+        coop1Sub: "From feature-to-desire positioning and native multi-language scripts to 500+ broadcast-reviewed commerce videos.",
+        coop2Title: "Training & Enterprise Enablement",
+        coop2Sub: "Hands-on workshops and corporate training helping internal teams establish their own repeatable AI video pipeline.",
+        coop3Title: "FDE Deep System Integration",
+        coop3Sub: "Embedded engineers & directors building custom multi-agent workflows directly integrated into your commerce stack.",
+        cap1K: "① TikTok Operations",
+        cap1V: "Target Audience & Matrix Scaling",
+        cap2K: "② Cross-Border E-Com",
+        cap2V: "Product Hooks & Conversion",
+        cap3K: "③ Batch Automation",
+        cap3V: "Multi-Variant Scaled Delivery",
+        cap4K: "④ AI Film Direction",
+        cap4V: "Storyboards & Broadcast QC",
+        cap5K: "⑤ AI Agent Systems",
+        cap5V: "Internal Hub Engineering",
         s1Kicker: "01 · PORTFOLIO & VERIFIED PROOF",
         s1Title: "Work Showcase & Verified Performance",
         s1Desc: "Zero cheap AI templates. Every deliverable runs along two commercial engines—Creator UGC Seeding and Broadcast Overseas Micro-Drama—reviewed frame-by-frame and proven by live metrics.",
@@ -4167,67 +4542,45 @@
       });
     });
 
-    /* ==================== Cinema Showreel Multi-Screen Player ==================== */
-    const showreelSubset = VIDEOS.slice(0, 5);
-    const mainVid = document.getElementById("reelMainVideo");
-    const prevVid = document.getElementById("reelPrevVideo");
-    const nextVid = document.getElementById("reelNextVideo");
+    /* ==================== Official 59s Brand Showreel Player (Yebi Final Cut) ==================== */
+    const FILM_CHAPTERS = [
+      { time: 1,  end: 7,  ts: "00:01", titleZh: "4,388万播放战绩", titleEn: "43.88M Views Proof" },
+      { time: 7,  end: 21, ts: "00:07", titleZh: "一裙三国本地化", titleEn: "1 Dress · 3 Markets" },
+      { time: 22, end: 34, ts: "00:22", titleZh: "累计 58,936 条", titleEn: "58,936 Videos Scale" },
+      { time: 36, end: 44, ts: "00:36", titleZh: "五人五种专业能力", titleEn: "5 Founders & Skills" },
+      { time: 44, end: 49, ts: "00:44", titleZh: "五本 AI 权威专著", titleEn: "5 Published Books" },
+      { time: 49, end: 60, ts: "00:49", titleZh: "三大商业合作模式", titleEn: "3 Service Models" }
+    ];
+
+    const brandVid = document.getElementById("heroBrandVideo");
+    const unmuteOverlay = document.getElementById("filmUnmuteOverlay");
+    const progressFill = document.getElementById("filmProgressFill");
+    const progressTrack = document.getElementById("filmProgressTrack");
+    const timecodeEl = document.getElementById("filmTimecode");
+    let activeChapterIdx = 0;
+
+    function fmtSec(s) {
+      const m = Math.floor((s || 0) / 60);
+      const sec = Math.floor((s || 0) % 60);
+      return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    }
 
     function renderShowreel() {
-      const n = showreelSubset.length;
-      const cur = showreelSubset[activeReelIdx];
-      const prev = showreelSubset[(activeReelIdx - 1 + n) % n];
-      const next = showreelSubset[(activeReelIdx + 1) % n];
-
-      if (mainVid.getAttribute("data-id") !== cur.id) {
-        mainVid.setAttribute("data-id", cur.id);
-        mainVid.poster = cur.posterUrl;
-        mainVid.src = cur.videoUrl;
-        mainVid.muted = isReelMuted;
-        if (isReelPlaying) mainVid.play().catch(() => {});
-      }
-
-      if (prevVid.getAttribute("data-id") !== prev.id) {
-        prevVid.setAttribute("data-id", prev.id);
-        prevVid.poster = prev.posterUrl;
-        prevVid.src = prev.videoUrl;
-        prevVid.muted = true;
-        prevVid.play().catch(() => {});
-      }
-
-      if (nextVid.getAttribute("data-id") !== next.id) {
-        nextVid.setAttribute("data-id", next.id);
-        nextVid.poster = next.posterUrl;
-        nextVid.src = next.videoUrl;
-        nextVid.muted = true;
-        nextVid.play().catch(() => {});
-      }
-
-      document.getElementById("reelMainCat").textContent = (lang === "zh" ? cur.catZh : cur.catEn) + " · " + (lang === "zh" ? cur.tagLabelZh : cur.tagLabelEn);
-      document.getElementById("reelMainMetric").textContent = (lang === "zh" ? cur.playsZh + " 实测播放" : cur.playsEn + " Views") + " · ER " + cur.er;
-      document.getElementById("reelMainTitle").textContent = lang === "zh" ? cur.titleZh : cur.titleEn;
-      document.getElementById("reelMainHook").textContent = "0-3s: " + (lang === "zh" ? cur.xray[0].noteZh : cur.xray[0].noteEn);
-
-      document.getElementById("reelPrevTitle").textContent = lang === "zh" ? prev.catZh : prev.catEn;
-      document.getElementById("reelPrevMetric").textContent = (lang === "zh" ? prev.playsZh + " 播放" : prev.playsEn + " views") + " ←";
-      document.getElementById("reelNextTitle").textContent = lang === "zh" ? next.catZh : next.catEn;
-      document.getElementById("reelNextMetric").textContent = "→ " + (lang === "zh" ? next.playsZh + " 播放" : next.playsEn + " views");
-
       const pl = document.getElementById("reelPlaylist");
-      pl.innerHTML = showreelSubset.map((v, idx) => `
-        <button class="playlist-item ${idx === activeReelIdx ? "active" : ""}" type="button" data-reel-idx="${idx}">
+      pl.innerHTML = FILM_CHAPTERS.map((c, idx) => `
+        <button class="playlist-item ${idx === activeChapterIdx ? "active" : ""}" type="button" data-ch-idx="${idx}">
           <div class="pl-top">
-            <span>0${idx + 1} · ${lang === "zh" ? v.catZh : v.catEn}</span>
-            <span>${lang === "zh" ? v.playsZh : v.playsEn}</span>
+            <span>0${idx + 1}</span>
+            <span class="mono">${c.ts}</span>
           </div>
-          <div class="pl-name">${lang === "zh" ? v.titleZh : v.titleEn}</div>
+          <div class="pl-name">${lang === "zh" ? c.titleZh : c.titleEn}</div>
         </button>
       `).join("");
 
-      pl.querySelectorAll("[data-reel-idx]").forEach(b => {
-        b.addEventListener("click", () => {
-          activeReelIdx = Number(b.dataset.reelIdx);
-          renderShowreel();
+      pl.querySelectorAll("[data-ch-idx]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.dataset.chIdx);
+          jumpToShowreel(FILM_CHAPTERS[idx].time);
         });
       });
 
@@ -4239,29 +4592,92 @@
       const mt = document.getElementById("reelMuteBtn");
       pp.innerHTML = (isReelPlaying ? "⏸ " : "▶ ") + `<span>${isReelPlaying ? I18N[lang].ctrlPause : I18N[lang].ctrlPlay}</span>`;
       mt.innerHTML = (isReelMuted ? "🔇 " : "🔊 ") + `<span>${isReelMuted ? I18N[lang].ctrlUnmute : I18N[lang].ctrlMute}</span>`;
+      if (unmuteOverlay) {
+        unmuteOverlay.classList.toggle("hidden", !isReelMuted);
+      }
     }
 
-    document.getElementById("reelPrevCard").addEventListener("click", () => {
-      activeReelIdx = (activeReelIdx - 1 + showreelSubset.length) % showreelSubset.length;
-      renderShowreel();
-    });
-    document.getElementById("reelNextCard").addEventListener("click", () => {
-      activeReelIdx = (activeReelIdx + 1) % showreelSubset.length;
-      renderShowreel();
-    });
+    function jumpToShowreel(sec) {
+      if (!brandVid) return;
+      document.getElementById("heroShowreelStage").scrollIntoView({ behavior: "smooth", block: "center" });
+      try { brandVid.currentTime = sec; } catch {}
+      isReelMuted = false;
+      brandVid.muted = false;
+      isReelPlaying = true;
+      brandVid.play().catch(() => {});
+      updateReelControlLabels();
+    }
+    window.jumpToShowreel = jumpToShowreel;
+
+    if (brandVid) {
+      brandVid.addEventListener("timeupdate", () => {
+        const dur = brandVid.duration || 59;
+        const cur = brandVid.currentTime || 0;
+        if (progressFill) progressFill.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+        if (timecodeEl) timecodeEl.textContent = `${fmtSec(cur)} / ${fmtSec(dur)}`;
+        const chIdx = FILM_CHAPTERS.findIndex(c => cur >= c.time && cur < c.end);
+        if (chIdx !== -1 && chIdx !== activeChapterIdx) {
+          activeChapterIdx = chIdx;
+          document.querySelectorAll("#reelPlaylist .playlist-item").forEach((el, i) => {
+            el.classList.toggle("active", i === activeChapterIdx);
+          });
+        }
+      });
+
+      brandVid.addEventListener("click", () => {
+        if (isReelMuted) {
+          isReelMuted = false;
+          brandVid.muted = false;
+          if (brandVid.paused) { isReelPlaying = true; brandVid.play().catch(() => {}); }
+        } else {
+          isReelPlaying = !isReelPlaying;
+          if (isReelPlaying) brandVid.play().catch(() => {});
+          else brandVid.pause();
+        }
+        updateReelControlLabels();
+      });
+    }
+
+    if (unmuteOverlay) {
+      unmuteOverlay.addEventListener("click", () => {
+        isReelMuted = false;
+        brandVid.muted = false;
+        try { brandVid.currentTime = 0; } catch {}
+        isReelPlaying = true;
+        brandVid.play().catch(() => {});
+        updateReelControlLabels();
+      });
+    }
+
+    if (progressTrack) {
+      progressTrack.addEventListener("click", (e) => {
+        const rect = progressTrack.getBoundingClientRect();
+        const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+        const dur = brandVid.duration || 59;
+        brandVid.currentTime = ratio * dur;
+      });
+    }
+
     document.getElementById("reelPlayPauseBtn").addEventListener("click", () => {
       isReelPlaying = !isReelPlaying;
-      if (isReelPlaying) mainVid.play().catch(() => {});
-      else mainVid.pause();
+      if (isReelPlaying) brandVid.play().catch(() => {});
+      else brandVid.pause();
       updateReelControlLabels();
     });
+
     document.getElementById("reelMuteBtn").addEventListener("click", () => {
       isReelMuted = !isReelMuted;
-      mainVid.muted = isReelMuted;
+      brandVid.muted = isReelMuted;
+      if (!isReelMuted && brandVid.paused) {
+        isReelPlaying = true;
+        brandVid.play().catch(() => {});
+      }
       updateReelControlLabels();
     });
-    document.getElementById("reelExpandBtn").addEventListener("click", () => {
-      openVideoModal(showreelSubset[activeReelIdx]);
+
+    document.getElementById("reelFullscreenBtn").addEventListener("click", () => {
+      if (brandVid.requestFullscreen) brandVid.requestFullscreen().catch(() => {});
+      else if (brandVid.webkitEnterFullscreen) brandVid.webkitEnterFullscreen();
     });
 
     /* ==================== Section 1A: UGC Video Grid ==================== */
