@@ -3471,17 +3471,21 @@
           </div>
 
           <div class="qr-frame">
-            <img src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/contact-mingjian.png" alt="流域科技商务微信二维码" />
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="标哥（刘志标）企业微信二维码" />
+          </div>
+
+          <div style="font-size:13px;font-weight:800;color:var(--brand-mint);text-align:center;letter-spacing:0.02em;" class="mono">
+            微信 / 电话：17666555167
           </div>
 
           <div style="font-size:12.5px;color:rgba(235,248,244,0.82);line-height:1.55;" data-i18n="bgQrTip">
-            微信扫码直连商务团队，发送「品类 + 目标市场」，1v1 解锁完整调研报告与脱敏实测成片
+            微信扫码直连标哥企业微信，发送「品类 + 目标市场」，1v1 解锁完整调研报告与脱敏实测成片
           </div>
 
           <div class="contact-btn-grid">
             <button class="btn btn-brand" style="height:42px;font-size:13px;" id="copyWxBtn" type="button" data-i18n="btnCopyWx">复制微信号</button>
-            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="tel:+8613900000001" data-i18n="btnCall">一键拨号</a>
-            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="https://wa.me/8613900000001" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="tel:+8617666555167" data-i18n="btnCall">一键拨号</a>
+            <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
             <a class="btn btn-ghost-light" style="height:42px;font-size:13px;" href="./card-biaoge.html" data-i18n="btnBgCard">标哥名片 ↗</a>
           </div>
         </aside>
@@ -5139,8 +5143,8 @@
     reportModal.addEventListener("click", e => { if (e.target === reportModal) closeReportModal(); });
 
     document.getElementById("copyWxBtn").addEventListener("click", () => {
-      navigator.clipboard?.writeText("flowfield_biaoge").catch(() => {});
-      showToast(lang === "zh" ? "已复制标哥微信号：flowfield_biaoge" : "Copied WeChat ID: flowfield_biaoge");
+      navigator.clipboard?.writeText("17666555167").catch(() => {});
+      showToast(lang === "zh" ? "已复制标哥微信号 / 电话：17666555167" : "Copied Biao Ge WeChat / Phone: 17666555167");
     });
 
     /* ==================== Language Toggle (ZH / EN) ==================== */
