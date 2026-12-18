@@ -1,0 +1,1703 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flowfield+ 流域科技 — 把卖点，拍成买点</title>
+  <meta name="description" content="流域科技 Flowfield：单季 43,882,493 次实测播放，累计交付 58,936 条出海商业视频。把卖点，拍成买点。让好产品，说当地话。" />
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       FLOWFIELD V7 — WIEDEN+KENNEDY EDITORIAL CINEMA ARCHITECTURE
+       - Strict #FFFFFF / #000000 / #E9ECEF palette
+       - 300 Light Swiss typography, 0px border-radius, 0 card shadows
+       - 100vh full-bleed cinema hero + 56px live peek strip + rotating scroll ring
+       - Staggered asymmetric live looping videos + #000 manifesto pause
+       - Typewriter aphorism hem + Fixed curtain-reveal footer with 6 live clocks
+       ========================================================================== */
+    :root {
+      --white: #FFFFFF;
+      --black: #000000;
+      --curtain: #E9ECEF;
+      --ink: #000000;
+      --muted: #6C757D;
+      --hair: rgba(0, 0, 0, 0.12);
+      --hair-w: rgba(255, 255, 255, 0.22);
+      --ease-wk: cubic-bezier(0.645, 0.045, 0.355, 1);
+      --ease-expo: cubic-bezier(0.075, 0.82, 0.165, 1);
+      --font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--curtain); }
+    body {
+      font-family: var(--font);
+      font-weight: 300;
+      font-size: 18px;
+      line-height: 1.5;
+      color: var(--ink);
+      background: var(--curtain);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; transition: color 0.25s ease; }
+    button { font-family: inherit; font-weight: 300; background: none; border: none; color: inherit; cursor: pointer; }
+
+    /* ==================== FLOATING SMART HEADER (Exact W+K Discipline) ==================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1031;
+      height: 108px;
+      padding: 0 46px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--white);
+      transition: transform 0.3s var(--ease-wk), color 0.25s ease, background 0.25s ease;
+      pointer-events: none;
+    }
+    .site-header.is-dark { color: var(--black); }
+    .site-header.is-hidden { transform: translateY(-100%); }
+    .site-header.menu-open { color: var(--black); transform: translateY(0); }
+
+    .wordmark {
+      pointer-events: auto;
+      display: inline-flex;
+      flex-direction: column;
+      line-height: 0.98;
+      font-size: 26px;
+      font-weight: 300;
+      letter-spacing: -0.03em;
+      transition: opacity 0.2s ease;
+    }
+    .wordmark-row { display: inline-flex; align-items: flex-start; gap: 3px; }
+    .wordmark-plus { font-size: 20px; line-height: 0.85; font-weight: 300; }
+    .site-header.menu-open .wordmark { opacity: 0; pointer-events: none; }
+
+    .header-right {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .header-util {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      transition: opacity 0.2s ease;
+    }
+    .header-util:hover { opacity: 1; }
+
+    /* Iconic Two-Bar W+K Hamburger (= -> x) */
+    .burger {
+      width: 38px;
+      height: 28px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .burger span {
+      position: absolute;
+      left: 0;
+      width: 36px;
+      height: 1.8px;
+      background: currentColor;
+      transition: transform 0.22s var(--ease-wk), top 0.22s var(--ease-wk);
+    }
+    .burger span:first-child { top: 9px; }
+    .burger span:last-child { top: 18px; }
+    .site-header.menu-open .burger span:first-child { top: 13px; transform: rotate(45deg); }
+    .site-header.menu-open .burger span:last-child { top: 13px; transform: rotate(-45deg); }
+
+    /* ==================== MAIN CURTAIN WRAPPER (Sits Above Fixed Footer) ==================== */
+    .main-curtain {
+      position: relative;
+      z-index: 2;
+      background: var(--white);
+      margin-bottom: var(--footer-h, 540px);
+    }
+
+    /* ==================== SCREEN 1: 100VH FULL-BLEED CINEMA + 56PX PEEK STRIP ==================== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 620px;
+      background: var(--black);
+      overflow: hidden;
+    }
+    .hero-main-stage {
+      position: absolute;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: calc(100% - 56px);
+      overflow: hidden;
+      background: var(--black);
+      transition: width 0.45s var(--ease-wk);
+    }
+    .hero-slide {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.85s var(--ease-wk);
+    }
+    .hero-slide.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .hero-slide video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .hero-grad {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(0, 0, 0, 0.34) 0%, transparent 24%, transparent 56%, rgba(0, 0, 0, 0.72) 100%);
+    }
+    .hero-info {
+      position: absolute;
+      left: 48px;
+      bottom: 54px;
+      z-index: 4;
+      color: var(--white);
+      max-width: min(760px, calc(100% - 220px));
+      pointer-events: none;
+    }
+    .hero-tag {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      margin-bottom: 10px;
+      padding-left: 2px;
+    }
+    .hero-title {
+      font-size: clamp(34px, 4.1vw, 60px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+    .hero-rule {
+      margin-top: 18px;
+      height: 1px;
+      width: 100%;
+      max-width: 340px;
+      background: rgba(255, 255, 255, 0.45);
+      transform-origin: left center;
+      animation: ruleSweep 1s var(--ease-expo) both;
+    }
+    @keyframes ruleSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    .hero-controls {
+      position: absolute;
+      right: 36px;
+      bottom: 48px;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: var(--white);
+    }
+    .sound-toggle {
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.38);
+      background: rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+    .sound-toggle:hover, .sound-toggle.is-on {
+      background: var(--white);
+      color: var(--black);
+      border-color: var(--white);
+    }
+
+    /* Iconic W+K Rotating Circular Scroll Indicator */
+    .scroll-ring {
+      width: 72px;
+      height: 72px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--white);
+    }
+    .scroll-ring svg.ring-arc {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      animation: spinSlow 11s linear infinite;
+    }
+    @keyframes spinSlow { to { transform: rotate(360deg); } }
+    .scroll-ring:hover svg.arrow-down { transform: translateY(4px); }
+    .scroll-ring svg.arrow-down { transition: transform 0.25s var(--ease-wk); }
+
+    /* Iconic 56px Far-Right Next-Slide Live Peek Strip */
+    .hero-peek {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: 56px;
+      z-index: 6;
+      overflow: hidden;
+      background: #111;
+      border-left: 1px solid rgba(255, 255, 255, 0.18);
+      cursor: pointer;
+      transition: width 0.35s var(--ease-wk);
+    }
+    .hero-peek:hover { width: 78px; }
+    .hero-peek video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.62;
+      transition: opacity 0.3s ease, transform 0.5s var(--ease-wk);
+    }
+    .hero-peek:hover video { opacity: 0.92; transform: scale(1.04); }
+    .hero-peek-label {
+      position: absolute;
+      left: 50%;
+      bottom: 54px;
+      transform: translateX(-50%) rotate(-90deg);
+      transform-origin: center;
+      white-space: nowrap;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.85);
+      pointer-events: none;
+    }
+
+    /* ==================== REVEAL ANIMATION SYSTEM ==================== */
+    .reveal {
+      opacity: 0;
+      transform: translate3d(0, 28px, 0);
+      transition: opacity 0.85s var(--ease-wk), transform 0.95s var(--ease-wk);
+    }
+    .reveal-left {
+      opacity: 0;
+      transform: translate3d(-48px, 0, 0);
+      transition: opacity 0.9s var(--ease-wk), transform 1.05s var(--ease-wk);
+    }
+    .reveal.in, .reveal-left.in {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* ==================== ASYMMETRIC W+K CASE GRIDS ==================== */
+    .wk-band {
+      padding: 108px 0 88px;
+      background: var(--white);
+    }
+    .wk-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 7.2vw;
+      align-items: start;
+    }
+    .wk-pair-padded {
+      padding-right: 46px;
+    }
+    .wk-pair-indented {
+      padding: 0 46px;
+    }
+
+    /* W+K compact_fill: flush-left tall frame with overlaid white text */
+    .case-fill {
+      position: relative;
+      height: 560px;
+      overflow: hidden;
+      background: #0D0D0D;
+      cursor: pointer;
+    }
+    .case-fill video, .case-fill img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s var(--ease-wk);
+    }
+    .case-fill:hover video, .case-fill:hover img { transform: scale(1.03); }
+    .case-fill-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 42%, rgba(0, 0, 0, 0.76) 100%);
+      pointer-events: none;
+    }
+    .case-fill-text {
+      position: absolute;
+      left: 46px;
+      right: 36px;
+      bottom: 40px;
+      color: var(--white);
+    }
+
+    /* W+K compact: landscape frame with pure black text BELOW */
+    .case-compact {
+      cursor: pointer;
+    }
+    .case-compact.stagger-down {
+      margin-top: 64px;
+    }
+    .case-compact.offset-left {
+      padding-left: 72px;
+    }
+    .case-media-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2.02;
+      overflow: hidden;
+      background: #111;
+    }
+    .case-media-box video, .case-media-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.75s var(--ease-wk);
+    }
+    .case-compact:hover .case-media-box video,
+    .case-compact:hover .case-media-box img { transform: scale(1.03); }
+    .case-below {
+      margin-top: 22px;
+      color: var(--black);
+    }
+
+    .case-tag {
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      opacity: 0.72;
+      margin-bottom: 10px;
+    }
+    .case-h3 {
+      font-size: clamp(24px, 2.35vw, 34px);
+      font-weight: 300;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+    }
+    .view-link {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 400;
+      letter-spacing: 0.02em;
+    }
+    .view-link .arr {
+      display: inline-block;
+      transition: transform 0.25s ease-in-out;
+    }
+    .case-fill:hover .view-link .arr,
+    .case-compact:hover .view-link .arr,
+    .banner-full:hover .view-link .arr,
+    .view-link:hover .arr { transform: translateX(40%); }
+
+    /* ==================== FULL-BLEED PURE BLACK MANIFESTO BREAK ==================== */
+    .manifesto {
+      width: 100%;
+      background: var(--black);
+      color: var(--white);
+      padding: clamp(110px, 16vh, 190px) 46px;
+    }
+    .manifesto-inner {
+      width: min(920px, 100%);
+      margin: 0 auto;
+    }
+    .manifesto p {
+      font-size: clamp(26px, 3.2vw, 44px);
+      font-weight: 300;
+      line-height: 1.36;
+      letter-spacing: -0.02em;
+      margin-bottom: 38px;
+    }
+    .manifesto p:last-of-type { margin-bottom: 0; }
+    .manifesto .num-hl {
+      font-weight: 400;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 2px;
+      font-variant-numeric: tabular-nums;
+    }
+    .manifesto-actions {
+      margin-top: 56px;
+      display: flex;
+      gap: 40px;
+      flex-wrap: wrap;
+      font-size: 16px;
+      color: rgba(255, 255, 255, 0.78);
+    }
+    .manifesto-actions button:hover,
+    .manifesto-actions a:hover { color: var(--white); }
+
+    /* ==================== FULL-WIDTH 2.5:1 ULTRA-WIDE CINEMA BANNERS ==================== */
+    .banner-full {
+      position: relative;
+      width: 100%;
+      height: clamp(380px, 40vw, 560px);
+      overflow: hidden;
+      background: var(--black);
+      cursor: pointer;
+    }
+    .banner-full video, .banner-full img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-wk);
+    }
+    .banner-full:hover video, .banner-full:hover img { transform: scale(1.025); }
+    .banner-full-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 28%, rgba(0, 0, 0, 0.78) 100%);
+      pointer-events: none;
+    }
+    .banner-full-text {
+      position: absolute;
+      left: 48px;
+      right: 48px;
+      bottom: 44px;
+      color: var(--white);
+      z-index: 2;
+    }
+    .banner-full-tag {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 10px;
+      transform: translateX(48px);
+    }
+    .banner-full-h3 {
+      font-size: clamp(30px, 3.8vw, 56px);
+      font-weight: 300;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+    }
+
+    /* Frameless Interactive Compare Slider inside Row 5 Right */
+    .slider-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 2.02;
+      overflow: hidden;
+      background: var(--black);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .slider-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .slider-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .slider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.92);
+      z-index: 4;
+      pointer-events: none;
+    }
+    .slider-handle {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .slider-lbl {
+      position: absolute;
+      top: 14px;
+      z-index: 3;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--white);
+      background: rgba(0, 0, 0, 0.62);
+      padding: 4px 9px;
+      pointer-events: none;
+    }
+    .slider-lbl.l { left: 14px; }
+    .slider-lbl.r { right: 14px; }
+
+    .banner-full-bar {
+      padding: 24px 48px 0;
+      background: var(--white);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .banner-full-corner {
+      position: absolute;
+      right: 40px;
+      bottom: 32px;
+      z-index: 3;
+      color: var(--white);
+      font-size: 13.5px;
+      padding: 9px 16px;
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      background: rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(8px);
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .banner-full:hover .banner-full-corner {
+      background: var(--white);
+      color: var(--black);
+    }
+
+    /* Team Banner Inline Founder Links Row (Pure Minimal) */
+    .team-inline-bar {
+      padding: 32px 48px 36px;
+      background: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .team-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      flex-wrap: wrap;
+      font-size: 16px;
+    }
+    .team-links a:hover, .team-links button:hover { color: var(--muted); }
+
+    /* ==================== W+K TYPEWRITER APHORISM HEM (.wiedensim) ==================== */
+    .typewriter-hem {
+      width: 100%;
+      min-height: 96px;
+      padding: 28px 32px;
+      background: var(--black);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      cursor: pointer;
+    }
+    .typewriter-text {
+      font-size: clamp(20px, 2.2vw, 28px);
+      font-weight: 300;
+      letter-spacing: -0.015em;
+    }
+    .typewriter-cursor {
+      display: inline-block;
+      margin-left: 2px;
+      animation: blink 0.9s steps(1) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    /* ==================== FIXED CURTAIN-REVEAL FOOTER (6 LIVE GLOBAL CLOCKS) ==================== */
+    .site-footer {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 1;
+      background: var(--curtain);
+      color: var(--ink);
+      padding: 72px 48px 36px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .footer-nav a, .footer-nav button {
+      font-size: 32px;
+      font-weight: 300;
+      line-height: 1.28;
+      letter-spacing: -0.02em;
+      text-align: left;
+    }
+    .footer-nav a:hover, .footer-nav button:hover { color: var(--muted); }
+
+    .clocks-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 36px 28px;
+    }
+    .city-item {
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .clock-svg {
+      width: 28px;
+      height: 28px;
+      margin-top: 3px;
+    }
+    .city-name {
+      font-size: 22px;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.15;
+    }
+    .city-meta {
+      margin-top: 6px;
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .city-meta strong { font-weight: 400; color: var(--ink); }
+
+    .footer-bottom {
+      margin-top: 64px;
+      padding-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-bottom-links {
+      display: flex;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .footer-bottom-links a:hover, .footer-bottom-links button:hover { color: var(--ink); }
+
+    /* ==================== FULL-SCREEN PURE WHITE MENU OVERLAY (W+K =) ==================== */
+    .nav-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 1030;
+      background: var(--white);
+      color: var(--black);
+      padding: 112px 48px 44px;
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .nav-overlay.open { opacity: 1; pointer-events: auto; }
+    .nav-overlay-top {
+      display: flex;
+      gap: 56px;
+      flex-wrap: wrap;
+      padding-bottom: 48px;
+      border-bottom: 1px solid var(--hair);
+    }
+    .nav-overlay-top a, .nav-overlay-top button {
+      font-size: clamp(26px, 2.8vw, 36px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+    .nav-overlay-top a:hover, .nav-overlay-top button:hover { color: var(--muted); }
+    .nav-overlay-mid {
+      padding: 48px 0;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .nav-overlay-label { font-size: 22px; color: var(--muted); }
+    .nav-overlay-qr {
+      margin-top: 20px;
+      width: 148px;
+      height: 148px;
+      border: 1px solid var(--hair);
+      padding: 6px;
+    }
+    .nav-overlay-qr img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* ==================== CLEAN DETAIL OVERLAYS (Video / Services / Books / Contact) ==================== */
+    .modal-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 1050;
+      background: rgba(0, 0, 0, 0.86);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .modal-curtain.open { display: flex; }
+    .modal-box {
+      width: min(980px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--white);
+      color: var(--black);
+      position: relative;
+    }
+    .modal-box.dark { background: var(--black); color: var(--white); border: 1px solid var(--hair-w); }
+    .modal-x {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 28px;
+      border-bottom: 1px solid var(--hair);
+      background: inherit;
+    }
+    .modal-box.dark .modal-x { border-bottom-color: var(--hair-w); }
+    .modal-body { padding: 32px 28px 36px; }
+
+    .video-modal-grid {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .video-modal-grid video { width: 100%; max-height: 70vh; background: #000; object-fit: contain; }
+    .xray-item {
+      padding: 14px 0;
+      border-bottom: 1px solid var(--hair-w);
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      font-size: 14px;
+    }
+    .xray-item span:first-child { opacity: 0.5; }
+
+    .srv-row {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--hair);
+      display: grid;
+      grid-template-columns: 80px 1fr;
+      gap: 20px;
+    }
+    .srv-num { font-size: 13px; color: var(--muted); padding-top: 6px; }
+    .srv-h { font-size: 22px; font-weight: 400; }
+    .srv-p { margin-top: 6px; font-size: 14.5px; color: var(--muted); line-height: 1.65; }
+
+    .books-modal-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .bk-col img { width: 100%; aspect-ratio: 3 / 4.2; object-fit: contain; background: #F5F5F5; padding: 10px; }
+    .bk-col-pub { margin-top: 10px; font-size: 11.5px; color: var(--muted); }
+    .bk-col-t { margin-top: 4px; font-size: 13.5px; font-weight: 400; line-height: 1.4; }
+    .bk-col-a { margin-top: 8px; display: inline-block; font-size: 12px; border-bottom: 1px solid var(--black); }
+
+    .contact-modal-grid {
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .contact-modal-grid .qr { border: 1px solid var(--hair); padding: 10px; }
+    .contact-btn-line {
+      display: inline-flex;
+      align-items: center;
+      height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--black);
+      font-size: 14px;
+      margin-right: 10px;
+      margin-top: 14px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .contact-btn-line.solid, .contact-btn-line:hover { background: var(--black); color: var(--white); }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--black);
+      color: var(--white);
+      padding: 10px 20px;
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 1100;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== RESPONSIVE (TABLET & IPHONE 430px) ==================== */
+    @media (max-width: 1024px) {
+      .site-header { padding: 0 24px; height: 84px; }
+      .wk-pair { gap: 48px 4vw; }
+      .wk-pair-padded { padding-right: 24px; }
+      .wk-pair-indented { padding: 0 24px; }
+      .case-compact.offset-left { padding-left: 0; }
+      .clocks-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .books-modal-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-overlay-mid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .main-curtain { margin-bottom: 0 !important; }
+      .site-footer { position: relative; padding: 56px 24px 36px; }
+      .hero-main-stage { width: 100%; }
+      .hero-peek { display: none; }
+      #heroVid0 { object-fit: contain; object-position: center 42%; background: #000; }
+      .hero-info { left: 22px; right: 22px; bottom: 112px; max-width: none; }
+      .hero-controls { left: 22px; right: 22px; bottom: 28px; justify-content: space-between; }
+      .scroll-ring { width: 56px; height: 56px; }
+      .wk-band { padding: 64px 0 48px; }
+      .wk-pair { grid-template-columns: 1fr; gap: 56px; }
+      .wk-pair-padded, .wk-pair-indented { padding: 0 22px; }
+      .case-fill { height: 460px; }
+      .case-fill-text { left: 22px; right: 22px; bottom: 26px; }
+      .case-compact.stagger-down { margin-top: 0; }
+      .manifesto { padding: 84px 22px; }
+      .manifesto p { font-size: 24px; margin-bottom: 24px; }
+      .banner-full { height: auto; aspect-ratio: 16 / 9; }
+      .banner-full-corner { right: 16px; bottom: 14px; font-size: 12px; padding: 6px 12px; }
+      .banner-full-bar { padding: 18px 22px 0; }
+      .team-inline-bar { padding: 22px; }
+      .team-links { gap: 18px; font-size: 14.5px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+      .clocks-grid { grid-template-columns: 1fr; gap: 24px; }
+      .nav-overlay { padding: 92px 24px 36px; }
+      .nav-overlay-top { gap: 24px; }
+      .video-modal-grid, .contact-modal-grid { grid-template-columns: 1fr; }
+      .srv-row { grid-template-columns: 1fr; gap: 6px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== FLOATING SMART HEADER ==================== -->
+  <header class="site-header" id="siteHeader">
+    <a class="wordmark" href="#top" aria-label="Flowfield+ 流域科技">
+      <span>Flowfield</span>
+      <span class="wordmark-row"><span>流域</span><span class="wordmark-plus">+</span></span>
+    </a>
+    <div class="header-right">
+      <button class="header-util" id="headerReportBtn" type="button">半份调研 ↗</button>
+      <button class="header-util" id="headerContactBtn" type="button">联系</button>
+      <button class="burger" id="burgerBtn" type="button" aria-label="打开菜单">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== FULL-SCREEN WHITE MENU OVERLAY (=) ==================== -->
+  <nav class="nav-overlay" id="navOverlay" aria-label="全站导航">
+    <div>
+      <div class="nav-overlay-top">
+        <a href="#work" class="nav-close-link">作品</a>
+        <button type="button" id="menuServicesBtn">三大合作</button>
+        <button type="button" id="menuBooksBtn">五本专著</button>
+        <a href="./v6-cards-hub.html" class="nav-close-link">主创名片 ↗</a>
+        <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" class="nav-close-link">半份出海调研 ↗</a>
+      </div>
+
+      <div class="nav-overlay-mid">
+        <div>
+          <div class="nav-overlay-label">联系标哥</div>
+          <div class="nav-overlay-qr">
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标企业微信二维码" />
+          </div>
+          <div style="margin-top:12px;font-size:14px;color:var(--muted);">企业微信 / 电话</div>
+          <div style="font-size:18px;font-weight:400;">17666555167</div>
+          <div style="margin-top:10px;display:flex;gap:16px;font-size:13.5px;">
+            <a href="tel:+8617666555167" style="border-bottom:1px solid #000;">一键拨号</a>
+            <a href="./v6-card-biaoge.html" style="border-bottom:1px solid #000;">标哥名片 ↗</a>
+          </div>
+        </div>
+        <div class="clocks-grid" id="overlayClocks"></div>
+      </div>
+    </div>
+
+    <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px;padding-top:20px;border-top:1px solid var(--hair);font-size:13.5px;color:var(--muted);">
+      <span>Flowfield 流域科技 · 深圳</span>
+      <span>单季 4,388 万+ 播放 · 累计交付 58,936 条出海视频</span>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN SCROLLING CURTAIN ==================== -->
+  <main class="main-curtain" id="mainCurtain">
+    <!-- SCREEN 1: 100VH FULL-BLEED CINEMA + 56PX LIVE PEEK STRIP -->
+    <section class="hero" id="top">
+      <div class="hero-main-stage" id="heroMainStage">
+        <!-- Slide 0: Yebi 59s Official Brand Film -->
+        <div class="hero-slide active" data-slide="0">
+          <video id="heroVid0" src="./assets/hero-showreel-yebi.mp4" poster="./assets/hero-showreel-poster.jpg" muted loop playsinline autoplay preload="auto"></video>
+        </div>
+        <!-- Slide 1: 60.3W Organic Viral Reel -->
+        <div class="hero-slide" data-slide="1">
+          <video id="heroVid1" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp" muted loop playsinline preload="none"></video>
+        </div>
+        <!-- Slide 2: 2.03% ER Native Apparel Reel -->
+        <div class="hero-slide" data-slide="2">
+          <video id="heroVid2" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg" muted loop playsinline preload="none"></video>
+        </div>
+
+        <div class="hero-grad"></div>
+
+        <div class="hero-info">
+          <div class="hero-tag" id="heroTag">+SHENZHEN · GLOBAL</div>
+          <h1 class="hero-title" id="heroTitle">把卖点，拍成买点。</h1>
+          <div class="hero-rule" id="heroRule"></div>
+        </div>
+
+        <div class="hero-controls">
+          <button class="sound-toggle" id="heroSoundBtn" type="button">开启原声 · 00:59</button>
+          <a class="scroll-ring" href="#work" aria-label="向下浏览">
+            <svg class="ring-arc" viewBox="0 0 80 80" fill="none">
+              <circle cx="40" cy="40" r="37" stroke="rgba(255,255,255,0.28)" stroke-width="1" />
+              <path d="M40 3 A37 37 0 0 1 77 40" stroke="#FFFFFF" stroke-width="1.4" />
+            </svg>
+            <svg class="arrow-down" width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.3">
+              <path d="M9 1v19M2 13l7 7 7-7" />
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- 56px Far-Right Live Video Peek Strip -->
+      <aside class="hero-peek" id="heroPeek" title="点击切换下一条大片">
+        <video id="peekVid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp" muted loop playsinline preload="metadata"></video>
+        <div class="hero-peek-label">NEXT REEL</div>
+      </aside>
+    </section>
+
+    <!-- SCREEN 2: ASYMMETRIC PAIR #1 (W+K LEGO Fill + McDonald's Compact) -->
+    <section class="wk-band" id="work">
+      <div class="wk-pair wk-pair-padded">
+        <article class="case-fill reveal-left" onclick="openReel(0)">
+          <video class="ambient-vid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp" muted loop playsinline preload="metadata"></video>
+          <div class="case-fill-scrim"></div>
+          <div class="case-fill-text">
+            <div class="case-tag">+US · 60.3万 实测播放</div>
+            <h3 class="case-h3">多卡位腕带零钱包 · 第一视角实装</h3>
+            <span class="view-link">看片与拆解 <span class="arr">→</span></span>
+          </div>
+        </article>
+
+        <article class="case-compact stagger-down reveal" onclick="openReel(1)">
+          <div class="case-media-box">
+            <video class="ambient-vid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="case-below">
+            <div class="case-tag">+EU · 31.4万 实测播放</div>
+            <h3 class="case-h3">莫兰迪旅行托特包 · 居家自然光开箱</h3>
+            <span class="view-link">看片与拆解 <span class="arr">→</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FULL-BLEED PURE BLACK MANIFESTO BREAK (Real Data + Count-Up) -->
+    <section class="manifesto" id="manifesto">
+      <div class="manifesto-inner reveal">
+        <p>我们不做廉价 AI 软件。</p>
+        <p>单季 <span class="num-hl" data-count="43882493">43,882,493</span> 次真实播放，<span class="num-hl" data-count="58513">58,513</span> 单达人归因成交，累计交付 <span class="num-hl" data-count="58936">58,936</span> 条出海视频。</p>
+        <p>前广电编导、前滴滴字节产品专家、千万级 GMV 操盘手与 5 本权威专著作者全职直管——人工把关审美，数据验证转化。</p>
+        <div class="manifesto-actions">
+          <button type="button" class="view-link" id="openServicesFromManifesto">三大合作模式与交付流程 <span class="arr">→</span></button>
+          <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" class="view-link">免费试读半份出海调研报告 <span class="arr">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: FULL-WIDTH UNOBSTRUCTED LIVING VIDEO BANNER (1 Dress · 3 Countries) -->
+    <section class="reveal" id="localizeBanner" style="background:var(--white);">
+      <div class="banner-full" onclick="playSegmentModal(7)">
+        <video id="dressLoopVid" src="./assets/hero-showreel-yebi.mp4" poster="./assets/proof-one-dress-3countries.jpg" muted playsinline preload="metadata"></video>
+        <span class="banner-full-corner">开声看本地化实拍 →</span>
+      </div>
+      <div class="banner-full-bar">
+        <div>
+          <span class="case-tag" style="margin-right:16px;">+MX · +US · +MY</span>
+          <span style="font-size:clamp(22px,2.2vw,30px);font-weight:300;">同一条黑裙，三种心动。</span>
+        </div>
+        <button type="button" class="view-link" style="margin-top:0;" onclick="playSegmentModal(7)">让好产品说当地话 <span class="arr">→</span></button>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: ASYMMETRIC PAIR #2 (Indented Left Moving Reel + Frameless Drag Compare) -->
+    <section class="wk-band">
+      <div class="wk-pair wk-pair-indented">
+        <article class="case-compact offset-left reveal" onclick="openReel(2)">
+          <div class="case-media-box">
+            <video class="ambient-vid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="case-below">
+            <div class="case-tag">+UK · 10.1万播放 · 2.03% 互动率</div>
+            <h3 class="case-h3">欧美修身坑条连衣裙 · 镜前试穿</h3>
+            <span class="view-link">看片与拆解 <span class="arr">→</span></span>
+          </div>
+        </article>
+
+        <article class="case-compact reveal">
+          <div class="slider-stage" id="compareStage">
+            <img src="./assets/compare-flowfield-craft.jpg" alt="1080p 流域广电把关成片" />
+            <div class="slider-clip" id="compareClip">
+              <img src="./assets/compare-generic-ai-v5.jpg" alt="480p 普通低价 AI 批量货" />
+            </div>
+            <span class="slider-lbl l">480P 普通低价 AI</span>
+            <span class="slider-lbl r">1080P 流域广电把关</span>
+            <div class="slider-line" id="compareLine"></div>
+            <div class="slider-handle" id="compareHandle">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            </div>
+          </div>
+          <div class="case-below">
+            <div class="case-tag">+CRAFT · 左右拖动实时对比</div>
+            <h3 class="case-h3">一眼看穿：廉价 AI 与广电成片的差距</h3>
+            <button type="button" class="view-link" onclick="openModal('contactModal')">联系标哥预约看同品类样片 <span class="arr">→</span></button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 6: ASYMMETRIC PAIR #3 (Flush-Left Fill Video + Overseas Story Drama) -->
+    <section class="wk-band" style="padding-top:16px;">
+      <div class="wk-pair wk-pair-padded">
+        <article class="case-fill reveal-left" onclick="openReel(3)">
+          <video class="ambient-vid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.webp" muted loop playsinline preload="metadata"></video>
+          <div class="case-fill-scrim"></div>
+          <div class="case-fill-text">
+            <div class="case-tag">+US · 痛点反转</div>
+            <h3 class="case-h3">翻包杂乱焦虑 · 15 秒收纳反转</h3>
+            <span class="view-link">看片与拆解 <span class="arr">→</span></span>
+          </div>
+        </article>
+
+        <article class="case-compact stagger-down reveal" onclick="openReel(4)">
+          <div class="case-media-box">
+            <video class="ambient-vid" src="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.mp4" poster="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.jpg" muted loop playsinline preload="metadata"></video>
+          </div>
+          <div class="case-below">
+            <div class="case-tag">+STORY · 广电编导壁垒</div>
+            <h3 class="case-h3">海外微短剧与 60 秒剧情带货</h3>
+            <span class="view-link">看实拍与合作方式 <span class="arr">→</span></span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCREEN 7: FULL-WIDTH UNOBSTRUCTED 5-FOUNDER BANNER + INLINE CARD & BOOK LINKS -->
+    <section id="team">
+      <div class="banner-full reveal" style="height:auto;aspect-ratio:16/9;max-height:660px;" onclick="window.location.href='./v6-cards-hub.html'">
+        <img id="teamParallaxImg" src="./assets/team-group-banner.jpg" alt="流域科技五位全职主创：Leo、标哥、明鉴、也比、伊登" loading="eager" style="object-fit:contain;background:#000;" />
+        <span class="banner-full-corner">查看 5 人电子名片 ↗</span>
+      </div>
+
+      <div class="team-inline-bar">
+        <div style="width:100%;display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--hair);">
+          <div style="font-size:clamp(22px,2.2vw,30px);font-weight:300;">一条出海视频，五种专业能力。</div>
+          <span class="case-tag" style="margin:0;">+5 FOUNDERS · 5 PUBLISHED BOOKS</span>
+        </div>
+        <div class="team-links">
+          <a href="./v6-card-biaoge.html">标哥 · 跨境增长 ↗</a>
+          <a href="./v6-card-mingjian.html">明鉴 · 产品自动化 ↗</a>
+          <a href="./v6-card-yebi.html">也比 · 广电编导 ↗</a>
+          <a href="./v6-card-leo.html">Leo · TikTok 运营 ↗</a>
+          <a href="./v6-card-yeadon.html">伊登 · 智能体架构 ↗</a>
+        </div>
+        <div class="team-links">
+          <button type="button" onclick="openModal('booksModal')" style="border-bottom:1px solid #000;">五本 AI 专著（京东核验）↗</button>
+          <button type="button" onclick="openModal('servicesModal')" style="border-bottom:1px solid #000;">三大合作模式 →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 8: W+K PURE BLACK TYPEWRITER APHORISM HEM -->
+    <section class="typewriter-hem" onclick="window.open('./plg-research-sample.html','_blank','noopener')" title="点击免费试读半份出海调研报告">
+      <div class="typewriter-text"><span id="typewriterTarget"></span><span class="typewriter-cursor">|</span></div>
+    </section>
+  </main>
+
+  <!-- ==================== SCREEN 9: FIXED CURTAIN-REVEAL FOOTER (6 LIVE CLOCKS) ==================== -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-grid">
+      <ul class="footer-nav">
+        <li><a href="#work">作品</a></li>
+        <li><button type="button" onclick="openModal('servicesModal')">合作</button></li>
+        <li><button type="button" onclick="openModal('booksModal')">专著</button></li>
+        <li><a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">调研</a></li>
+        <li><button type="button" onclick="openModal('contactModal')">联系</button></li>
+      </ul>
+      <div class="clocks-grid" id="footerClocks"></div>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© Flowfield 流域科技 2026 · 深圳市流域云图科技有限公司</div>
+      <div class="footer-bottom-links">
+        <a href="./v6-card-biaoge.html">标哥名片</a>
+        <a href="./v6-cards-hub.html">全员名片</a>
+        <button type="button" onclick="openModal('contactModal')">企业微信 · 17666555167</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL 1: CINEMA VIDEO PLAYER ==================== -->
+  <div class="modal-curtain" id="videoModal">
+    <div class="modal-box dark">
+      <div class="modal-x">
+        <span id="vmTag" style="font-size:13px;letter-spacing:0.08em;opacity:0.7;"></span>
+        <button type="button" onclick="closeAllModals()" style="font-size:22px;line-height:1;">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="video-modal-grid">
+          <video id="vmPlayer" controls playsinline></video>
+          <div>
+            <h3 id="vmTitle" style="font-size:28px;font-weight:300;line-height:1.2;"></h3>
+            <div id="vmMeta" style="margin-top:10px;font-size:14px;opacity:0.65;"></div>
+            <div id="vmXray" style="margin-top:24px;border-top:1px solid var(--hair-w);"></div>
+            <div style="margin-top:28px;display:flex;gap:14px;flex-wrap:wrap;">
+              <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" class="sound-toggle is-on">试读同品类半份调研 →</a>
+              <button type="button" class="sound-toggle" onclick="closeAllModals();openModal('contactModal');">联系标哥看更多</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 2: SERVICES & 4-STEP PROCESS ==================== -->
+  <div class="modal-curtain" id="servicesModal">
+    <div class="modal-box">
+      <div class="modal-x">
+        <span style="font-size:13px;letter-spacing:0.08em;color:var(--muted);">SERVICES &amp; DELIVERY · 三大合作模式与四步交付</span>
+        <button type="button" onclick="closeAllModals()" style="font-size:22px;line-height:1;">×</button>
+      </div>
+      <div class="modal-body">
+        <h3 style="font-size:32px;font-weight:300;margin-bottom:24px;">三大商业合作模式</h3>
+        <div class="srv-row">
+          <div class="srv-num">01 / SCALE</div>
+          <div>
+            <div class="srv-h">AI 出海视频规模交付</div>
+            <p class="srv-p">卖点策划 · 多语种本土脚本 · 500+ 条广电级成片交付。覆盖达人 UGC 种草与 45–60s 海外剧情短剧双引擎，服务上市品牌、多账号大卖与工厂转白牌。</p>
+          </div>
+        </div>
+        <div class="srv-row">
+          <div class="srv-num">02 / TRAIN</div>
+          <div>
+            <div class="srv-h">个人培训与企业赋能</div>
+            <p class="srv-p">五位主创一线带教：个人实操课与企业内训，协助内部团队从 0 到 1 搭建可复制的出海内容制作与审片 SOP。</p>
+          </div>
+        </div>
+        <div class="srv-row">
+          <div class="srv-num">03 / FDE</div>
+          <div>
+            <div class="srv-h">FDE 项目深度合作</div>
+            <p class="srv-p">核心架构师与导演联合梳理业务流，定制多智能体内容生产管线并与企业现有选品、投放系统深度对接。</p>
+          </div>
+        </div>
+
+        <h3 style="font-size:26px;font-weight:300;margin:40px 0 16px;">四步可控交付流程</h3>
+        <p style="font-size:15px;color:var(--muted);line-height:1.8;">
+          01 选品与策略诊断（出具半份免费调研报告） → 02 20 条高精度样片实测（广电编导逐帧锁质） → 03 200 条数据验证放量 → 04 500+ 条规模交付与周期数据复盘。
+        </p>
+
+        <div style="margin-top:28px;">
+          <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" class="contact-btn-line solid">免费试读半份出海调研 ↗</a>
+          <button type="button" class="contact-btn-line" onclick="closeAllModals();openModal('contactModal');">加标哥企业微信</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 3: 5 REAL PUBLISHED BOOKS ==================== -->
+  <div class="modal-curtain" id="booksModal">
+    <div class="modal-box">
+      <div class="modal-x">
+        <span style="font-size:13px;letter-spacing:0.08em;color:var(--muted);">PUBLISHED METHODOLOGY · 五本 AI 专著（持续出版中）</span>
+        <button type="button" onclick="closeAllModals()" style="font-size:22px;line-height:1;">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="books-modal-grid">
+          <div class="bk-col">
+            <img src="./assets/book-kouzi.png" alt="扣子开发 AI Agent 智能体应用" />
+            <div class="bk-col-pub">清华大学出版社</div>
+            <div class="bk-col-t">《扣子开发 AI Agent 智能体应用》</div>
+            <a class="bk-col-a" href="https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8" target="_blank" rel="noopener noreferrer">京东核验 ↗</a>
+          </div>
+          <div class="bk-col">
+            <img src="./assets/book-openclaw.jpg" alt="OpenClaw 权威指南" />
+            <div class="bk-col-pub">中国水利水电出版社</div>
+            <div class="bk-col-t">《OpenClaw 权威指南》</div>
+            <a class="bk-col-a" href="https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">京东核验 ↗</a>
+          </div>
+          <div class="bk-col">
+            <img src="./assets/book-opc.jpg" alt="OPC 多智能体团队搭建与应用指南" />
+            <div class="bk-col-pub">中国水利水电出版社</div>
+            <div class="bk-col-t">《OPC 多智能体团队搭建与应用指南》</div>
+            <a class="bk-col-a" href="https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">京东核验 ↗</a>
+          </div>
+          <div class="bk-col">
+            <img src="./assets/book-multiagent-blue.jpg" alt="多智能体协作系统：技术原理" />
+            <div class="bk-col-pub">机械工业出版社</div>
+            <div class="bk-col-t">《多智能体协作系统：技术原理、框架解析与开发实战》</div>
+            <a class="bk-col-a" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86" target="_blank" rel="noopener noreferrer">京东核验 ↗</a>
+          </div>
+          <div class="bk-col">
+            <img src="./assets/book-multiagent-red.jpg" alt="多智能体协作系统：设计模式" />
+            <div class="bk-col-pub">机械工业出版社</div>
+            <div class="bk-col-t">《多智能体协作系统：设计模式、工程实践与实战进阶》</div>
+            <a class="bk-col-a" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener noreferrer">京东核验 ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL 4: DIRECT CONTACT BIAO GE ==================== -->
+  <div class="modal-curtain" id="contactModal">
+    <div class="modal-box" style="width:min(680px,100%);">
+      <div class="modal-x">
+        <span style="font-size:13px;letter-spacing:0.08em;color:var(--muted);">CONTACT · 商务直连标哥</span>
+        <button type="button" onclick="closeAllModals()" style="font-size:22px;line-height:1;">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="contact-modal-grid">
+          <div class="qr">
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标（标哥）企业微信二维码" />
+          </div>
+          <div>
+            <h3 style="font-size:28px;font-weight:300;">刘志标 · 标哥</h3>
+            <p style="margin-top:6px;font-size:14px;color:var(--muted);">联合创始人 · 商务与增长负责人 · 8 年跨境卖家一线实战</p>
+            <p style="margin-top:14px;font-size:15px;line-height:1.65;">扫码添加企业微信，发送「品类 + 目标市场」，免费解锁后半份完整《出海短视频调研报告》与同品类实测样片。</p>
+            <div style="margin-top:14px;font-size:18px;font-weight:400;">企业微信 / 电话：17666555167</div>
+            <div>
+              <button type="button" class="contact-btn-line solid" id="copyWxModalBtn">复制微信号</button>
+              <a class="contact-btn-line" href="tel:+8617666555167">一键拨号</a>
+              <a class="contact-btn-line" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+              <a class="contact-btn-line" href="./v6-card-biaoge.html">标哥名片 ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    /* ==================== DATA ==================== */
+    const HERO_SLIDES = [
+      { tag: "+SHENZHEN · GLOBAL", title: "把卖点，拍成买点。", dur: "00:59" },
+      { tag: "+US · 60.3万 实测播放", title: "每一帧，为真实转化而拍。", dur: "00:15" },
+      { tag: "+UK · 2.03% 互动率", title: "让好产品，说当地话。", dur: "00:15" }
+    ];
+
+    const REELS = [
+      {
+        tag: "+US · 60.3万实测 · ER 0.33%",
+        title: "多卡位腕带零钱包 · 第一视角现金实装",
+        meta: "点赞 1,398 · 收藏 368 · 转发 202",
+        src: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4",
+        poster: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp",
+        xray: [["0–3s", "高饱和亮粉卡包居中定帧，纸币银行卡铺开抓眼。"], ["3–8s", "拉链开合 + 皮质压纹近景 1:1 锁帧不畸变。"], ["8–12s", "实装多卡与硬币验证容量，直接打消顾虑。"], ["12–15s", "单手拎起收口，自然引导选色下单。"]]
+      },
+      {
+        tag: "+EU · 31.4万实测 · ER 0.44%",
+        title: "莫兰迪大容量旅行托特包 · 居家自然光开箱",
+        meta: "点赞 954 · 收藏 316 · 转发 124",
+        src: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4",
+        poster: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg",
+        xray: [["0–3s", "真实居家自然光入镜，彻底消解生硬广告感。"], ["3–8s", "手部真实按压包身展示哑光皮感与廓形。"], ["8–12s", "防尘袋与分层细节呈现，建立高性价比信任。"], ["12–15s", "短途差旅一包搞定，促成即时收藏加购。"]]
+      },
+      {
+        tag: "+UK · 10.1万实测 · ER 2.03%",
+        title: "欧美修身坑条连衣裙 · 镜前试穿种草",
+        meta: "点赞 1,329 · 收藏 424 · 转发 302",
+        src: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4",
+        poster: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg",
+        xray: [["0–3s", "欧美原生审美博主自信开场，互动率高达 2.03%。"], ["3–8s", "肩带织带与收腰剪裁清晰锁帧不走形。"], ["8–12s", "自然走动与转身展示真实上身弹力。"], ["12–15s", "高收藏高转发结构直接带动同款转化。"]]
+      },
+      {
+        tag: "+US · 4.5万实测 · 痛点反转",
+        title: "翻包杂乱焦虑 · 15 秒零钱收纳反转",
+        meta: "点赞 84 · 收藏 17 · 痛点直击模型",
+        src: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.mp4",
+        poster: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.webp",
+        xray: [["0–3s", "双手翻找散落杂物的经典焦虑开场。"], ["3–8s", "快速切入收纳卡包，隔层井然有序。"], ["8–12s", "收纳前后直观对比，省时省心。"], ["12–15s", "高复购实用小单品收口降低门槛。"]]
+      },
+      {
+        tag: "+STORY · 广电编导壁垒",
+        title: "45–60s 海外剧情带货与礼赠质感实测",
+        meta: "前广东广电编导直控 · 真人微短剧 / 皮克斯 3D / 反转情景剧",
+        src: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.mp4",
+        poster: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.jpg",
+        xray: [["0–3s", "高情绪冲突或礼赠悬念切入，突破普通带货疲劳。"], ["3–25s", "自然故事推进，将核心卖点融入人物反转节点。"], ["25–45s", "广电级近景微距锁帧材质与功能优势。"], ["45–60s", "情绪落点引爆评论区问链接，适配高客单与难拍品。"]]
+      }
+    ];
+
+    const CITIES = [
+      { name: "Shenzhen HQ", tz: "Asia/Shanghai", l1: "深圳市流域云图科技有限公司", l2: "商务直连：17666555167" },
+      { name: "New York", tz: "America/New_York", l1: "North America · TikTok Shop", l2: "美区达人种草与投流矩阵" },
+      { name: "Mexico City", tz: "America/Mexico_City", l1: "LATAM · Spanish Native", l2: "墨西哥与拉美西语本地化" },
+      { name: "London", tz: "Europe/London", l1: "Europe · EN / DE / FR", l2: "欧美高客单品牌与剧情广告" },
+      { name: "Manila", tz: "Asia/Manila", l1: "Southeast Asia · Verified", l2: "单季 680 万 PHP 归因实测" },
+      { name: "Kuala Lumpur", tz: "Asia/Kuala_Lumpur", l1: "MY / SG · Multilingual", l2: "马来多语种本地化交付" }
+    ];
+
+    const APHORISMS = [
+      "把卖点，拍成买点。",
+      "让好产品，说当地话。",
+      "58,936 条出海实战，人工把关每一帧。",
+      "点击免费试读半份《出海短视频调研报告》→"
+    ];
+
+    /* ==================== TOAST ==================== */
+    const toastEl = document.getElementById("toast");
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove("show"), 2000);
+    }
+
+    /* ==================== CURTAIN-REVEAL FOOTER HEIGHT SYNC ==================== */
+    const footerEl = document.getElementById("siteFooter");
+    function syncFooterMargin() {
+      if (window.innerWidth > 820) {
+        document.documentElement.style.setProperty("--footer-h", footerEl.offsetHeight + "px");
+      } else {
+        document.documentElement.style.setProperty("--footer-h", "0px");
+      }
+    }
+    syncFooterMargin();
+    window.addEventListener("resize", syncFooterMargin);
+    if (window.ResizeObserver) new ResizeObserver(syncFooterMargin).observe(footerEl);
+
+    /* ==================== SMART SCROLL HEADER & MENU OVERLAY ==================== */
+    const header = document.getElementById("siteHeader");
+    const overlay = document.getElementById("navOverlay");
+    let lastY = window.scrollY;
+
+    window.addEventListener("scroll", () => {
+      const y = window.scrollY;
+      const pastHero = y > window.innerHeight * 0.88;
+      header.classList.toggle("is-dark", pastHero);
+      if (!header.classList.contains("menu-open")) {
+        if (y > 160 && y > lastY + 8) header.classList.add("is-hidden");
+        else if (y < lastY - 6 || y < 120) header.classList.remove("is-hidden");
+      }
+      lastY = y;
+
+      // Subtle slow parallax scale on 5-founder banner
+      const teamImg = document.getElementById("teamParallaxImg");
+      if (teamImg) {
+        const r = teamImg.getBoundingClientRect();
+        const prog = Math.max(0, Math.min(1, (window.innerHeight - r.top) / (window.innerHeight + r.height)));
+        teamImg.style.transform = `scale(${1.07 - prog * 0.07})`;
+      }
+    }, { passive: true });
+
+    function toggleMenu(force) {
+      const open = force !== undefined ? force : !overlay.classList.contains("open");
+      overlay.classList.toggle("open", open);
+      header.classList.toggle("menu-open", open);
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    document.getElementById("burgerBtn").addEventListener("click", () => toggleMenu());
+    document.querySelectorAll(".nav-close-link").forEach(a => a.addEventListener("click", () => toggleMenu(false)));
+    document.getElementById("menuServicesBtn").addEventListener("click", () => { toggleMenu(false); openModal("servicesModal"); });
+    document.getElementById("menuBooksBtn").addEventListener("click", () => { toggleMenu(false); openModal("booksModal"); });
+    document.getElementById("headerContactBtn").addEventListener("click", () => openModal("contactModal"));
+    document.getElementById("headerReportBtn").addEventListener("click", () => window.open("./plg-research-sample.html", "_blank", "noopener"));
+    document.getElementById("openServicesFromManifesto").addEventListener("click", () => openModal("servicesModal"));
+
+    /* ==================== HERO 100VH SLIDER + 56PX PEEK STRIP ==================== */
+    let activeSlide = 0;
+    const slides = [...document.querySelectorAll(".hero-slide")];
+    const heroTag = document.getElementById("heroTag");
+    const heroTitle = document.getElementById("heroTitle");
+    const heroRule = document.getElementById("heroRule");
+    const heroSoundBtn = document.getElementById("heroSoundBtn");
+    const peekVid = document.getElementById("peekVid");
+
+    function setHeroSlide(idx) {
+      const prevVid = slides[activeSlide].querySelector("video");
+      prevVid.muted = true;
+      prevVid.pause();
+
+      activeSlide = idx % slides.length;
+      slides.forEach((s, i) => s.classList.toggle("active", i === activeSlide));
+      const curVid = slides[activeSlide].querySelector("video");
+      curVid.muted = true;
+      curVid.currentTime = 0;
+      curVid.play().catch(() => {});
+
+      const meta = HERO_SLIDES[activeSlide];
+      heroTag.textContent = meta.tag;
+      heroTitle.textContent = meta.title;
+      heroRule.style.animation = "none";
+      void heroRule.offsetWidth;
+      heroRule.style.animation = "";
+      heroSoundBtn.classList.remove("is-on");
+      heroSoundBtn.textContent = `开启原声 · ${meta.dur}`;
+
+      // Update 56px peek strip to next slide's live video
+      const nextSlideEl = slides[(activeSlide + 1) % slides.length].querySelector("video");
+      peekVid.poster = nextSlideEl.poster;
+      peekVid.src = nextSlideEl.src;
+      peekVid.play().catch(() => {});
+    }
+
+    document.getElementById("heroPeek").addEventListener("click", () => setHeroSlide(activeSlide + 1));
+
+    heroSoundBtn.addEventListener("click", () => {
+      const curVid = slides[activeSlide].querySelector("video");
+      if (curVid.muted) {
+        curVid.muted = false;
+        if (activeSlide === 0 && curVid.currentTime > 3) { try { curVid.currentTime = 0; } catch {} }
+        curVid.play().catch(() => {});
+        heroSoundBtn.classList.add("is-on");
+        heroSoundBtn.textContent = "关闭原声";
+      } else {
+        curVid.muted = true;
+        heroSoundBtn.classList.remove("is-on");
+        heroSoundBtn.textContent = `开启原声 · ${HERO_SLIDES[activeSlide].dur}`;
+      }
+    });
+
+    /* ==================== ROW 4 LIVING LOOP (00:07 – 00:14.8 One Dress 3 Countries) ==================== */
+    const dressVid = document.getElementById("dressLoopVid");
+    if (dressVid) {
+      dressVid.addEventListener("loadedmetadata", () => {
+        try { dressVid.currentTime = 7.0; } catch {}
+      });
+      dressVid.addEventListener("timeupdate", () => {
+        if (dressVid.currentTime < 6.8 || dressVid.currentTime >= 14.7) {
+          dressVid.currentTime = 7.0;
+        }
+      });
+    }
+
+    /* ==================== INTERSECTION OBSERVER: REVEALS, AMBIENT VIDEOS & COUNT-UP ==================== */
+    const revealIO = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          en.target.querySelectorAll("[data-count]").forEach(animateCount);
+          revealIO.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.14 });
+    document.querySelectorAll(".reveal, .reveal-left").forEach(el => revealIO.observe(el));
+
+    function animateCount(el) {
+      if (el.dataset.done) return;
+      el.dataset.done = "1";
+      const target = Number(el.dataset.count);
+      const start = performance.now();
+      const dur = 1200;
+      function tick(now) {
+        const p = Math.min(1, (now - start) / dur);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.floor(target * eased).toLocaleString("en-US");
+        if (p < 1) requestAnimationFrame(tick);
+        else el.textContent = target.toLocaleString("en-US");
+      }
+      requestAnimationFrame(tick);
+    }
+
+    const vidIO = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        const v = en.target;
+        if (en.isIntersecting) {
+          if (v.id === "dressLoopVid" && v.currentTime < 6.8) { try { v.currentTime = 7.0; } catch {} }
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      });
+    }, { threshold: 0.15 });
+    document.querySelectorAll(".ambient-vid, #dressLoopVid").forEach(v => vidIO.observe(v));
+
+    /* ==================== FRAMELESS QUALITY COMPARE SLIDER ==================== */
+    const cStage = document.getElementById("compareStage");
+    const cClip = document.getElementById("compareClip");
+    const cLine = document.getElementById("compareLine");
+    const cHandle = document.getElementById("compareHandle");
+    let cDrag = false;
+    function setCompare(pct) {
+      const p = Math.max(5, Math.min(95, pct));
+      cClip.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      cLine.style.left = `${p}%`;
+      cHandle.style.left = `${p}%`;
+    }
+    cStage.addEventListener("pointerdown", e => { cDrag = true; cStage.setPointerCapture(e.pointerId); setCompare(((e.clientX - cStage.getBoundingClientRect().left) / cStage.offsetWidth) * 100); });
+    cStage.addEventListener("pointermove", e => { if (cDrag) setCompare(((e.clientX - cStage.getBoundingClientRect().left) / cStage.offsetWidth) * 100); });
+    cStage.addEventListener("pointerup", () => { cDrag = false; });
+
+    /* ==================== TYPEWRITER HEM (.wiedensim) ==================== */
+    const twEl = document.getElementById("typewriterTarget");
+    let twIdx = 0, twChar = 0, twDel = false;
+    function runTypewriter() {
+      const str = APHORISMS[twIdx];
+      if (!twDel) {
+        twChar++;
+        twEl.textContent = str.slice(0, twChar);
+        if (twChar >= str.length) { twDel = true; setTimeout(runTypewriter, 2200); return; }
+        setTimeout(runTypewriter, 75);
+      } else {
+        twChar--;
+        twEl.textContent = str.slice(0, twChar);
+        if (twChar <= 0) { twDel = false; twIdx = (twIdx + 1) % APHORISMS.length; setTimeout(runTypewriter, 320); return; }
+        setTimeout(runTypewriter, 38);
+      }
+    }
+    runTypewriter();
+
+    /* ==================== 6 LIVE GLOBAL ANALOG CLOCKS (Day=White / Night=Black) ==================== */
+    function renderClocks(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = CITIES.map((c, i) => `
+        <div class="city-item">
+          <svg class="clock-svg" data-tz="${c.tz}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="clk-face" cx="16" cy="16" r="14.5" stroke="#212529" stroke-width="1.2" fill="#FFFFFF" />
+            <line class="clk-h" x1="16" y1="16" x2="16" y2="8.5" stroke="#212529" stroke-width="1.5" stroke-linecap="round" />
+            <line class="clk-m" x1="16" y1="16" x2="16" y2="5.5" stroke="#212529" stroke-width="1.1" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="city-name">${c.name}</div>
+            <div class="city-meta">
+              <div>${c.l1}</div>
+              <div><strong>${c.l2}</strong></div>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+    renderClocks("footerClocks");
+    renderClocks("overlayClocks");
+
+    function updateAllClocks() {
+      const now = new Date();
+      document.querySelectorAll(".clock-svg").forEach(svg => {
+        const tz = svg.dataset.tz;
+        const parts = new Intl.DateTimeFormat("en-GB", { timeZone: tz, hour: "2-digit", minute: "2-digit", hour12: false }).formatToParts(now);
+        const h = Number(parts.find(p => p.type === "hour")?.value || 12);
+        const m = Number(parts.find(p => p.type === "minute")?.value || 0);
+        const isNight = h < 6 || h >= 18;
+        const hDeg = ((h % 12) + m / 60) * 30;
+        const mDeg = m * 6;
+        const face = svg.querySelector(".clk-face");
+        const hHand = svg.querySelector(".clk-h");
+        const mHand = svg.querySelector(".clk-m");
+        face.setAttribute("fill", isNight ? "#000000" : "#FFFFFF");
+        face.setAttribute("stroke", isNight ? "#000000" : "#212529");
+        const handColor = isNight ? "#FFFFFF" : "#212529";
+        hHand.setAttribute("stroke", handColor);
+        mHand.setAttribute("stroke", handColor);
+        hHand.setAttribute("transform", `rotate(${hDeg} 16 16)`);
+        mHand.setAttribute("transform", `rotate(${mDeg} 16 16)`);
+      });
+    }
+    updateAllClocks();
+    setInterval(updateAllClocks, 15000);
+
+    /* ==================== MODALS ==================== */
+    function openModal(id) {
+      document.getElementById(id).classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+    window.openModal = openModal;
+
+    function closeAllModals() {
+      document.querySelectorAll(".modal-curtain").forEach(m => m.classList.remove("open"));
+      const vp = document.getElementById("vmPlayer");
+      if (vp) vp.pause();
+      document.body.style.overflow = "";
+    }
+    window.closeAllModals = closeAllModals;
+    document.querySelectorAll(".modal-curtain").forEach(m => m.addEventListener("click", e => { if (e.target === m) closeAllModals(); }));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeAllModals(); toggleMenu(false); } });
+
+    function openReel(idx) {
+      const r = REELS[idx];
+      document.getElementById("vmTag").textContent = r.tag;
+      document.getElementById("vmTitle").textContent = r.title;
+      document.getElementById("vmMeta").textContent = r.meta;
+      document.getElementById("vmXray").innerHTML = r.xray.map(([t, d]) => `<div class="xray-item"><span>${t}</span><span>${d}</span></div>`).join("");
+      const vp = document.getElementById("vmPlayer");
+      vp.src = r.src;
+      vp.poster = r.poster;
+      vp.muted = false;
+      openModal("videoModal");
+      vp.play().catch(() => {});
+    }
+    window.openReel = openReel;
+
+    function playSegmentModal(sec) {
+      document.getElementById("vmTag").textContent = "+MX · +US · +MY · 同一条黑裙，三种心动";
+      document.getElementById("vmTitle").textContent = "把卖点翻译成当地人的买点";
+      document.getElementById("vmMeta").textContent = "墨西哥 ¿Y la espalda? · 美国 Skip the heels. · 马来西亚 Satu gaun, dua gaya.";
+      document.getElementById("vmXray").innerHTML = [
+        ["墨西哥", "转身，才是亮点 — 切中拉美审美的露背性感视觉。"],
+        ["美国", "长裙配球鞋，刚好 — 切中欧美日常松弛感穿搭痛点。"],
+        ["马来西亚", "单穿、叠穿，随你 — 切中东南亚一衣两穿实用场景。"]
+      ].map(([t, d]) => `<div class="xray-item"><span>${t}</span><span>${d}</span></div>`).join("");
+      const vp = document.getElementById("vmPlayer");
+      vp.src = "./assets/hero-showreel-yebi.mp4";
+      vp.poster = "./assets/proof-one-dress-3countries.jpg";
+      vp.muted = false;
+      openModal("videoModal");
+      vp.addEventListener("loadedmetadata", function onMeta() {
+        vp.removeEventListener("loadedmetadata", onMeta);
+        try { vp.currentTime = sec; } catch {}
+        vp.play().catch(() => {});
+      });
+      if (vp.readyState >= 1) { try { vp.currentTime = sec; } catch {} vp.play().catch(() => {}); }
+    }
+    window.playSegmentModal = playSegmentModal;
+
+    document.getElementById("copyWxModalBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("17666555167").catch(() => {});
+      toast("已复制标哥企业微信 / 电话：17666555167");
+    });
+  </script>
+</body>
+</html>
