@@ -1,0 +1,2324 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flowfield 流域科技 — 把卖点，拍成买点</title>
+  <meta name="description" content="流域科技 Flowfield：累计交付 58,936 条出海视频，单季 4,388 万+ 实测播放。由前广电编导、前滴滴/字节产品专家、千万级 GMV 操盘手与 5 本 AI 专著作者直管的海外商业内容团队。" />
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       FLOWFIELD V6 — EDITORIAL STUDIO DESIGN SYSTEM
+       Inspired by Runway / Koto / Linear:
+       - 97% Achromatic (#FFFFFF / #F7F7F5 / #0A0A0A)
+       - 1px Architectural Hairlines, Sharp 4–6px Radii, Zero Card-Soup Shadows
+       - Frameless Video Dominance, Two-Tone Editorial Typography, Zero Emojis
+       ========================================================================== */
+    :root {
+      --white: #FFFFFF;
+      --alabaster: #F7F7F5;
+      --obsidian: #0A0A0A;
+      --obsidian-2: #121212;
+      --ink: #111111;
+      --ink-2: #525252;
+      --muted: #767676;
+      --line: #E6E6E4;
+      --line-strong: #CCCCCC;
+      --line-dark: rgba(255, 255, 255, 0.14);
+      --line-dark-strong: rgba(255, 255, 255, 0.28);
+      --text-on-dark: #F5F5F5;
+      --text-on-dark-muted: rgba(255, 255, 255, 0.56);
+      --accent: #0F6B56;
+      --radius: 6px;
+      --radius-sm: 4px;
+      --wrap: min(1320px, 92vw);
+      --font-sans: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--white); }
+    body {
+      font-family: var(--font-sans);
+      color: var(--ink);
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+    img, video { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; background: none; border: none; color: inherit; cursor: pointer; }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+    .wrap { width: var(--wrap); margin: 0 auto; }
+
+    /* ==================== 64px Sticky Editorial Navigation ==================== */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      height: 64px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      width: var(--wrap);
+      height: 100%;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: -0.02em;
+    }
+    .nav-brand img { height: 22px; width: auto; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+    }
+    .nav-links a {
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: color 0.18s ease;
+    }
+    .nav-links a:hover { color: var(--ink); }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .lang-btn {
+      height: 34px;
+      padding: 0 11px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      transition: border-color 0.18s ease, color 0.18s ease;
+    }
+    .lang-btn:hover { border-color: var(--ink); color: var(--ink); }
+    .btn-primary {
+      height: 36px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-primary:hover { opacity: 0.86; }
+    .btn-primary.lg { height: 46px; padding: 0 22px; font-size: 14px; }
+    .btn-white {
+      height: 46px;
+      padding: 0 22px;
+      border-radius: var(--radius-sm);
+      background: var(--white);
+      color: var(--ink);
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      transition: opacity 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-white:hover { opacity: 0.9; }
+    .btn-ghost-dark {
+      height: 46px;
+      padding: 0 20px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-dark-strong);
+      color: var(--white);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-ghost-dark:hover { background: rgba(255, 255, 255, 0.08); border-color: var(--white); }
+    .btn-line {
+      height: 42px;
+      padding: 0 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--line-strong);
+      color: var(--ink);
+      font-size: 13.5px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: border-color 0.18s ease, background 0.18s ease;
+      white-space: nowrap;
+    }
+    .btn-line:hover { border-color: var(--ink); background: var(--alabaster); }
+    .mobile-trigger {
+      display: none;
+      width: 36px;
+      height: 36px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-drawer {
+      display: none;
+      position: fixed;
+      inset: 64px 0 0 0;
+      z-index: 59;
+      background: var(--white);
+      padding: 28px 6vw;
+      flex-direction: column;
+      gap: 4px;
+      border-top: 1px solid var(--line);
+    }
+    .mobile-drawer.open { display: flex; }
+    .mobile-drawer a {
+      padding: 16px 0;
+      font-size: 20px;
+      font-weight: 500;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ==================== SWISS EDITORIAL MASTHEAD + UNOBSTRUCTED 16:9 CINEMA HERO ==================== */
+    .hero-wrap {
+      padding: clamp(32px, 4.2vw, 52px) 0 0;
+      background: var(--white);
+    }
+    .hero-masthead {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: clamp(24px, 4vw, 56px);
+      align-items: end;
+      margin-bottom: 28px;
+    }
+    .hero-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .hero-h1 {
+      font-size: clamp(34px, 4.3vw, 58px);
+      font-weight: 600;
+      line-height: 1.1;
+      letter-spacing: -0.038em;
+      color: var(--ink);
+    }
+    .hero-h1 .dim {
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 4px;
+    }
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--ink-2);
+      line-height: 1.68;
+    }
+    .hero-cta-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .hero-cinema {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 740px;
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .hero-cinema video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      cursor: pointer;
+    }
+    .hero-hud-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 3;
+      padding: 28px 20px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.72) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      pointer-events: none;
+    }
+    .hero-hud-left {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      letter-spacing: 0.04em;
+    }
+    .film-hud {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: auto;
+    }
+    .hud-btn {
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(10, 10, 10, 0.65);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: background 0.18s ease, border-color 0.18s ease;
+    }
+    .hud-btn:hover { background: rgba(255, 255, 255, 0.18); border-color: var(--white); }
+    .hud-btn.active { background: var(--white); color: var(--ink); border-color: var(--white); }
+    .hud-time {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.78);
+      padding-right: 4px;
+    }
+
+    /* Hairline Chapter Scrubber directly below cinema frame */
+    .film-chapters-bar {
+      position: relative;
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .film-scrubber-line {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      background: var(--ink);
+      transition: width 0.12s linear;
+    }
+    .chapters-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+    .chapter-btn {
+      padding: 14px 12px;
+      text-align: left;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      transition: background 0.16s ease;
+    }
+    .chapter-btn:last-child { border-right: none; }
+    .chapter-btn:hover { background: var(--alabaster); }
+    .chapter-btn.active { background: var(--alabaster); }
+    .chapter-ts {
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .chapter-btn.active .chapter-ts { color: var(--ink); font-weight: 600; }
+    .chapter-name {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .chapter-btn.active .chapter-name { color: var(--ink); font-weight: 600; }
+
+    /* Swiss 4-Column Hairline Metrics Strip (Runway Partner Strip Rhythm) */
+    .metrics-strip {
+      border-bottom: 1px solid var(--line);
+      background: var(--white);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .metric-cell {
+      padding: 36px 28px 36px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 28px;
+    }
+    .metric-cell:first-child { padding-left: 0; }
+    .metric-cell:last-child { border-right: none; padding-right: 0; }
+    .metric-num {
+      font-size: clamp(28px, 3vw, 40px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+    .metric-label {
+      margin-top: 8px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+    .metric-note {
+      margin-top: 3px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    /* ==================== EDITORIAL SECTION ARCHITECTURE ==================== */
+    .section {
+      padding: clamp(72px, 8.5vw, 124px) 0;
+      background: var(--white);
+      border-bottom: 1px solid var(--line);
+    }
+    .section-alabaster { background: var(--alabaster); }
+    .section-header {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+      margin-bottom: 52px;
+    }
+    .sec-index {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+    .sec-h2 {
+      font-size: clamp(28px, 3.4vw, 46px);
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.12;
+      color: var(--ink);
+      max-width: 780px;
+    }
+    .sec-h2 .dim { color: var(--muted); font-weight: 400; }
+    .sec-lead {
+      margin-top: 14px;
+      font-size: 15px;
+      color: var(--ink-2);
+      max-width: 620px;
+      line-height: 1.65;
+    }
+
+    /* Minimal Underline Tabs (Zero Pill Clutter) */
+    .underline-tabs {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 36px;
+    }
+    .u-tab {
+      padding: 12px 0 14px;
+      font-size: 14.5px;
+      font-weight: 500;
+      color: var(--muted);
+      position: relative;
+      transition: color 0.18s ease;
+    }
+    .u-tab:hover { color: var(--ink); }
+    .u-tab.active { color: var(--ink); font-weight: 600; }
+    .u-tab.active::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -1px;
+      height: 2px;
+      background: var(--ink);
+    }
+    .sub-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .sub-filter {
+      font-size: 13px;
+      color: var(--muted);
+      padding-bottom: 2px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .sub-filter:hover { color: var(--ink); }
+    .sub-filter.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+
+    /* Frameless Asymmetric Proof Spotlight (Runway / Koto Naked Media) */
+    .proof-editorial-grid {
+      display: grid;
+      grid-template-columns: 1.12fr 1fr;
+      gap: 36px;
+      padding-bottom: 64px;
+      margin-bottom: 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .proof-piece-media {
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .proof-piece-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .proof-piece:hover .proof-piece-media img { transform: scale(1.025); }
+    .proof-piece-meta {
+      margin-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+    }
+    .proof-piece-title {
+      margin-top: 10px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      line-height: 1.35;
+      color: var(--ink);
+    }
+    .proof-piece-desc {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .text-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink);
+      border-bottom: 1px solid var(--line-strong);
+      padding-bottom: 2px;
+      transition: border-color 0.16s ease;
+    }
+    .text-link:hover { border-color: var(--ink); }
+
+    /* Naked 3-Column 9:16 Video Grid (Zero Card Containers, Zero Badge Spam) */
+    .reel-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px 24px;
+    }
+    .reel-item {
+      cursor: pointer;
+    }
+    .reel-frame {
+      position: relative;
+      aspect-ratio: 9 / 13.5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: #141414;
+    }
+    .reel-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reel-item:hover .reel-frame video { transform: scale(1.03); }
+    .reel-play-corner {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.2s ease;
+    }
+    .reel-item:hover .reel-play-corner { transform: scale(1.08); }
+    .reel-meta-row {
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .reel-stat {
+      color: var(--ink);
+      font-weight: 600;
+    }
+    .reel-title {
+      margin-top: 5px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.4;
+    }
+
+    /* Story Commerce Editorial Rows (Zero Fake Boxes — Pure Hairline Index) */
+    .drama-intro-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 40px;
+      padding: 28px 0 36px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 8px;
+      align-items: end;
+    }
+    .drama-list {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+    }
+    .drama-cell {
+      padding: 28px 24px 28px 0;
+      border-bottom: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .drama-cell:nth-child(3n+1) { padding-left: 0; }
+    .drama-cell:nth-child(3n) { border-right: none; padding-right: 0; }
+    .drama-kicker {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .drama-title {
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .drama-desc {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.6;
+    }
+    .drama-foot {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Frameless 16:9 Quality Comparison Slider */
+    .compare-block {
+      margin-top: 84px;
+      padding-top: 72px;
+      border-top: 1px solid var(--line);
+    }
+    .compare-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+    .compare-controls {
+      display: flex;
+      gap: 16px;
+    }
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--obsidian);
+      user-select: none;
+      touch-action: pan-y;
+      cursor: ew-resize;
+    }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-before-clip {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 50% 0 0);
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 50%;
+      width: 1px;
+      background: rgba(255, 255, 255, 0.9);
+      pointer-events: none;
+      z-index: 4;
+    }
+    .compare-knob {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .compare-corner-tag {
+      position: absolute;
+      top: 18px;
+      z-index: 3;
+      padding: 6px 12px;
+      background: rgba(10, 10, 10, 0.72);
+      backdrop-filter: blur(8px);
+      color: var(--white);
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      pointer-events: none;
+    }
+    .compare-corner-tag.left { left: 18px; }
+    .compare-corner-tag.right { right: 18px; }
+    .compare-notes-grid {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+    }
+    .compare-note {
+      padding: 20px 24px 0 0;
+      border-right: 1px solid var(--line);
+      padding-left: 24px;
+    }
+    .compare-note:first-child { padding-left: 0; }
+    .compare-note:last-child { border-right: none; padding-right: 0; }
+    .compare-note-h { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .compare-note-p { margin-top: 6px; font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+    /* ==================== RUNWAY ATMOSPHERIC DARK SECTION (Services & 3 Models) ==================== */
+    .dark-editorial {
+      position: relative;
+      background: var(--obsidian);
+      color: var(--text-on-dark);
+      padding: clamp(84px, 9.5vw, 136px) 0;
+      overflow: hidden;
+    }
+    .dark-editorial::before {
+      content: "";
+      position: absolute;
+      inset: -15% -10%;
+      background:
+        radial-gradient(ellipse 46% 52% at 22% 45%, rgba(28, 72, 58, 0.34), transparent 70%),
+        radial-gradient(ellipse 40% 45% at 82% 28%, rgba(64, 58, 42, 0.22), transparent 68%);
+      filter: blur(48px);
+      pointer-events: none;
+    }
+    .dark-editorial .wrap { position: relative; z-index: 1; }
+    .runway-split {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: start;
+    }
+    .dark-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+      margin-bottom: 20px;
+    }
+    .manifesto-h2 {
+      font-size: clamp(28px, 3.1vw, 42px);
+      font-weight: 500;
+      line-height: 1.24;
+      letter-spacing: -0.025em;
+      color: var(--white);
+    }
+    .manifesto-h2 .dim { color: rgba(255, 255, 255, 0.44); }
+    .sector-pills-minimal {
+      margin-top: 32px;
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--line-dark);
+      padding-top: 20px;
+      font-size: 13px;
+      color: var(--text-on-dark-muted);
+    }
+    .sector-pills-minimal span { color: rgba(255, 255, 255, 0.84); }
+    .runway-rows {
+      border-top: 1px solid var(--line-dark-strong);
+    }
+    .runway-row {
+      padding: 28px 0;
+      border-bottom: 1px solid var(--line-dark-strong);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 16px;
+      align-items: start;
+      transition: opacity 0.18s ease;
+    }
+    .runway-row-title {
+      font-size: 20px;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: var(--white);
+    }
+    .runway-row-desc {
+      margin-top: 8px;
+      font-size: 14px;
+      color: var(--text-on-dark-muted);
+      line-height: 1.65;
+      max-width: 480px;
+    }
+    .runway-row-tags {
+      margin-top: 12px;
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.42);
+    }
+    .runway-arrow {
+      color: rgba(255, 255, 255, 0.72);
+      padding-top: 4px;
+    }
+    .offline-wall-strip {
+      margin-top: 64px;
+      padding-top: 48px;
+      border-top: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .offline-wall-img {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+    }
+    .offline-wall-img img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* ==================== LINEAR-STYLE 1PX HAIRLINE PROCESS GRID ==================== */
+    .linear-grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .linear-cell {
+      padding: 36px 26px;
+      border-right: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .linear-cell:first-child { padding-left: 0; }
+    .linear-cell:last-child { border-right: none; padding-right: 0; }
+    .linear-step-num {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .linear-step-h {
+      font-size: 19px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+    .linear-step-p {
+      font-size: 13.5px;
+      color: var(--ink-2);
+      line-height: 1.65;
+    }
+    .linear-step-foot {
+      margin-top: auto;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hub-architecture-row {
+      margin-top: 56px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    .hub-visual {
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      aspect-ratio: 16 / 9;
+      background: var(--obsidian);
+    }
+    .hub-visual img { width: 100%; height: 100%; object-fit: cover; }
+    .hub-layers {
+      border-top: 1px solid var(--line);
+    }
+    .hub-layer {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: 76px 1fr;
+      gap: 16px;
+      align-items: baseline;
+    }
+    .hub-layer-tag { font-size: 11.5px; color: var(--muted); }
+    .hub-layer-h { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .hub-layer-p { font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+
+    /* ==================== TEAM BANNER, 5 FOUNDERS & 5 BOOKS GALLERY ==================== */
+    .team-banner-frame {
+      width: 100%;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--obsidian);
+    }
+    .team-banner-frame img {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .caps-hairline-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 56px;
+    }
+    .cap-col {
+      padding: 20px 18px 20px 0;
+      border-right: 1px solid var(--line);
+      padding-left: 18px;
+    }
+    .cap-col:first-child { padding-left: 0; }
+    .cap-col:last-child { border-right: none; padding-right: 0; }
+    .cap-col-h { font-size: 14px; font-weight: 600; color: var(--ink); }
+    .cap-col-p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+
+    /* Frameless 5-Column Founder Portraits */
+    .founders-5 {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .founder-col {
+      display: flex;
+      flex-direction: column;
+      group: founder;
+    }
+    .founder-photo {
+      aspect-ratio: 4 / 5;
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      background: var(--alabaster);
+    }
+    .founder-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .founder-col:hover .founder-photo img { transform: scale(1.03); }
+    .founder-head {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .founder-name { font-size: 16px; font-weight: 600; color: var(--ink); }
+    .founder-card-go { font-size: 12px; color: var(--muted); transition: color 0.16s ease; }
+    .founder-col:hover .founder-card-go { color: var(--ink); }
+    .founder-role { margin-top: 3px; font-size: 12.5px; color: var(--ink-2); font-weight: 500; }
+    .founder-bio { margin-top: 8px; font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+
+    /* 5 Real Published Books Gallery */
+    .books-editorial {
+      margin-top: 84px;
+      padding-top: 72px;
+      border-top: 1px solid var(--line);
+    }
+    .books-row-5 {
+      margin-top: 36px;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .book-item {
+      display: flex;
+      flex-direction: column;
+    }
+    .book-pedestal {
+      aspect-ratio: 4 / 5;
+      background: var(--alabaster);
+      border-radius: var(--radius-sm);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+    }
+    .book-pedestal img {
+      max-height: 100%;
+      width: auto;
+      object-fit: contain;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.14);
+      transition: transform 0.35s ease;
+    }
+    .book-item:hover .book-pedestal img { transform: translateY(-4px); }
+    .book-pub { margin-top: 14px; font-size: 11.5px; color: var(--muted); }
+    .book-name { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.4; }
+    .book-jd {
+      margin-top: 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-2);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      border-bottom: 1px solid var(--line-strong);
+      align-self: flex-start;
+      padding-bottom: 1px;
+    }
+    .book-jd:hover { color: var(--ink); border-color: var(--ink); }
+
+    /* ==================== PLG HALF-REPORT & DIRECT CONTACT SPLIT ==================== */
+    .plg-split {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 64px;
+      align-items: start;
+    }
+    .plg-checklist {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    .plg-col {
+      padding: 22px 24px 22px 0;
+    }
+    .plg-col:last-child {
+      padding-left: 24px;
+      padding-right: 0;
+      border-left: 1px solid var(--line);
+    }
+    .plg-col-h {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      margin-bottom: 10px;
+    }
+    .plg-col ul { list-style: none; display: grid; gap: 6px; font-size: 13.5px; color: var(--ink-2); }
+    .cat-line {
+      margin-top: 28px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cat-tab {
+      height: 34px;
+      padding: 0 13px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      color: var(--ink-2);
+      transition: all 0.16s ease;
+    }
+    .cat-tab:hover { border-color: var(--ink); color: var(--ink); }
+    .cat-tab.active { background: var(--ink); border-color: var(--ink); color: var(--white); }
+    .plg-form {
+      margin-top: 16px;
+      display: flex;
+      gap: 10px;
+    }
+    .plg-input {
+      flex: 1;
+      height: 46px;
+      padding: 0 14px;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--ink);
+      background: var(--white);
+      outline: none;
+    }
+    .plg-input:focus { border-color: var(--ink); }
+
+    /* Minimal Biao Ge Direct Contact Column */
+    .contact-panel {
+      padding-left: 48px;
+      border-left: 1px solid var(--line);
+    }
+    .contact-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .contact-head img {
+      width: 52px;
+      height: 52px;
+      border-radius: var(--radius-sm);
+      object-fit: cover;
+      object-position: top center;
+    }
+    .contact-qr {
+      margin-top: 22px;
+      width: 176px;
+      height: 176px;
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--white);
+    }
+    .contact-qr img { width: 100%; height: 100%; object-fit: contain; }
+    .contact-phone-line {
+      margin-top: 14px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .contact-actions {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    /* ==================== MINIMAL FOOTER ==================== */
+    .footer {
+      padding: 40px 0 48px;
+      background: var(--white);
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .footer-links {
+      display: flex;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .footer-links a:hover { color: var(--ink); }
+
+    /* ==================== LIGHTBOX MODAL ==================== */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 10, 10, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      width: min(880px, 100%);
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--obsidian);
+      color: var(--white);
+      border: 1px solid var(--line-dark-strong);
+      border-radius: var(--radius);
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+    }
+    .modal-video-col {
+      background: #000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-video-col video { width: 100%; max-height: 78vh; object-fit: contain; }
+    .modal-info-col {
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .modal-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .modal-close {
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--line-dark-strong);
+      border-radius: var(--radius-sm);
+      color: var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .xray-list {
+      border-top: 1px solid var(--line-dark);
+    }
+    .xray-row {
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line-dark);
+      display: grid;
+      grid-template-columns: 56px 1fr;
+      gap: 12px;
+      font-size: 13px;
+    }
+    .xray-row .t { color: rgba(255, 255, 255, 0.48); }
+    .xray-row .d { color: rgba(255, 255, 255, 0.86); line-height: 1.55; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 28px;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ==================== RESPONSIVE (TABLET & IPHONE 430px) ==================== */
+    @media (max-width: 1080px) {
+      .metrics-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .metric-cell { padding: 24px 16px; border-bottom: 1px solid var(--line); }
+      .metric-cell:nth-child(2n+1) { padding-left: 0; }
+      .metric-cell:nth-child(2n) { border-right: none; padding-right: 0; }
+      .chapters-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .chapter-btn { border-bottom: 1px solid var(--line); }
+      .proof-editorial-grid,
+      .runway-split,
+      .offline-wall-strip,
+      .hub-architecture-row,
+      .plg-split,
+      .drama-intro-row { grid-template-columns: 1fr; }
+      .contact-panel { padding-left: 0; border-left: none; padding-top: 36px; border-top: 1px solid var(--line); }
+      .linear-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .linear-cell:nth-child(2n) { border-right: none; }
+      .linear-cell { border-bottom: 1px solid var(--line); }
+      .founders-5,
+      .books-row-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .caps-hairline-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 760px) {
+      .nav-links, .nav-desktop-cta { display: none; }
+      .mobile-trigger { display: inline-flex; }
+      .hero-masthead { grid-template-columns: 1fr; gap: 16px; margin-bottom: 20px; }
+      .hero-h1 { font-size: 30px; }
+      .hero-sub { font-size: 13.5px; }
+      .hero-hud-left { display: none; }
+      .hero-hud-bar { justify-content: flex-end; padding: 18px 12px 10px; }
+      .chapters-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .section-header { grid-template-columns: 1fr; gap: 16px; margin-bottom: 32px; }
+      .reel-grid,
+      .drama-list,
+      .compare-notes-grid,
+      .linear-grid-4,
+      .plg-checklist,
+      .founders-5,
+      .books-row-5,
+      .modal-card { grid-template-columns: 1fr; }
+      .drama-cell,
+      .compare-note,
+      .linear-cell,
+      .cap-col,
+      .plg-col:last-child {
+        padding-left: 0;
+        padding-right: 0;
+        border-right: none;
+        border-left: none;
+      }
+      .plg-col:last-child { border-top: 1px solid var(--line); }
+      .plg-form { flex-direction: column; }
+      .founders-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .books-row-5 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .caps-hairline-5 { grid-template-columns: 1fr; }
+      .cap-col { border-bottom: 1px solid var(--line); padding: 14px 0; }
+      .modal-video-col video { max-height: 44vh; }
+    }
+  </style>
+</head>
+<body>
+  <!-- ==================== STICKY 64PX NAV ==================== -->
+  <header class="nav">
+    <div class="nav-inner">
+      <a class="nav-brand" href="#top" aria-label="Flowfield 流域科技">
+        <img src="./assets/web-logo.png" alt="Flowfield 流域科技" />
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#work" data-i18n="navWork">作品与战绩</a>
+        <a href="#services" data-i18n="navServices">合作模式</a>
+        <a href="#process" data-i18n="navProcess">交付流程</a>
+        <a href="#team" data-i18n="navTeam">主创与专著</a>
+      </nav>
+      <div class="nav-right">
+        <button class="lang-btn" id="langBtn" type="button">EN</button>
+        <a class="btn-primary nav-desktop-cta" href="#report" data-i18n="navCta">获取调研报告</a>
+        <button class="mobile-trigger" id="mobileMenuBtn" type="button" aria-label="菜单">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4.5h12M2 8h12M2 11.5h12"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#work" data-i18n="navWork">作品与战绩 <span>→</span></a>
+    <a href="#services" data-i18n="navServices">合作模式 <span>→</span></a>
+    <a href="#process" data-i18n="navProcess">交付流程 <span>→</span></a>
+    <a href="#team" data-i18n="navTeam">主创与专著 <span>→</span></a>
+    <a href="./v6-cards-hub.html" data-i18n="navCards">5 位主创电子名片 <span>↗</span></a>
+    <a href="#report" data-i18n="navCta">获取半份产品调研 <span>→</span></a>
+  </div>
+
+  <!-- ==================== HERO: SWISS EDITORIAL MASTHEAD + UNOBSTRUCTED 16:9 SHOWREEL ==================== -->
+  <section class="hero-wrap" id="top">
+    <div class="wrap">
+      <div class="hero-masthead">
+        <div>
+          <div class="hero-kicker mono" data-i18n="heroKicker">FLOWFIELD GLOBAL · OVERSEAS COMMERCIAL CONTENT STUDIO</div>
+          <h1 class="hero-h1" id="heroH1">
+            把卖点，拍成买点。<br /><span class="dim">让好产品，说当地话。</span>
+          </h1>
+        </div>
+        <div class="hero-right-col">
+          <p class="hero-sub" data-i18n="heroSub">
+            累计交付 58,936 条出海视频，单季实测 4,388 万+ 播放。由前广电编导、前滴滴/字节产品专家、千万级 GMV 操盘手与 5 本 AI 专著作者直管——人工把关审美，数据验证转化。
+          </p>
+          <div class="hero-cta-group">
+            <a class="btn-primary lg" href="#report">
+              <span data-i18n="heroCta">免费试读半份出海调研</span>
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg>
+            </a>
+            <a class="btn-line" style="height:46px;" href="#work" data-i18n="heroSecondary">查看实测成片</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-cinema" id="heroCinema">
+        <video
+          id="brandFilm"
+          src="./assets/hero-showreel-yebi.mp4"
+          poster="./assets/hero-showreel-poster.jpg"
+          muted
+          loop
+          playsinline
+          autoplay
+          preload="auto"
+        ></video>
+        <div class="hero-hud-bar">
+          <div class="hero-hud-left mono">OFFICIAL BRAND FILM · 00:59 · FLOWFIELD</div>
+          <div class="film-hud">
+            <span class="hud-time mono" id="filmTime">00:00 / 00:59</span>
+            <button class="hud-btn active" id="soundBtn" type="button">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg>
+              <span id="soundLabel">开启原声</span>
+            </button>
+            <button class="hud-btn" id="playBtn" type="button" aria-label="播放暂停">
+              <span id="playLabel">暂停</span>
+            </button>
+            <button class="hud-btn" id="fsBtn" type="button" aria-label="全屏">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hairline 6-Chapter Scrubber -->
+      <div class="film-chapters-bar">
+        <div class="film-scrubber-line" id="scrubberLine"></div>
+        <div class="chapters-grid" id="chaptersGrid"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SWISS 4-COLUMN METRICS STRIP ==================== -->
+  <section class="metrics-strip" aria-label="核心实测战绩">
+    <div class="wrap">
+      <div class="metrics-grid">
+        <div class="metric-cell">
+          <div class="metric-num mono">43,882,493</div>
+          <div class="metric-label" data-i18n="m1L">单季实测播放量</div>
+          <div class="metric-note" data-i18n="m1N">2026.09.01 – 11.30 真实后台数据</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num mono">58,513</div>
+          <div class="metric-label" data-i18n="m2L">达人归因订单数</div>
+          <div class="metric-note" data-i18n="m2N">累计成交 72,523 件 · GMV 680 万 PHP</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num mono">58,936</div>
+          <div class="metric-label" data-i18n="m3L">累计制作出海视频（条）</div>
+          <div class="metric-note" data-i18n="m3N">支持 500+ 条起订规模化稳定交付</div>
+        </div>
+        <div class="metric-cell">
+          <div class="metric-num mono">05</div>
+          <div class="metric-label" data-i18n="m4L">权威出版社 AI 专著</div>
+          <div class="metric-note" data-i18n="m4N">清华 / 水利水电 / 机械工业 · 京东可验</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 01. WORK & VERIFIED PROOF ==================== -->
+  <section class="section" id="work">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="sec-index mono">01 / WORK &amp; VERIFIED PROOF</div>
+          <h2 class="sec-h2" data-i18n="s1H">作品与实战战绩。<span class="dim">不靠概念包装，只以真实交易与跨国本地化交付说话。</span></h2>
+        </div>
+        <a class="text-link" href="#report" data-i18n="s1Link">预约看同品类脱敏样片 ↗</a>
+      </div>
+
+      <!-- 2-Column Frameless Video-Extracted Proof Spotlight -->
+      <div class="proof-editorial-grid">
+        <article class="proof-piece">
+          <div class="proof-piece-media">
+            <img src="./assets/proof-gmv-dashboard.jpg" alt="2026.09-11 达人归因 GMV 680万 PHP 与 4388万播放后台数据" loading="eager" />
+          </div>
+          <div class="proof-piece-meta">
+            <span class="mono">VERIFIED BACKEND · 2026.09 – 11</span>
+            <button class="text-link" type="button" onclick="seekHero(1.2)" data-i18n="jump01">定位宣传片 00:01 ↗</button>
+          </div>
+          <h3 class="proof-piece-title" data-i18n="p1T">单季 4,388 万播放 · 58,513 单达人归因成交</h3>
+          <p class="proof-piece-desc" data-i18n="p1D">连续三个月完整后台归因曲线，单季达人归因 GMV 达 6,802,045.64 PHP（约合人民币 70.91 万元），成交 72,523 件。所有规模产能均经过真实海外平台交易检验。</p>
+        </article>
+
+        <article class="proof-piece">
+          <div class="proof-piece-media">
+            <img src="./assets/proof-one-dress-3countries.jpg" alt="同一条黑裙三种心动：墨西哥、美国、马来西亚本地化实证" loading="eager" />
+          </div>
+          <div class="proof-piece-meta">
+            <span class="mono">LOCALIZATION · MX / US / MY</span>
+            <button class="text-link" type="button" onclick="seekHero(7)" data-i18n="jump07">定位宣传片 00:07 ↗</button>
+          </div>
+          <h3 class="proof-piece-title" data-i18n="p2T">同一条黑裙，三种心动</h3>
+          <p class="proof-piece-desc" data-i18n="p2D">墨西哥切露背亮点（¿Y la espalda?）、美国切长裙配球鞋松弛感（Skip the heels.）、马来西亚切单穿叠穿两用（Satu gaun, dua gaya.）。不是机翻字幕，而是把卖点翻译成当地人的买点。</p>
+        </article>
+      </div>
+
+      <!-- Minimal Underline Tabs: Creator UGC vs Broadcast Story Commerce -->
+      <div class="underline-tabs" role="tablist">
+        <button class="u-tab active" type="button" data-track="ugc" data-i18n="tabUgc">达人 UGC 种草带货（7 条实测）</button>
+        <button class="u-tab" type="button" data-track="drama" data-i18n="tabDrama">海外剧情 / 短剧带货（广电编导壁垒）</button>
+      </div>
+
+      <!-- Track A: Creator UGC -->
+      <div id="trackUgc">
+        <div class="sub-filter-row" id="ugcFilters">
+          <button class="sub-filter active" type="button" data-filter="all" data-i18n="fAll">全部实测</button>
+          <button class="sub-filter" type="button" data-filter="unboxing" data-i18n="fUnbox">第一视角开箱</button>
+          <button class="sub-filter" type="button" data-filter="pain" data-i18n="fPain">痛点反转</button>
+          <button class="sub-filter" type="button" data-filter="multilang" data-i18n="fMulti">欧美本土种草</button>
+        </div>
+        <div class="reel-grid" id="reelGrid"></div>
+      </div>
+
+      <!-- Track B: Overseas Micro-Drama Commerce -->
+      <div id="trackDrama" style="display:none;">
+        <div class="drama-intro-row">
+          <div>
+            <h3 style="font-size:22px;font-weight:600;letter-spacing:-0.02em;" data-i18n="dramaH">前广东广播电视台编导直控 · 45–60 秒高情绪张力剧情带货</h3>
+            <p class="sec-lead" style="margin-top:10px;" data-i18n="dramaP">当市场陷入低质 15 秒模板内卷时，剧情带货是高客单品牌与冷门难拍品类的破圈护城河。为保护客户商业机密，以下呈现脱敏分镜结构，完整样片支持私信标哥 1 对 1 查看。</p>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <a class="btn-primary lg" href="#report" data-i18n="dramaCta">私信标哥看脱敏成片 ↗</a>
+          </div>
+        </div>
+        <div class="drama-list" id="dramaList"></div>
+      </div>
+
+      <!-- Frameless Before/After Visual Craft Benchmark -->
+      <div class="compare-block" id="compare">
+        <div class="compare-head">
+          <div>
+            <div class="sec-index mono">VISUAL CRAFT BENCHMARK</div>
+            <h3 style="font-size:clamp(22px,2.5vw,32px);font-weight:600;letter-spacing:-0.03em;" data-i18n="cmpH">左右拖动，直观看穿 480p 廉价 AI 与广电把关成片的差距。</h3>
+          </div>
+          <div class="compare-controls">
+            <button class="sub-filter" type="button" onclick="setSlider(82)" data-i18n="cmpL">看左侧廉价 AI</button>
+            <button class="sub-filter active" type="button" onclick="setSlider(50)" data-i18n="cmpM">50% 对比</button>
+            <button class="sub-filter" type="button" onclick="setSlider(18)" data-i18n="cmpR">看右侧流域成片</button>
+          </div>
+        </div>
+
+        <div class="compare-stage" id="compareStage">
+          <img src="./assets/compare-flowfield-craft.jpg" alt="Flowfield 1080p 广电把关精品带货成片" />
+          <div class="compare-before-clip" id="compareClip">
+            <img src="./assets/compare-generic-ai-v5.jpg" alt="普通低价 480p AI 批量货" />
+          </div>
+          <span class="compare-corner-tag left mono" data-i18n="cmpTagL">480P · 普通低价 AI 批量货</span>
+          <span class="compare-corner-tag right mono" data-i18n="cmpTagR">1080P · FLOWFIELD 广电把关成片</span>
+          <div class="compare-divider" id="compareDivider"></div>
+          <div class="compare-knob" id="compareKnob">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+          </div>
+        </div>
+
+        <div class="compare-notes-grid">
+          <div class="compare-note">
+            <div class="compare-note-h" data-i18n="cn1H">自然光实拍质感，拒绝塑胶假脸</div>
+            <div class="compare-note-p" data-i18n="cn1P">消除廉价灰蓝棚光与蜡像皮肤，用美式街头黄金时段自然光建立原生达人信任感。</div>
+          </div>
+          <div class="compare-note">
+            <div class="compare-note-h" data-i18n="cn2H">面料与五金 1:1 锁帧不形变</div>
+            <div class="compare-note-p" data-i18n="cn2P">织物肌理、缝线与金属拉链锐利稳定，确保高客单服饰、宠物及家居产品零穿帮。</div>
+          </div>
+          <div class="compare-note">
+            <div class="compare-note-h" data-i18n="cn3H">广电编导逐条把关节奏与情绪</div>
+            <div class="compare-note-p" data-i18n="cn3P">拒绝生硬念稿与动作漂移，克制自然的手势与眼神节奏直接拉升完播率与加购转化。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 02. SERVICES & 3 MODELS (RUNWAY DARK EDITORIAL) ==================== -->
+  <section class="dark-editorial" id="services">
+    <div class="wrap">
+      <div class="runway-split">
+        <div>
+          <div class="dark-kicker mono">02 / SERVICES &amp; ENGAGEMENT</div>
+          <h2 class="manifesto-h2" data-i18n="s2H">
+            我们不做自助低价软件工具。<br />
+            <span class="dim">只为对转化与品牌质感有高标准的上市企业、多账号矩阵大卖与转型白牌工厂，提供人工专家与数据驱动的商业内容服务。</span>
+          </h2>
+          <div style="margin-top:32px;display:flex;gap:12px;flex-wrap:wrap;">
+            <a class="btn-white" href="#report" data-i18n="s2Cta">获取专属合作诊断 →</a>
+            <a class="btn-ghost-dark" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" data-i18n="s2Sample">试读调研样板 ↗</a>
+          </div>
+          <div class="sector-pills-minimal">
+            <span>TikTok Shop</span>
+            <span>Instagram Reels</span>
+            <span>Amazon Listing</span>
+            <span>DTC &amp; Paid Media</span>
+          </div>
+        </div>
+
+        <div class="runway-rows">
+          <a class="runway-row" href="#report">
+            <div>
+              <div class="runway-row-title" data-i18n="m01T">01 · AI 出海视频规模交付</div>
+              <div class="runway-row-desc" data-i18n="m01D">产品想出海，视频怎么做？从卖点策划、多语种本土脚本到 500+ 条广电级成片交付，覆盖达人 UGC 种草与海外剧情短剧双引擎，直接支撑多账号矩阵与投流消耗。</div>
+              <div class="runway-row-tags mono">卖点策划 · 多语种脚本 · 500+ 规模成片</div>
+            </div>
+            <div class="runway-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+          </a>
+
+          <a class="runway-row" href="#report">
+            <div>
+              <div class="runway-row-title" data-i18n="m02T">02 · 个人培训与企业赋能</div>
+              <div class="runway-row-desc" data-i18n="m02D">想让内部团队掌握高转化海外 AI 视频产能？提供个人实操课与企业内训，由五位核心主创带教，帮企业从 0 到 1 搭建可复制的内部制作 SOP 与审片标准。</div>
+              <div class="runway-row-tags mono">个人实操课 · 企业内训 · 自建制作流程</div>
+            </div>
+            <div class="runway-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+          </a>
+
+          <a class="runway-row" href="#report">
+            <div>
+              <div class="runway-row-title" data-i18n="m03T">03 · FDE 项目深度合作</div>
+              <div class="runway-row-desc" data-i18n="m03D">想把 AI 内容工程深度接入企业现有选品与投放体系？核心架构师与内容总监联合梳理需求，提供定制化多智能体管线开发与企业系统无缝对接。</div>
+              <div class="runway-row-tags mono">梳理需求 · 定制开发 · 企业系统对接</div>
+            </div>
+            <div class="runway-arrow">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 17L17 7M8 7h9v9"/></svg>
+            </div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Offline Wall Atmospheric Proof -->
+      <div class="offline-wall-strip">
+        <div class="offline-wall-img">
+          <img src="./assets/proof-offline-wall.jpg" alt="流域科技线下实操课与企业赋能实景照片墙" loading="eager" />
+        </div>
+        <div>
+          <div class="dark-kicker mono">FIELD-PROVEN ENABLEMENT</div>
+          <h3 style="font-size:24px;font-weight:500;letter-spacing:-0.02em;line-height:1.3;" data-i18n="wallH">真实下场做交付，也在一线赋能行业与企业团队。</h3>
+          <p style="margin-top:12px;font-size:14px;color:var(--text-on-dark-muted);line-height:1.7;" data-i18n="wallP">
+            所有方法论均诞生于 58,936 条真实出海商业交付与上市大客户项目复盘，拒绝纸上谈兵。从白牌转型大卖到上市品牌方，均可按当前发展阶段匹配最合适的合作切入点。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 03. DELIVERY WORKFLOW (LINEAR 1PX HAIRLINE GRID) ==================== -->
+  <section class="section" id="process">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="sec-index mono">03 / DELIVERY WORKFLOW</div>
+          <h2 class="sec-h2" data-i18n="s3H">交付流程。<span class="dim">从策略诊断到 500+ 条规模放量，每一步都有数据验收节点与主创直管责任人。</span></h2>
+        </div>
+      </div>
+
+      <div class="linear-grid-4">
+        <article class="linear-cell">
+          <div class="linear-step-num mono">STEP 01</div>
+          <h3 class="linear-step-h" data-i18n="st1H">选品与策略诊断</h3>
+          <p class="linear-step-p" data-i18n="st1P">拒绝盲目开拍。先深度扫描目标市场、竞品流量结构与评论痛点，输出专属《出海短视频初步调研报告》与 3 套核心创意方向。</p>
+          <div class="linear-step-foot" data-i18n="st1F">负责：标哥 + Leo</div>
+        </article>
+        <article class="linear-cell">
+          <div class="linear-step-num mono">STEP 02</div>
+          <h3 class="linear-step-h" data-i18n="st2H">20 条样片实测</h3>
+          <p class="linear-step-p" data-i18n="st2P">针对主力 SKU 先行交付 20 条高精度实测样片，广电编导逐帧锁死产品细节，用真实平台完播与互动数据跑出获胜模型。</p>
+          <div class="linear-step-foot" data-i18n="st2F">负责：也比（广电编导质检）</div>
+        </article>
+        <article class="linear-cell">
+          <div class="linear-step-num mono">STEP 03</div>
+          <h3 class="linear-step-h" data-i18n="st3H">200 条数据放量</h3>
+          <p class="linear-step-p" data-i18n="st3P">将样片期跑通的高转化结构导入流域内部内容中台，进行多达人、多场景、多语种去重扩量，并搭配海外剧情片破圈。</p>
+          <div class="linear-step-foot" data-i18n="st3F">负责：伊登 + 也比</div>
+        </article>
+        <article class="linear-cell">
+          <div class="linear-step-num mono">STEP 04</div>
+          <h3 class="linear-step-h" data-i18n="st4H">500+ 规模交付复盘</h3>
+          <p class="linear-step-p" data-i18n="st4P">建立月度/季度稳态内容供血机制，支撑多账号矩阵与广告投流消耗；每周复盘后台表现，将爆款规律持续反哺下一周期。</p>
+          <div class="linear-step-foot" data-i18n="st4F">负责：5 位全职主创联合复盘</div>
+        </article>
+      </div>
+
+      <!-- Internal Content Production Hub Architecture -->
+      <div class="hub-architecture-row">
+        <div class="hub-visual">
+          <img src="./assets/studio-command-center.jpg" alt="流域内容生产中台与广电级审片中心" loading="eager" />
+        </div>
+        <div>
+          <div class="sec-index mono">INTERNAL CONTENT ENGINE · 内部工程底座</div>
+          <h3 style="font-size:24px;font-weight:600;letter-spacing:-0.025em;margin-bottom:20px;" data-i18n="hubH">AI 负责工业级规模提效，人工专家掌握策略与终审权。</h3>
+          <div class="hub-layers">
+            <div class="hub-layer">
+              <span class="hub-layer-tag mono">LAYER 01</span>
+              <div>
+                <div class="hub-layer-h" data-i18n="hl1H">人工专家策略输入</div>
+                <div class="hub-layer-p" data-i18n="hl1P">跨境选品诊断 · 欧美痛点脚本库 · 广电级分镜母版</div>
+              </div>
+            </div>
+            <div class="hub-layer">
+              <span class="hub-layer-tag mono">LAYER 02</span>
+              <div>
+                <div class="hub-layer-h" data-i18n="hl2H">流域多智能体内容中台</div>
+                <div class="hub-layer-p" data-i18n="hl2P">商品材质 1:1 锁帧 · 多语种本土配音 · 千人场景去重管线</div>
+              </div>
+            </div>
+            <div class="hub-layer">
+              <span class="hub-layer-tag mono">LAYER 03</span>
+              <div>
+                <div class="hub-layer-h" data-i18n="hl3H">广电逐帧终审 × 数据闭环</div>
+                <div class="hub-layer-p" data-i18n="hl3P">前广电编导逐条把关 · 播放与互动数据回流 · 爆款结构扩量</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 04. CORE TEAM & 5 PUBLISHED BOOKS ==================== -->
+  <section class="section section-alabaster" id="team">
+    <div class="wrap">
+      <div class="section-header">
+        <div>
+          <div class="sec-index mono">04 / FOUNDING TEAM &amp; PUBLICATIONS</div>
+          <h2 class="sec-h2" data-i18n="s4H">一条出海视频，五种专业能力。<span class="dim">5 位全职主创直接带项目，点击任意主创查看个人电子名片。</span></h2>
+        </div>
+        <a class="text-link" href="./v6-cards-hub.html" data-i18n="s4Cards">5 人电子名片总览 ↗</a>
+      </div>
+
+      <!-- Unified 5-Founder Studio Banner -->
+      <div class="team-banner-frame">
+        <img src="./assets/team-group-banner.jpg" alt="流域云图 AI 出海视频创作团队五位主创大合影：Leo、标哥、明鉴、也比、伊登" loading="eager" />
+      </div>
+      <div class="caps-hairline-5">
+        <div class="cap-col">
+          <div class="cap-col-h">TikTok 运营</div>
+          <div class="cap-col-p">找准目标受众 · 矩阵测爆</div>
+        </div>
+        <div class="cap-col">
+          <div class="cap-col-h">跨境电商</div>
+          <div class="cap-col-p">提炼产品卖点 · 转化增长</div>
+        </div>
+        <div class="cap-col">
+          <div class="cap-col-h">批量自动化</div>
+          <div class="cap-col-p">多版本批量出片 · 交付标准</div>
+        </div>
+        <div class="cap-col">
+          <div class="cap-col-h">AI 影像编导</div>
+          <div class="cap-col-p">设计脚本分镜 · 广电把关</div>
+        </div>
+        <div class="cap-col">
+          <div class="cap-col-h">AI 智能体</div>
+          <div class="cap-col-p">掌控创作工具 · 中台工程</div>
+        </div>
+      </div>
+
+      <!-- 5 Frameless Clickable Founder Portraits -->
+      <div class="founders-5" id="foundersGrid"></div>
+
+      <!-- 5 Real Published Books Gallery -->
+      <div class="books-editorial">
+        <div class="section-header" style="margin-bottom:0;">
+          <div>
+            <div class="sec-index mono">PUBLISHED METHODOLOGY · JD BOOKS VERIFIABLE</div>
+            <h3 style="font-size:clamp(24px,2.8vw,34px);font-weight:600;letter-spacing:-0.03em;" data-i18n="bkH">团队参与编著 · 五本 AI 权威专著（持续出版中）</h3>
+            <p class="sec-lead" style="margin-top:8px;" data-i18n="bkP">我们把实战跑通的 AI 多智能体内容工程体系写入清华大学出版社、中国水利水电出版社与机械工业出版社专著，每本均可直达京东图书核验。</p>
+          </div>
+        </div>
+        <div class="books-row-5" id="booksRow"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 05. PLG HALF-REPORT & DIRECT CONTACT ==================== -->
+  <section class="section" id="report">
+    <div class="wrap">
+      <div class="plg-split">
+        <div>
+          <div class="sec-index mono">05 / PRODUCT GROWTH AUDIT</div>
+          <h2 class="sec-h2" style="font-size:clamp(26px,3vw,38px);" data-i18n="plgH">免费试读半份《出海短视频初步调研报告》。</h2>
+          <p class="sec-lead" data-i18n="plgP">好内容始于精准商业诊断，而非廉价盲拍样片。选择您的出海品类即可在线免费试读前半份市场诊断与 3 套爆款方向；后半份 30 天 500 条排期、剧情分镜与脱敏实测样片，由标哥 1 对 1 微信解锁。</p>
+
+          <div class="plg-checklist">
+            <div class="plg-col">
+              <div class="plg-col-h mono">PART 01 · 免费在线试读（前 50%）</div>
+              <ul>
+                <li>— 目标市场与 TikTok / IG 流量机会扫描</li>
+                <li>— 竞品内容失血与投流亏钱痛点拆解</li>
+                <li>— 3 套可直接落地的 UGC + 剧情方向</li>
+              </ul>
+            </div>
+            <div class="plg-col">
+              <div class="plg-col-h mono">PART 02 · 标哥 1v1 解锁（后 50%）</div>
+              <ul>
+                <li>— 30 天 500 条测爆放量排期与矩阵分配</li>
+                <li>— 1 分钟广电级海外剧情完整分镜脚本</li>
+                <li>— 同品类 10 万+ 播放脱敏实测样片库</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="cat-line" id="catLine">
+            <button class="cat-tab active" type="button" data-cat="apparel">跨境服饰 / 女装白牌</button>
+            <button class="cat-tab" type="button" data-cat="pet">宠物用品</button>
+            <button class="cat-tab" type="button" data-cat="home">家居家纺 / 软装</button>
+            <button class="cat-tab" type="button" data-cat="electronics">3C / 户外工具</button>
+            <button class="cat-tab" type="button" data-cat="beauty">美容个护 / 配饰</button>
+          </div>
+
+          <form class="plg-form" id="plgForm">
+            <input class="plg-input" id="plgInput" type="text" placeholder="选填：输入您的产品或类目（如：大码女装 / 智能宠物用品）" />
+            <button class="btn-primary lg" type="submit" data-i18n="plgSubmit">立即试读前半份 ↗</button>
+          </form>
+        </div>
+
+        <!-- Direct Contact Panel: Biao Ge Real WeCom QR & 17666555167 -->
+        <aside class="contact-panel">
+          <div class="contact-head">
+            <img src="./assets/team-biaoge.jpg" alt="刘志标 标哥" />
+            <div>
+              <div style="font-size:16px;font-weight:600;color:var(--ink);">刘志标 · 标哥</div>
+              <div style="font-size:12.5px;color:var(--muted);">联合创始人 · 商务与增长负责人</div>
+            </div>
+          </div>
+
+          <div class="contact-qr">
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标（标哥）企业微信二维码" />
+          </div>
+
+          <div class="contact-phone-line mono">企业微信 / 电话：17666555167</div>
+          <p style="margin-top:6px;font-size:13px;color:var(--muted);line-height:1.6;">
+            微信扫码直连标哥企业微信，发送「品类 + 目标市场」，1v1 解锁后半份完整报告与同品类实测成片。
+          </p>
+
+          <div class="contact-actions">
+            <button class="btn-primary" style="height:40px;justify-content:center;" id="copyWxBtn" type="button">复制微信号</button>
+            <a class="btn-line" style="height:40px;" href="tel:+8617666555167">一键拨号</a>
+            <a class="btn-line" style="height:40px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
+            <a class="btn-line" style="height:40px;" href="./v6-card-biaoge.html">标哥名片 ↗</a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-inner">
+        <div>Flowfield 流域科技 · 深圳市流域云图科技有限公司 · 严格保护客户商业机密与非公开报价</div>
+        <div class="footer-links">
+          <a href="#work">作品与战绩</a>
+          <a href="#services">合作模式</a>
+          <a href="#process">交付流程</a>
+          <a href="./v6-cards-hub.html">5 人电子名片</a>
+          <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">半份调研样板</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== VIDEO LIGHTBOX MODAL ==================== -->
+  <div class="modal-bg" id="videoModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-video-col">
+        <video id="modalVideo" controls playsinline></video>
+      </div>
+      <div class="modal-info-col">
+        <div class="modal-top">
+          <div>
+            <div class="mono" id="mCat" style="font-size:11.5px;color:rgba(255,255,255,0.5);"></div>
+            <h3 id="mTitle" style="font-size:19px;font-weight:600;margin-top:6px;line-height:1.35;"></h3>
+          </div>
+          <button class="modal-close" id="closeModalBtn" type="button" aria-label="关闭">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3l10 10M13 3L3 13"/></svg>
+          </button>
+        </div>
+        <div id="mStats" class="mono" style="font-size:12.5px;color:rgba(255,255,255,0.72);"></div>
+        <div class="xray-list" id="mXray"></div>
+        <a class="btn-white" style="margin-top:auto;justify-content:center;" href="#report" onclick="closeModal()">免费试读同品类调研报告 →</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const CHAPTERS = [
+      { t: 1,  end: 7,  ts: "00:01", zh: "4,388万播放战绩", en: "43.88M Views" },
+      { t: 7,  end: 21, ts: "00:07", zh: "一裙三国本地化", en: "3-Market Craft" },
+      { t: 22, end: 35, ts: "00:22", zh: "累计 58,936 条", en: "58,936 Videos" },
+      { t: 36, end: 44, ts: "00:36", zh: "五人五种能力", en: "5 Core Skills" },
+      { t: 44, end: 49, ts: "00:44", zh: "五本 AI 专著", en: "5 AI Books" },
+      { t: 49, end: 60, ts: "00:49", zh: "三大合作模式", en: "3 Services" }
+    ];
+
+    const VIDEOS = [
+      {
+        id: "dz-01", tags: ["unboxing"], catZh: "配饰皮具 · 第一视角开箱", catEn: "Accessories · POV Unboxing",
+        titleZh: "多卡位腕带零钱包 · 现金与卡片实装演示", titleEn: "Wristlet Card Wallet · Cash & Card Load Test",
+        playsZh: "60.3万播放", playsEn: "603K views", er: "ER 0.33%", likes: "1,398", saves: "368",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-01.webp",
+        xray: [
+          ["0-3s", "亮粉卡包居中定帧，桌面铺开纸币与银行卡瞬间抓眼。"],
+          ["3-8s", "拉链顺滑开合 + 皮质压纹与缝线近景 1:1 零畸变还原。"],
+          ["8-12s", "实装多张卡与硬币验证容量，打消「太小装不下」疑虑。"],
+          ["12-15s", "利落单手拎起收尾，自然承接选色下单点击。"]
+        ]
+      },
+      {
+        id: "hg-01", tags: ["unboxing"], catZh: "箱包通勤 · 居家实景开箱", catEn: "Bags · Home Unboxing",
+        titleZh: "莫兰迪大容量旅行托特包 · 自然光开箱", titleEn: "Taupe Weekender Tote · Authentic Home Unboxing",
+        playsZh: "31.4万播放", playsEn: "314K views", er: "ER 0.44%", likes: "954", saves: "316",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-01.jpg",
+        xray: [
+          ["0-3s", "真实居家自然光环境入镜，彻底消除生硬棚拍广告感。"],
+          ["3-8s", "手部真实按压包身展示哑光皮感与挺括廓形。"],
+          ["8-12s", "防尘袋与分层拉链细节呈现，建立高性价比品质信任。"],
+          ["12-15s", "短途差旅一包搞定场景锚定，促成即时收藏与加购。"]
+        ]
+      },
+      {
+        id: "fq-01", tags: ["multilang"], catZh: "服饰穿搭 · 欧美本土种草", catEn: "Apparel · Native Try-On",
+        titleZh: "欧美修身坑条连衣裙 · 镜前试穿种草", titleEn: "Ribbed Bodycon Dress · Mirror Try-On UGC",
+        playsZh: "10.1万播放", playsEn: "101K views", er: "ER 2.03%", likes: "1,329", saves: "424",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/fq9czyepq5-01.jpg",
+        xray: [
+          ["0-3s", "欧美原生审美博主自信镜前开场，互动率高达 2.03%。"],
+          ["3-8s", "肩带字母织带与收腰剪裁清晰锁帧，不走形不穿帮。"],
+          ["8-12s", "自然走动与转身展示弹力贴合度，还原真实上身效果。"],
+          ["12-15s", "高收藏与高转发强种草结构，直接带动同款转化。"]
+        ]
+      },
+      {
+        id: "dz-02", tags: ["pain"], catZh: "配饰皮具 · 痛点反转", catEn: "Accessories · Pain Hook",
+        titleZh: "翻包杂乱痛点切入 · 零钱与小物件收纳反转", titleEn: "Messy Bag Pain Hook · Organizer Flip",
+        playsZh: "4.5万播放", playsEn: "45K views", er: "ER 0.25%", likes: "84", saves: "17",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/dzcelxyvh6-02.webp",
+        xray: [
+          ["0-3s", "双手翻找散落硬币与杂物的经典焦虑开场直击共鸣。"],
+          ["3-8s", "快速切入收纳方案，拉链隔层井然有序。"],
+          ["8-12s", "收纳前后同包对比，直观呈现找物省时省心。"],
+          ["12-15s", "实用小单品顺滑收口，降低决策门槛。"]
+        ]
+      },
+      {
+        id: "hg-02", tags: ["unboxing", "multilang"], catZh: "箱包通勤 · 礼赠开箱", catEn: "Bags · Gift Unboxing",
+        titleZh: "复古深棕皮质翻盖斜挎包 · 质感特写", titleEn: "Espresso Leather Flap Bag · Texture Close-Up",
+        playsZh: "2.3万播放", playsEn: "23K views", er: "ER 0.30%", likes: "53", saves: "6",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/hngv4riug7-02.jpg",
+        xray: [
+          ["0-3s", "烫金礼袋与黑棕皮包同框拆箱，营造轻奢礼赠氛围。"],
+          ["3-8s", "复古金属按扣与皮面柔光特写，放大质感溢价。"],
+          ["8-12s", "多角度展示车线与包身厚度，打破低价廉价疑虑。"],
+          ["12-15s", "约会与送礼双场景收口，引导选色。"]
+        ]
+      },
+      {
+        id: "oo-01", tags: ["pain"], catZh: "箱包通勤 · 容量硬测", catEn: "Bags · Capacity Proof",
+        titleZh: "通勤电脑托特包 · 笔记本装机实测", titleEn: "Commuter Tote · Laptop Load Proof",
+        playsZh: "2.0万播放", playsEn: "20K views", er: "ER 0.12%", likes: "17", saves: "8",
+        videoUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.mp4",
+        posterUrl: "https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/tiktok/oolzzshnl6-01.webp",
+        xray: [
+          ["0-3s", "书桌直接将整台笔记本滑入托特包，零废话功能验证。"],
+          ["3-8s", "展示内胆拉链袋与柔和色泽，兼顾颜值与实用。"],
+          ["8-12s", "搭配化妆包实测通勤刚需，精准命中目标人群。"],
+          ["12-15s", "稳定承接通勤搜索与自然推荐流量。"]
+        ]
+      }
+    ];
+
+    const DRAMAS = [
+      { k: "LIVE MICRO-DRAMA · 55S", t: "大码女装 · 婚礼现场自信反转剧", d: "前 3 秒闺蜜聚会身材焦虑冲突开场，中段换装特写锁死腰线剪裁与垂坠面料，结尾全场回头率反转引爆评论区问链接。", f: "适配：跨境服饰白牌 / 独立站高客单转化" },
+      { k: "PIXAR 3D STORY · 45S", t: "宠物智能用品 · 挑食主子的深夜吐槽", d: "以猫咪拟人化 3D 电影质感视角吐槽旧款痛点，自然丝滑过渡到实景产品锁帧，兼顾高完播与极低产品穿帮风险。", f: "适配：宠物品牌 / 上市企业破圈种草" },
+      { k: "TWIST SITCOM · 50S", t: "欧美家居软装 · 房东查房强反差喜剧", d: "租房青年被挑剔房东突击检查，30 秒免打孔改造高级氛围墙/定制窗帘，结局房东反问链接，适合冷门难拍功能品。", f: "适配：家居家纺 / 建材五金 / 难拍功能品" },
+      { k: "LIVE MICRO-DRAMA · 60S", t: "美容个护 · 约会前 10 分钟急救悬念", d: "美式快节奏双人对话 + 电影景深特写，用真实情绪张力替代生硬成分念稿，显著抬升前 3 秒留存与广告 ROAS。", f: "适配：美妆仪器 / 个护高毛利单品" },
+      { k: "PIXAR 3D STORY · 45S", t: "3C 户外工具 · 极端天气下的硬核守护", d: "将看不见的防水/续航工程参数视觉化为 3D 迷你灾难冒险故事，让海外消费者一眼看懂硬核制造优势。", f: "适配：供应链工厂转白牌 / 户外装备" },
+      { k: "TWIST SITCOM · 50S", t: "礼赠配饰 · 纪念日救场反转短片", d: "伴侣忘记纪念日的尴尬瞬间，用精致开箱礼盒与质感微距细节完成高情绪反转，天然适配 TikTok 转发与礼赠季放量。", f: "适配：皮具配饰 / 节日季爆品冲刺" }
+    ];
+
+    const FOUNDERS = [
+      {
+        name: "刘志标 · 标哥", role: "联合创始人 · 商务与增长", card: "./v6-card-biaoge.html",
+        photo: "./assets/team-biaoge.jpg",
+        bio: "8 年跨境卖家一线实战，服务上市企业与出海大卖，统筹选品定位与全周期交付。"
+      },
+      {
+        name: "明鉴", role: "CEO · 产品与自动化", card: "./v6-card-mingjian.html",
+        photo: "./assets/team-mingjian.jpg",
+        bio: "前滴滴、字节跳动产品经理，RPA 专家与多本 AI 专著编委，主导商业化交付体系。"
+      },
+      {
+        name: "也比", role: "内容总监 · 资深广电编导", card: "./v6-card-yebi.html",
+        photo: "./assets/team-yebi.jpg",
+        bio: "前广东广播电视台编导，海外剧情/短剧带货总导演，亲自把关每一条成片质感。"
+      },
+      {
+        name: "Leo", role: "TikTok 运营负责人", card: "./v6-card-leo.html",
+        photo: "./assets/team-leo.jpg",
+        bio: "5 年 TikTok 实战，千万级 GMV 操盘手，主导 0-1 冷启与多账号矩阵测爆放量。"
+      },
+      {
+        name: "伊登", role: "CTO · AI Agent 架构师", card: "./v6-card-yeadon.html",
+        photo: "./assets/team-yeadon.jpg",
+        bio: "清华大学出版社 AI 专著作者，负责流域内容生产中台与企业级 FDE 定制对接。"
+      }
+    ];
+
+    const BOOKS = [
+      {
+        pub: "清华大学出版社", name: "《扣子开发 AI Agent 智能体应用》",
+        cover: "./assets/book-kouzi.png",
+        jd: "https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8"
+      },
+      {
+        pub: "中国水利水电出版社", name: "《OpenClaw 权威指南》",
+        cover: "./assets/book-openclaw.jpg",
+        jd: "https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97"
+      },
+      {
+        pub: "中国水利水电出版社", name: "《OPC 多智能体团队搭建与应用指南》",
+        cover: "./assets/book-opc.jpg",
+        jd: "https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97"
+      },
+      {
+        pub: "机械工业出版社", name: "《多智能体协作系统：技术原理、框架解析与开发实战》",
+        cover: "./assets/book-multiagent-blue.jpg",
+        jd: "https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86"
+      },
+      {
+        pub: "机械工业出版社", name: "《多智能体协作系统：设计模式、工程实践与实战进阶》",
+        cover: "./assets/book-multiagent-red.jpg",
+        jd: "https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F"
+      }
+    ];
+
+    let lang = "zh";
+    let activeChapter = 0;
+    let activeFilter = "all";
+    let selectedCat = "apparel";
+
+    const toastEl = document.getElementById("toast");
+    function toast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => toastEl.classList.remove("show"), 2200);
+    }
+
+    /* ==================== Mobile Menu ==================== */
+    const mBtn = document.getElementById("mobileMenuBtn");
+    const mDrawer = document.getElementById("mobileDrawer");
+    mBtn.addEventListener("click", () => mDrawer.classList.toggle("open"));
+    mDrawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => mDrawer.classList.remove("open")));
+
+    /* ==================== Hero 59s Brand Showreel ==================== */
+    const film = document.getElementById("brandFilm");
+    const soundBtn = document.getElementById("soundBtn");
+    const soundLabel = document.getElementById("soundLabel");
+    const playBtn = document.getElementById("playBtn");
+    const playLabel = document.getElementById("playLabel");
+    const fsBtn = document.getElementById("fsBtn");
+    const filmTime = document.getElementById("filmTime");
+    const scrubber = document.getElementById("scrubberLine");
+
+    function fmt(s) {
+      const m = Math.floor((s || 0) / 60);
+      const sec = Math.floor((s || 0) % 60);
+      return `${String(m).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+    }
+
+    function renderChapters() {
+      const g = document.getElementById("chaptersGrid");
+      g.innerHTML = CHAPTERS.map((c, i) => `
+        <button class="chapter-btn ${i === activeChapter ? "active" : ""}" type="button" data-ch="${i}">
+          <span class="chapter-ts mono">${c.ts}</span>
+          <span class="chapter-name">${lang === "zh" ? c.zh : c.en}</span>
+        </button>
+      `).join("");
+      g.querySelectorAll("[data-ch]").forEach(btn => {
+        btn.addEventListener("click", () => seekHero(CHAPTERS[Number(btn.dataset.ch)].t));
+      });
+    }
+
+    function syncHud() {
+      soundLabel.textContent = film.muted ? (lang === "zh" ? "开启原声" : "Sound On") : (lang === "zh" ? "静音" : "Mute");
+      soundBtn.classList.toggle("active", film.muted);
+      playLabel.textContent = film.paused ? (lang === "zh" ? "播放" : "Play") : (lang === "zh" ? "暂停" : "Pause");
+    }
+
+    function seekHero(sec) {
+      document.getElementById("heroCinema").scrollIntoView({ behavior: "smooth", block: "center" });
+      try { film.currentTime = sec; } catch {}
+      film.muted = false;
+      film.play().catch(() => {});
+      syncHud();
+    }
+    window.seekHero = seekHero;
+
+    film.addEventListener("timeupdate", () => {
+      const dur = film.duration || 59;
+      const cur = film.currentTime || 0;
+      scrubber.style.width = `${Math.min(100, (cur / dur) * 100)}%`;
+      filmTime.textContent = `${fmt(cur)} / ${fmt(dur)}`;
+      const idx = CHAPTERS.findIndex(c => cur >= c.t && cur < c.end);
+      if (idx !== -1 && idx !== activeChapter) {
+        activeChapter = idx;
+        document.querySelectorAll("#chaptersGrid .chapter-btn").forEach((el, i) => el.classList.toggle("active", i === activeChapter));
+      }
+    });
+
+    soundBtn.addEventListener("click", () => {
+      if (film.muted) {
+        film.muted = false;
+        if (film.currentTime > 4) { try { film.currentTime = 0; } catch {} }
+        film.play().catch(() => {});
+      } else {
+        film.muted = true;
+      }
+      syncHud();
+    });
+
+    playBtn.addEventListener("click", () => {
+      if (film.paused) film.play().catch(() => {});
+      else film.pause();
+      syncHud();
+    });
+
+    film.addEventListener("click", () => {
+      if (film.muted) {
+        film.muted = false;
+        film.play().catch(() => {});
+      } else if (film.paused) {
+        film.play().catch(() => {});
+      } else {
+        film.pause();
+      }
+      syncHud();
+    });
+
+    fsBtn.addEventListener("click", () => {
+      if (film.requestFullscreen) film.requestFullscreen().catch(() => {});
+      else if (film.webkitEnterFullscreen) film.webkitEnterFullscreen();
+    });
+
+    /* ==================== Showcase Grid & Tabs ==================== */
+    function renderReels() {
+      const list = activeFilter === "all" ? VIDEOS : VIDEOS.filter(v => v.tags.includes(activeFilter));
+      const g = document.getElementById("reelGrid");
+      g.innerHTML = list.map(v => `
+        <article class="reel-item" data-vid="${v.id}">
+          <div class="reel-frame">
+            <video src="${v.videoUrl}" poster="${v.posterUrl}" muted loop playsinline preload="none"></video>
+            <span class="reel-play-corner" aria-hidden="true">
+              <svg width="12" height="12" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg>
+            </span>
+          </div>
+          <div class="reel-meta-row">
+            <span>${lang === "zh" ? v.catZh : v.catEn}</span>
+            <span class="reel-stat mono">${lang === "zh" ? v.playsZh : v.playsEn} · ${v.er}</span>
+          </div>
+          <h3 class="reel-title">${lang === "zh" ? v.titleZh : v.titleEn}</h3>
+        </article>
+      `).join("");
+
+      g.querySelectorAll(".reel-item").forEach(card => {
+        const vObj = VIDEOS.find(x => x.id === card.dataset.vid);
+        const vid = card.querySelector("video");
+        card.addEventListener("mouseenter", () => { vid.play().catch(() => {}); });
+        card.addEventListener("mouseleave", () => { vid.pause(); });
+        card.addEventListener("click", () => openModal(vObj));
+      });
+    }
+
+    function renderDramas() {
+      document.getElementById("dramaList").innerHTML = DRAMAS.map(d => `
+        <article class="drama-cell">
+          <div class="drama-kicker mono">${d.k}</div>
+          <h4 class="drama-title">${d.t}</h4>
+          <p class="drama-desc">${d.d}</p>
+          <div class="drama-foot">${d.f}</div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll("[data-track]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("[data-track]").forEach(b => b.classList.toggle("active", b === btn));
+        const t = btn.dataset.track;
+        document.getElementById("trackUgc").style.display = t === "ugc" ? "block" : "none";
+        document.getElementById("trackDrama").style.display = t === "drama" ? "block" : "none";
+      });
+    });
+
+    document.querySelectorAll("#ugcFilters [data-filter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.filter;
+        document.querySelectorAll("#ugcFilters .sub-filter").forEach(b => b.classList.toggle("active", b === btn));
+        renderReels();
+      });
+    });
+
+    /* ==================== Comparison Slider ==================== */
+    const stage = document.getElementById("compareStage");
+    const clip = document.getElementById("compareClip");
+    const divider = document.getElementById("compareDivider");
+    const knob = document.getElementById("compareKnob");
+
+    function setSlider(pct) {
+      const p = Math.max(4, Math.min(96, pct));
+      clip.style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+      divider.style.left = `${p}%`;
+      knob.style.left = `${p}%`;
+    }
+    window.setSlider = setSlider;
+
+    let dragging = false;
+    function updateFromClientX(cx) {
+      const r = stage.getBoundingClientRect();
+      setSlider(((cx - r.left) / r.width) * 100);
+    }
+    stage.addEventListener("pointerdown", e => { dragging = true; stage.setPointerCapture(e.pointerId); updateFromClientX(e.clientX); });
+    stage.addEventListener("pointermove", e => { if (dragging) updateFromClientX(e.clientX); });
+    stage.addEventListener("pointerup", () => { dragging = false; });
+
+    /* ==================== Founders & 5 Real Books ==================== */
+    function renderFounders() {
+      document.getElementById("foundersGrid").innerHTML = FOUNDERS.map(f => `
+        <a class="founder-col" href="${f.card}">
+          <div class="founder-photo">
+            <img src="${f.photo}" alt="${f.name}" loading="eager" />
+          </div>
+          <div class="founder-head">
+            <span class="founder-name">${f.name}</span>
+            <span class="founder-card-go">名片 ↗</span>
+          </div>
+          <div class="founder-role">${f.role}</div>
+          <p class="founder-bio">${f.bio}</p>
+        </a>
+      `).join("");
+    }
+
+    function renderBooks() {
+      document.getElementById("booksRow").innerHTML = BOOKS.map(b => `
+        <article class="book-item">
+          <div class="book-pedestal">
+            <img src="${b.cover}" alt="${b.name}" loading="eager" />
+          </div>
+          <div class="book-pub">${b.pub}</div>
+          <h4 class="book-name">${b.name}</h4>
+          <a class="book-jd" href="${b.jd}" target="_blank" rel="noopener noreferrer">京东图书核验 ↗</a>
+        </article>
+      `).join("");
+    }
+
+    /* ==================== Modal ==================== */
+    const modal = document.getElementById("videoModal");
+    const mVid = document.getElementById("modalVideo");
+    function openModal(v) {
+      mVid.src = v.videoUrl;
+      mVid.poster = v.posterUrl;
+      document.getElementById("mCat").textContent = lang === "zh" ? v.catZh : v.catEn;
+      document.getElementById("mTitle").textContent = lang === "zh" ? v.titleZh : v.titleEn;
+      document.getElementById("mStats").textContent = `${v.playsZh}  ·  ${v.er}  ·  点赞 ${v.likes}  ·  收藏 ${v.saves}`;
+      document.getElementById("mXray").innerHTML = v.xray.map(([t, d]) => `
+        <div class="xray-row"><span class="t mono">${t}</span><span class="d">${d}</span></div>
+      `).join("");
+      modal.classList.add("open");
+      mVid.play().catch(() => {});
+    }
+    function closeModal() {
+      mVid.pause();
+      modal.classList.remove("open");
+    }
+    window.closeModal = closeModal;
+    document.getElementById("closeModalBtn").addEventListener("click", closeModal);
+    modal.addEventListener("click", e => { if (e.target === modal) closeModal(); });
+
+    /* ==================== PLG Report & WeChat Copy ==================== */
+    document.querySelectorAll("#catLine .cat-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        selectedCat = btn.dataset.cat;
+        document.querySelectorAll("#catLine .cat-tab").forEach(b => b.classList.toggle("active", b === btn));
+      });
+    });
+
+    document.getElementById("plgForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const track = (selectedCat === "pet" || selectedCat === "home") ? "pethome" : "apparel";
+      const q = encodeURIComponent(document.getElementById("plgInput").value.trim());
+      const url = `./plg-research-sample.html?track=${track}${q ? "&q=" + q : ""}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("copyWxBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("17666555167").catch(() => {});
+      toast("已复制标哥企业微信 / 电话：17666555167");
+    });
+
+    /* ==================== Minimal ZH / EN Switch ==================== */
+    const EN_MAP = {
+      navWork: "Work", navServices: "Services", navProcess: "Process", navTeam: "Team", navCta: "Growth Audit",
+      heroKicker: "FLOWFIELD GLOBAL · OVERSEAS COMMERCIAL CONTENT STUDIO",
+      heroSub: "58,936 overseas commerce videos delivered and 43.88M+ single-quarter verified views. Led directly by ex-TV directors, ex-ByteDance/Didi product leads, $10M+ GMV operators, and 5-book AI authors.",
+      heroCta: "Read Free Half-Report", heroSecondary: "Explore Work",
+      m1L: "Single-Quarter Views", m1N: "Verified backend · Sep–Nov 2026",
+      m2L: "Creator-Attributed Orders", m2N: "72,523 items sold · PHP 6.8M GMV",
+      m3L: "Cumulative Videos Delivered", m3N: "Built for 500+ scaled execution",
+      m4L: "Published AI Books", m4N: "Tsinghua / China Machine Press",
+      s1Link: "Request NDA Category Reels ↗",
+      tabUgc: "Creator UGC Commerce (7 Verified)", tabDrama: "Overseas Micro-Drama (TV-Director Moat)",
+      s2Cta: "Request Tailored Proposal →", s2Sample: "Preview Sample Audit ↗",
+      s4Cards: "All 5 Founder Cards ↗",
+      plgSubmit: "Preview First 50% ↗"
+    };
+    const ZH_CACHE = {};
+    document.querySelectorAll("[data-i18n]").forEach(el => { ZH_CACHE[el.dataset.i18n] = el.innerHTML; });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      document.getElementById("langBtn").textContent = lang === "zh" ? "EN" : "中";
+      document.getElementById("heroH1").innerHTML = lang === "zh"
+        ? '把卖点，拍成买点。<br /><span class="dim">让全球好产品，说当地话。</span>'
+        : 'Turn features into desire.<br /><span class="dim">Speak native to every market.</span>';
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (lang === "en" && EN_MAP[k]) el.textContent = EN_MAP[k];
+        else if (lang === "zh" && ZH_CACHE[k]) el.innerHTML = ZH_CACHE[k];
+      });
+      renderChapters();
+      renderReels();
+      syncHud();
+    });
+
+    /* ==================== Init ==================== */
+    renderChapters();
+    renderReels();
+    renderDramas();
+    renderFounders();
+    renderBooks();
+    syncHud();
+  </script>
+</body>
+</html>

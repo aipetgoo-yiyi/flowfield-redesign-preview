@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flowfield 流域科技 — 五位主创电子名片总览</title>
+  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <style>
+    :root { --bg:#FFFFFF; --soft:#F6F6F4; --ink:#111111; --muted:#737373; --line:#E6E6E3; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:"Inter","PingFang SC",-apple-system,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
+    a { color:inherit; text-decoration:none; }
+    .wrap { width:min(1240px,92vw); margin:0 auto; }
+    .nav { height:64px; border-bottom:1px solid var(--line); display:flex; align-items:center; }
+    .nav-in { display:flex; justify-content:space-between; align-items:center; width:100%; }
+    .nav img { height:22px; }
+    .head { padding:56px 0 40px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
+    .kicker { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.1em; color:var(--muted); margin-bottom:12px; }
+    h1 { font-size:clamp(28px,3.6vw,44px); font-weight:600; letter-spacing:-0.035em; }
+    .grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px; padding:44px 0 72px; }
+    .card { display:flex; flex-direction:column; }
+    .photo { aspect-ratio:4/5; border-radius:4px; overflow:hidden; background:var(--soft); }
+    .photo img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .45s ease; }
+    .card:hover .photo img { transform:scale(1.03); }
+    .nm { margin-top:14px; font-size:16px; font-weight:600; display:flex; justify-content:space-between; }
+    .rl { margin-top:4px; font-size:12.5px; color:var(--muted); }
+    .btn { height:38px; padding:0 16px; border:1px solid var(--ink); border-radius:4px; font-size:13px; font-weight:500; display:inline-flex; align-items:center; gap:6px; }
+    @media (max-width:960px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  </style>
+</head>
+<body>
+  <header class="nav"><div class="wrap nav-in"><a href="./v6-official.html"><img src="./assets/web-logo.png" alt="Flowfield" /></a><a class="btn" href="./v6-official.html">← 返回 V6 旗舰官网</a></div></header>
+  <main class="wrap">
+    <section class="head">
+      <div>
+        <div class="kicker">FLOWFIELD · FOUNDING TEAM DIRECTORY</div>
+        <h1>五位全职主创电子名片</h1>
+      </div>
+      <a class="btn" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">试读半份出海调研 ↗</a>
+    </section>
+    <section class="grid">
+      
+        <a class="card" href="./v6-card-biaoge.html">
+          <div class="photo"><img src="./assets/team-biaoge.jpg" alt="刘志标" /></div>
+          <div class="nm"><span>刘志标 · 标哥</span><span>↗</span></div>
+          <div class="rl">联合创始人 · 商务与增长负责人</div>
+        </a>
+      
+        <a class="card" href="./v6-card-mingjian.html">
+          <div class="photo"><img src="./assets/team-mingjian.jpg" alt="明鉴" /></div>
+          <div class="nm"><span>明鉴 · Mario</span><span>↗</span></div>
+          <div class="rl">CEO · 产品与自动化专家</div>
+        </a>
+      
+        <a class="card" href="./v6-card-yebi.html">
+          <div class="photo"><img src="./assets/team-yebi.jpg" alt="也比" /></div>
+          <div class="nm"><span>也比 · Yebi</span><span>↗</span></div>
+          <div class="rl">内容总监 · 资深广电编导</div>
+        </a>
+      
+        <a class="card" href="./v6-card-leo.html">
+          <div class="photo"><img src="./assets/team-leo.jpg" alt="Leo" /></div>
+          <div class="nm"><span>Leo · TikTok Ops</span><span>↗</span></div>
+          <div class="rl">TikTok 运营负责人</div>
+        </a>
+      
+        <a class="card" href="./v6-card-yeadon.html">
+          <div class="photo"><img src="./assets/team-yeadon.jpg" alt="伊登" /></div>
+          <div class="nm"><span>伊登 · Yeadon</span><span>↗</span></div>
+          <div class="rl">CTO · AI Agent 架构师</div>
+        </a>
+      
+    </section>
+  </main>
+</body>
+</html>
