@@ -27,11 +27,11 @@
   </script>
   <style>
     /* ==========================================================================
-       FLOWFIELD V7.4 — MEETING-ALIGNED FLAGSHIP RELEASE
-       1. Compliance & Human Copy: Zero restricted jargon, zero AI defensive tone
-       2. Team-Voted Hero: Concise SEO/GEO positioning + untouched lossless showreel
-       3. Growth Engine: 2-field Lead Capture Modal + ?ref= CPS Referral Attribution
-       4. Full ZH / EN Bilingual Switching across every section, card, modal & footer
+       FLOWFIELD V7.5 — TEXT-FIRST MASTHEAD + NEW ZH/EN BRAND FILM + YEBI INTEGRATED
+       1. Team-Voted Text-First Masthead ABOVE the lossless brand film (SEO/GEO + clarity)
+       2. Auto-switches Hero film between new ZH master & Yebi's EN brand film on EN toggle
+       3. Playable 9:16 AI Overseas Micro-Dramas (Candle Warmer / Earplugs / Borrowed Scent)
+       4. Yebi CCO Official Bio, Documentary Credits & Direct Link to yebi.flowfieldglobal.com
        ========================================================================== */
     :root {
       --obsidian: #070B0A;
@@ -165,22 +165,41 @@
     .site-header.menu-open .burger span:first-child { top: 11px; transform: rotate(45deg); }
     .site-header.menu-open .burger span:last-child { top: 11px; transform: rotate(-45deg); }
 
-    /* ==================== HERO: CONTEXTUAL INTRO + LOSSLESS ORIGINAL SHOWREEL ==================== */
+    /* ==================== HERO: TEXT-FIRST MASTHEAD ABOVE LOSSLESS SHOWREEL ==================== */
     .hero {
       position: relative;
       width: 100%;
-      min-height: 100vh;
-      min-height: 100svh;
       background:
-        radial-gradient(ellipse 70% 50% at 50% 42%, rgba(28, 209, 161, 0.09), transparent 70%),
+        radial-gradient(ellipse 70% 45% at 50% 18%, rgba(28, 209, 161, 0.11), transparent 70%),
         var(--obsidian);
       overflow: hidden;
+      padding: 106px 46px 56px;
+    }
+    .hero-inner {
+      width: min(1160px, 100%);
+      margin: 0 auto;
       display: flex;
       flex-direction: column;
+      gap: 30px;
+    }
+    .hero-masthead {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 36px;
+      align-items: end;
+      color: var(--white);
+    }
+    .hero-right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding-bottom: 4px;
+    }
+    .hero-cta-row {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      padding: 90px 46px 38px;
-      gap: 24px;
+      gap: 12px;
+      flex-wrap: wrap;
     }
     .hero-buffer-bar {
       position: absolute; top: 0; left: 0; height: 2px; width: 38%;
@@ -192,28 +211,31 @@
 
     .hero-stage {
       position: relative;
-      width: min(1060px, 100%);
+      width: 100%;
       aspect-ratio: 16 / 9;
-      max-height: calc(100vh - 256px);
       background: #000;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(28, 209, 161, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 32px 90px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(28, 209, 161, 0.14);
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
     }
     .hero-stage video { width: 100%; height: 100%; object-fit: contain; background: #000; cursor: pointer; }
-
-    .hero-bar {
-      width: min(1060px, 100%);
+    .hero-video-hud {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 28px 22px 16px;
+      background: linear-gradient(180deg, transparent 0%, rgba(7, 11, 10, 0.82) 100%);
       display: flex;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      z-index: 5;
+      gap: 16px;
+      pointer-events: none;
     }
-    .hero-info { color: var(--white); max-width: 680px; }
+    .hero-video-hud > * { pointer-events: auto; }
+    .hero-film-meta { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; color: rgba(255, 255, 255, 0.76); text-transform: uppercase; }
+
     .hero-tag {
       display: inline-flex;
       align-items: center;
@@ -223,25 +245,26 @@
       letter-spacing: 0.11em;
       text-transform: uppercase;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
     .hero-tag-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald-bright); box-shadow: 0 0 10px var(--emerald-bright); }
-    .hero-title { font-size: clamp(28px, 3.2vw, 44px); font-weight: 600; line-height: 1.12; letter-spacing: -0.02em; }
-    .hero-sub { margin-top: 8px; font-size: 14.5px; color: var(--white-2); line-height: 1.6; max-width: 620px; }
+    .hero-title { font-size: clamp(32px, 3.8vw, 52px); font-weight: 600; line-height: 1.14; letter-spacing: -0.025em; }
+    .hero-title .dim { color: rgba(255, 255, 255, 0.56); font-weight: 400; display: block; margin-top: 4px; }
+    .hero-sub { font-size: 15px; color: var(--white-2); line-height: 1.68; }
     .hero-rule {
-      margin-top: 12px; height: 2px; width: 200px; max-width: 100%;
+      margin-top: 16px; height: 2px; width: 220px; max-width: 100%;
       background: linear-gradient(90deg, var(--emerald-bright), var(--gold), transparent);
       transform-origin: left center; animation: ruleSweep 0.85s var(--ease-expo) both;
     }
     @keyframes ruleSweep { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
-    .hero-controls { display: flex; align-items: center; gap: 14px; color: var(--white); flex-shrink: 0; }
+    .hero-controls { display: flex; align-items: center; gap: 10px; color: var(--white); flex-shrink: 0; }
     .sound-toggle {
       display: inline-flex; align-items: center; gap: 8px;
-      font-size: 13px; font-weight: 600; letter-spacing: 0.03em;
-      padding: 10px 18px;
+      font-size: 12.5px; font-weight: 600; letter-spacing: 0.03em;
+      padding: 8px 15px;
       border: 1px solid rgba(28, 209, 161, 0.55);
-      background: rgba(12, 22, 19, 0.82);
+      background: rgba(12, 22, 19, 0.86);
       color: var(--white);
       transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
     }
@@ -362,13 +385,29 @@
     .reel-stat { margin-top: 10px; font-size: 13.5px; color: var(--ink-2); }
     .reel-info .view-link { margin-top: 20px; }
 
-    /* Drama Cards */
-    .drama-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .drama-col { padding: 28px 24px; background: var(--stone-card); border: 1px solid var(--stone-line); border-top: 2px solid var(--emerald); }
-    .drama-col:nth-child(2) { border-top-color: var(--gold-ink); }
+    /* Playable 9:16 AI Micro-Drama Cards (Yebi's Real Works!) */
+    .drama-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+    .drama-card {
+      background: var(--stone-card); border: 1px solid var(--stone-line); padding: 20px;
+      display: flex; flex-direction: column; cursor: pointer;
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .drama-card:hover { transform: translateY(-4px); border-color: var(--emerald); box-shadow: 0 20px 44px rgba(10, 20, 17, 0.11); }
+    .drama-poster {
+      position: relative; width: 210px; margin: 0 auto 18px; aspect-ratio: 9 / 16;
+      padding: 5px; background: var(--obsidian); border: 1px solid rgba(14, 23, 20, 0.24);
+      box-shadow: 0 14px 30px rgba(7, 11, 10, 0.22); overflow: hidden;
+    }
+    .drama-poster img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.45s var(--ease-wk); }
+    .drama-card:hover .drama-poster img { transform: scale(1.03); }
+    .drama-dur {
+      position: absolute; left: 12px; top: 12px; padding: 3px 8px;
+      background: rgba(7, 11, 10, 0.8); color: var(--gold); font-size: 11px; font-weight: 600;
+    }
     .drama-col-k { font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--emerald-deep); }
-    .drama-col-h { margin-top: 10px; font-size: 20px; font-weight: 600; color: var(--ink); }
-    .drama-col-p { margin-top: 10px; font-size: 14.5px; color: var(--ink-2); line-height: 1.68; }
+    .drama-col-h { margin-top: 8px; font-size: 19px; font-weight: 600; color: var(--ink); }
+    .drama-col-p { margin-top: 8px; font-size: 14px; color: var(--ink-2); line-height: 1.65; flex: 1; }
+    .drama-card .view-link { margin-top: 16px; }
 
     /* Localization Spotlight */
     .wide-theater { width: 100%; background: var(--obsidian); display: flex; justify-content: center; position: relative; cursor: pointer; border: 1px solid rgba(14, 23, 20, 0.2); }
@@ -559,12 +598,12 @@
       .header-right { gap: 10px; }
       .header-cta { height: 32px; padding: 0 11px; font-size: 12px; }
       .lang-btn { height: 32px; padding: 0 9px; font-size: 12px; }
-      .hero { min-height: auto; padding: 80px 16px 32px; justify-content: flex-start; gap: 18px; }
-      .hero-stage { width: 100%; max-height: none; }
+      .hero { padding: 86px 16px 36px; }
+      .hero-masthead { grid-template-columns: 1fr; gap: 18px; }
+      .hero-stage { width: 100%; }
+      .hero-film-meta { display: none; }
+      .hero-video-hud { justify-content: flex-end; padding: 16px 12px 10px; }
       .hero-peek { display: none; }
-      .hero-bar { flex-direction: column; align-items: flex-start; gap: 16px; }
-      .hero-controls { width: 100%; justify-content: space-between; }
-      .scroll-ring { width: 46px; height: 46px; }
       .band-dark, .band-stone { padding: 58px 18px; }
       .what-grid-3, .steps-4, .founders-5, .drama-grid-3 { grid-template-columns: 1fr; }
       .proof-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -643,42 +682,49 @@
     </div>
   </nav>
 
-  <!-- ==================== HERO: TEXT CONTEXT + LOSSLESS ORIGINAL VIDEO ==================== -->
+  <!-- ==================== HERO: TEXT-FIRST MASTHEAD ABOVE NEW LOSSLESS BRAND FILM ==================== -->
   <section class="hero" id="top">
     <div class="hero-buffer-bar" id="heroBufBar"></div>
 
-    <div class="hero-stage">
-      <video
-        id="heroVid"
-        poster="./assets/hero-showreel-poster.jpg"
-        muted
-        loop
-        playsinline
-        webkit-playsinline
-        autoplay
-        preload="auto"
-      ></video>
-    </div>
-
-    <div class="hero-bar">
-      <div class="hero-info">
-        <div class="hero-tag"><span class="hero-tag-dot"></span><span data-i18n="heroTag">SHENZHEN · 全球出海商业短视频团队</span></div>
-        <h1 class="hero-title" data-i18n="heroTitle">把卖点，拍成买点。</h1>
-        <p class="hero-sub" data-i18n="heroSub">专注 TikTok Shop 与独立站出海短视频——覆盖达人 UGC 种草、海外剧情带货与多语种本土化交付。</p>
-        <div class="hero-rule"></div>
+    <div class="hero-inner">
+      <div class="hero-masthead">
+        <div>
+          <div class="hero-tag"><span class="hero-tag-dot"></span><span data-i18n="heroTag">SHENZHEN · 全球出海商业短视频团队</span></div>
+          <h1 class="hero-title">
+            <span data-i18n="heroTitle">把卖点，拍成买点。</span>
+            <span class="dim" data-i18n="heroTitleSub">让好产品，说当地话。</span>
+          </h1>
+          <div class="hero-rule"></div>
+        </div>
+        <div class="hero-right-col">
+          <p class="hero-sub" data-i18n="heroSub">
+            累计交付 58,936 条出海视频，单季实测 4,388 万+ 播放。由资深影视编导、8 年跨境实战卖家与 AI 工程师团队全职直管——专注 TikTok Shop 达人 UGC 种草与海外 AI 剧情带货。
+          </p>
+          <div class="hero-cta-row">
+            <button type="button" class="btn-primary" onclick="openLeadModal('hero')" data-i18n="heroPrimaryCta">免费获取产品调研 →</button>
+            <a class="btn-outline-dark" href="#work" data-i18n="heroSecondaryCta">查看实测成片 ↓</a>
+          </div>
+        </div>
       </div>
 
-      <div class="hero-controls">
-        <button class="sound-toggle" id="heroSoundBtn" type="button" data-i18n="soundOff">开启原声 · 00:59</button>
-        <a class="scroll-ring" href="#what" aria-label="向下浏览">
-          <svg class="ring-arc" viewBox="0 0 80 80" fill="none">
-            <circle cx="40" cy="40" r="37" stroke="rgba(229,184,105,0.28)" stroke-width="1.2" />
-            <path d="M40 3 A37 37 0 0 1 77 40" stroke="#1CD1A1" stroke-width="2" />
-          </svg>
-          <svg width="16" height="20" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.6">
-            <path d="M9 1v19M2 13l7 7 7-7" />
-          </svg>
-        </a>
+      <div class="hero-stage">
+        <video
+          id="heroVid"
+          poster="./assets/hero-showreel-poster.jpg"
+          muted
+          loop
+          playsinline
+          webkit-playsinline
+          autoplay
+          preload="auto"
+        ></video>
+        <div class="hero-video-hud">
+          <span class="hero-film-meta" data-i18n="filmMeta">OFFICIAL BRAND FILM · 01:00 · DIRECTED BY YEBI</span>
+          <div class="hero-controls">
+            <button class="sound-toggle" id="heroSoundBtn" type="button" data-i18n="soundOff">开启原声 · 01:00</button>
+            <button class="sound-toggle" id="heroFsBtn" type="button" data-i18n="btnFs">全屏</button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -811,30 +857,53 @@
         </div>
       </div>
 
-      <!-- Tab 2: Overseas Story / Micro-Drama Commerce -->
+      <!-- Tab 2: REAL PLAYABLE Overseas AI Micro-Dramas (Directed by Yebi!) -->
       <div class="work-panel" data-wpanel="drama" style="display:none;">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;margin-bottom:28px;">
           <p style="max-width:680px;font-size:15.5px;color:var(--ink-2);line-height:1.72;" data-i18n="dramaIntro">
-            由资深影视编导带队制作：用 45–60 秒真人情景短剧、3D 创意动画与反转故事，帮高客单品牌与难拍功能品做出差异化转化。为保护客户商业机密，以下为脱敏方向，完整实测样片支持 1v1 预约查看。
+            由首席内容官 也比（AIGC 编剧、导演）领衔创作：用 45–75 秒海外 AI 剧情短剧，把产品卖点藏进强情绪反转里，帮高客单品牌与家居/香氛/功能品打开差异化转化。点击下方海报直接观看完整成片。
           </p>
-          <button type="button" class="btn-stone-solid" onclick="openLeadModal('drama')" data-i18n="dramaCta">预约看剧情实测样片 →</button>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="btn-stone-solid" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer" data-i18n="yebiSiteBtn">也比完整导演作品集 ↗</a>
+            <button type="button" class="btn-stone-solid" style="background:var(--emerald-deep);border-color:var(--emerald-deep);" onclick="openLeadModal('drama')" data-i18n="dramaCta">定制同款剧情带货 →</button>
+          </div>
         </div>
         <div class="drama-grid-3">
-          <div class="drama-col">
-            <div class="drama-col-k">LIVE MICRO-DRAMA · 55S</div>
-            <h4 class="drama-col-h" data-i18n="d1h">大码女装 · 婚礼自信反转剧</h4>
-            <p class="drama-col-p" data-i18n="d1p">闺蜜聚会焦虑开场，自然切入剪裁与面料垂感特写，结尾回头率反转引爆评论区问链接。</p>
-          </div>
-          <div class="drama-col">
-            <div class="drama-col-k">3D STORY · 45S</div>
-            <h4 class="drama-col-h" data-i18n="d2h">宠物智能用品 · 拟人化 3D 吐槽</h4>
-            <p class="drama-col-p" data-i18n="d2p">趣味 3D 宠物视角切入痛点，丝滑转场实景产品特写，高完播且严格保持产品外观一致。</p>
-          </div>
-          <div class="drama-col">
-            <div class="drama-col-k">TWIST SITCOM · 50S</div>
-            <h4 class="drama-col-h" data-i18n="d3h">欧美家居软装 · 房东查房反转</h4>
-            <p class="drama-col-p" data-i18n="d3p">租房突击检查喜剧冲突，30 秒免打孔改造氛围空间，适合冷门或难拍功能品破局种草。</p>
-          </div>
+          <article class="drama-card" onclick="openDrama(0)">
+            <div class="drama-poster">
+              <img src="./assets/poster-drama-diffuser.webp" alt="无火香薰 AI 海外短剧" loading="lazy" />
+              <span class="drama-dur num">01:15</span>
+              <span class="reel-play-badge"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg></span>
+            </div>
+            <div class="drama-col-k">AI MICRODRAMA · HOME FRAGRANCE</div>
+            <h4 class="drama-col-h" data-i18n="d1h">《无火香薰》· 宿舍禁火反转剧</h4>
+            <p class="drama-col-p" data-i18n="d1p">室友们又闻到了蜡烛的香气。这一次，谁也找不到火苗。自然带出融蜡灯无明火核心卖点。</p>
+            <span class="view-link"><span data-i18n="watchDrama">点击播放完整短剧</span> <span class="arr">→</span></span>
+          </article>
+
+          <article class="drama-card" onclick="openDrama(1)">
+            <div class="drama-poster">
+              <img src="./assets/poster-drama-earplugs.webp" alt="耳塞 AI 海外短剧" loading="lazy" />
+              <span class="drama-dur num">00:50</span>
+              <span class="reel-play-badge"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg></span>
+            </div>
+            <div class="drama-col-k">AI MICRODRAMA · NOISE RELIEF</div>
+            <h4 class="drama-col-h" data-i18n="d2h">《耳塞》· 圣诞家庭吵闹喜剧</h4>
+            <p class="drama-col-p" data-i18n="d2p">圣诞树旁，一家人吵成一团。她戴上耳塞，笑着问「刚才有人说话吗？」——强共鸣情绪转化。</p>
+            <span class="view-link"><span data-i18n="watchDrama">点击播放完整短剧</span> <span class="arr">→</span></span>
+          </article>
+
+          <article class="drama-card" onclick="openDrama(2)">
+            <div class="drama-poster">
+              <img src="./assets/poster-drama-tea.webp" alt="绿茶 AI 海外短剧" loading="lazy" />
+              <span class="drama-dur num">00:49</span>
+              <span class="reel-play-badge"><svg width="11" height="11" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5l10 5.5-10 5.5V2.5z"/></svg></span>
+            </div>
+            <div class="drama-col-k">AI MICRODRAMA · FRAGRANCE TWIST</div>
+            <h4 class="drama-col-h" data-i18n="d3h">《绿茶》· 香水抓马悬念剧</h4>
+            <p class="drama-col-p" data-i18n="d3p">她偷偷喷了他女友的香水。门一开，香水的主人回来了——极高完播与评论区讨论度。</p>
+            <span class="view-link"><span data-i18n="watchDrama">点击播放完整短剧</span> <span class="arr">→</span></span>
+          </article>
         </div>
       </div>
 
@@ -990,10 +1059,10 @@
           <div class="f-role" data-i18n="f2r">CEO · 产品与自动化</div>
           <p class="f-ped" data-i18n="f2p">前滴滴、字节跳动产品经理，RPA 与 AI 自动化专家，多本 AI 专著编委。</p>
         </a>
-        <a class="f-col" href="./v6-card-yebi.html">
+        <a class="f-col" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
           <div class="f-name"><span data-i18n="f3n">也比</span><span>↗</span></div>
-          <div class="f-role" data-i18n="f3r">内容总监 · 资深影视编导</div>
-          <p class="f-ped" data-i18n="f3p">原电视台资深编导，主导海外剧情带货创意与成片节奏、画面质感把关。</p>
+          <div class="f-role" data-i18n="f3r">CCO · AIGC 编剧、导演</div>
+          <p class="f-ped" data-i18n="f3p">曾任《觅寻西关美》编导，参与央视网《我和我的邻居》、广东卫视《湾区故事》纪录片拍摄；现主导海外 AI 短剧与品牌短片创作。</p>
         </a>
         <a class="f-col" href="./v6-card-leo.html">
           <div class="f-name"><span>Leo</span><span>↗</span></div>
@@ -1175,9 +1244,11 @@
         navCta: "免费获取调研 ↗", navCards: "主创名片 ↗", navLead: "获取产品出海调研 ↗",
         directContact: "DIRECT CONTACT · 商务直连标哥", callNow: "一键拨号", biaogeCard: "标哥名片 ↗", allCards: "全员名片",
         footerCity: "Flowfield 流域科技 · 深圳", footerStats: "单季 4,388 万+ 播放 · 累计交付 58,936 条出海视频",
-        heroTag: "SHENZHEN · 全球出海商业短视频团队", heroTitle: "把卖点，拍成买点。",
-        heroSub: "专注 TikTok Shop 与独立站出海短视频——覆盖达人 UGC 种草、海外剧情带货与多语种本土化交付。",
-        soundOff: "开启原声 · 00:59", soundOn: "关闭原声",
+        heroTag: "SHENZHEN · 全球出海商业短视频团队", heroTitle: "把卖点，拍成买点。", heroTitleSub: "让好产品，说当地话。",
+        heroSub: "累计交付 58,936 条出海视频，单季实测 4,388 万+ 播放。由资深影视编导、8 年跨境实战卖家与 AI 工程师团队全职直管——专注 TikTok Shop 达人 UGC 种草与海外 AI 剧情带货。",
+        heroPrimaryCta: "免费获取产品调研 →", heroSecondaryCta: "查看实测成片 ↓",
+        filmMeta: "OFFICIAL BRAND FILM · 01:00 · DIRECTED BY YEBI",
+        soundOff: "开启原声 · 01:00", soundOn: "关闭原声", btnFs: "全屏",
         whatKicker: "WHO WE ARE · 我们是谁", whatLead1: "不做空泛概念，只交付能跑出真实数据的", whatLeadHl: "优质出海短视频", whatLeadEnd: "。",
         whatSub: "5 位全职主创直接带项目——资深影视编导把关画面与节奏，跨境卖家与 TikTok 操盘手把关卖点与转化，AI 工程师把关批量稳定交付。",
         w1h: "达人 UGC 种草视频", w1p: "欧美与东南亚自然光实拍开箱、痛点展示与多角度测爆，稳定供给品牌主号与多账号矩阵。",
@@ -1192,11 +1263,11 @@
         r2tag: "+EU · 礼赠开箱 · 质感特写", r2h: "复古皮质斜挎包 · 礼盒拆箱与微距质感", r2s: "自然光皮纹细节 · 礼赠高客单实拍风格",
         r3tag: "+US · 60.3万 实测播放", r3h: "多卡位腕带零钱包 · 第一视角现金实装", r3s: "点赞 1,398 · 收藏 368 · 转发 202",
         watchHd: "开声观看原片",
-        dramaIntro: "由资深影视编导带队制作：用 45–60 秒真人情景短剧、3D 创意动画与反转故事，帮高客单品牌与难拍功能品做出差异化转化。为保护客户商业机密，以下为脱敏方向，完整实测样片支持 1v1 预约查看。",
-        dramaCta: "预约看剧情实测样片 →",
-        d1h: "大码女装 · 婚礼自信反转剧", d1p: "闺蜜聚会焦虑开场，自然切入剪裁与面料垂感特写，结尾回头率反转引爆评论区问链接。",
-        d2h: "宠物智能用品 · 拟人化 3D 吐槽", d2p: "趣味 3D 宠物视角切入痛点，丝滑转场实景产品特写，高完播且严格保持产品外观一致。",
-        d3h: "欧美家居软装 · 房东查房反转", d3p: "租房突击检查喜剧冲突，30 秒免打孔改造氛围空间，适合冷门或难拍功能品破局种草。",
+        dramaIntro: "由首席内容官 也比（AIGC 编剧、导演）领衔创作：用 45–75 秒海外 AI 剧情短剧，把产品卖点藏进强情绪反转里，帮高客单品牌与家居/香氛/功能品打开差异化转化。点击下方海报直接观看完整成片。",
+        yebiSiteBtn: "也比完整导演作品集 ↗", dramaCta: "定制同款剧情带货 →", watchDrama: "点击播放完整短剧",
+        d1h: "《无火香薰》· 宿舍禁火反转剧", d1p: "室友们又闻到了蜡烛的香气。这一次，谁也找不到火苗。自然带出融蜡灯无明火核心卖点。",
+        d2h: "《耳塞》· 圣诞家庭吵闹喜剧", d2p: "圣诞树旁，一家人吵成一团。她戴上耳塞，笑着问「刚才有人说话吗？」——强共鸣情绪转化。",
+        d3h: "《绿茶》· 香水抓马悬念剧", d3p: "她偷偷喷了他女友的香水。门一开，香水的主人回来了——极高完播与评论区讨论度。",
         locPlay: "开声看完整实拍 →", locTitle: "同一条黑裙，三种心动。", locSub: "墨西哥 / 美国 / 马来西亚本土化表达",
         craftKicker: "VISUAL STANDARD · 画质与细节对比", craftH: "左右拖动，直接对比粗糙批量片与流域商业成片的细节差距。",
         craftP: "自然街头光影、面料织纹与五金细节清晰锁定，减少塑胶感和画面畸变带来的欧美信息流高跳失。",
@@ -1216,7 +1287,7 @@
         teamHub: "查看 5 人电子名片总览",
         f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "8 年跨境卖家一线实战，熟悉亚马逊与 TikTok 卖家需求，统筹选品与交付对接。",
         f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "前滴滴、字节跳动产品经理，RPA 与 AI 自动化专家，多本 AI 专著编委。",
-        f3n: "也比", f3r: "内容总监 · 资深影视编导", f3p: "原电视台资深编导，主导海外剧情带货创意与成片节奏、画面质感把关。",
+        f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "曾任《觅寻西关美》编导，参与央视网《我和我的邻居》、广东卫视《湾区故事》纪录片拍摄；现主导海外 AI 短剧与品牌短片创作。",
         f4r: "TikTok 运营负责人", f4p: "5 年 TikTok 实战经验，千万级 GMV 操盘手，主导矩阵测爆与数据复盘。",
         f5n: "伊登", f5r: "CTO · AI Agent 架构师", f5p: "清华大学出版社 AI 专著作者，负责内容生产中台建设与企业 FDE 对接。",
         booksKicker: "PUBLISHED BOOKS · 团队参与编著五本 AI 专著（京东图书可核验）", jdVerify: "京东核验 ↗",
@@ -1234,9 +1305,11 @@
         navCta: "Get Product Brief ↗", navCards: "Team Cards ↗", navLead: "Get Product Brief ↗",
         directContact: "DIRECT CONTACT · BILLY LIU (CO-FOUNDER)", callNow: "Call +86", biaogeCard: "Billy's Card ↗", allCards: "All Cards",
         footerCity: "Flowfield Global · Shenzhen HQ", footerStats: "43.88M Quarterly Views · 58,936 Commerce Videos Delivered",
-        heroTag: "SHENZHEN · GLOBAL COMMERCE VIDEO STUDIO", heroTitle: "Turn Product Specs Into Buying Impulse.",
-        heroSub: "Built for TikTok Shop & DTC brands — creator-style UGC, story commerce ads, and native multi-market video production.",
-        soundOff: "Unmute Reel · 00:59", soundOn: "Mute Audio",
+        heroTag: "SHENZHEN · GLOBAL COMMERCE VIDEO STUDIO", heroTitle: "Turn Selling Points Into Reasons to Buy.", heroTitleSub: "Make Great Products Speak Local.",
+        heroSub: "58,936 overseas commerce videos delivered & 43.88M quarterly verified views. Led hands-on by seasoned film directors, 8-year cross-border sellers & AI engineers.",
+        heroPrimaryCta: "Get Product Brief →", heroSecondaryCta: "Watch Verified Work ↓",
+        filmMeta: "OFFICIAL BRAND FILM (EN) · 01:00 · DIRECTED BY YEBI",
+        soundOff: "Unmute Reel · 01:00", soundOn: "Mute Audio", btnFs: "Fullscreen",
         whatKicker: "WHO WE ARE", whatLead1: "No hype—just scalable ", whatLeadHl: "high-converting commerce videos", whatLeadEnd: " backed by real GMV data.",
         whatSub: "Five full-time founders lead every project directly: seasoned film direction for visual craft, veteran cross-border sellers & TikTok operators for conversion, and AI engineers for reliable scale.",
         w1h: "Creator-Style UGC", w1p: "Natural-light unboxings, real usage demos, and hook testing engineered for US, EU, and SEA TikTok Shop & paid social feeds.",
@@ -1251,11 +1324,11 @@
         r2tag: "+EU · GIFT UNBOXING · MACRO CRAFT", r2h: "Vintage Leather Crossbody · Detail Showcase", r2s: "True-to-life leather grain · High-ticket gifting style",
         r3tag: "+US · 603K VERIFIED VIEWS", r3h: "Wristlet Card Wallet · POV Capacity Test", r3s: "1,398 Likes · 368 Saves · 202 Shares",
         watchHd: "Watch Full Video",
-        dramaIntro: "Led by experienced commercial directors: 45–60s micro-dramas, 3D narratives, and twist comedy designed for high-AOV brands. Client footage is kept confidential—book a 1-on-1 session to view full case reels.",
-        dramaCta: "Book Private Reel Preview →",
-        d1h: "Plus-Size Apparel · Wedding Twist Story", d1p: "Opens with relatable wardrobe anxiety, locks onto tailoring & fabric drape, closes with a confidence twist driving comment inquiries.",
-        d2h: "Smart Pet Gear · 3D POV Comedy", d2p: "Witty 3D pet perspective transitioning seamlessly into real product shots with 100% hardware accuracy.",
-        d3h: "Home Decor · Landlord Inspection Twist", d3p: "Comedic surprise visit showcasing a 30-second drill-free room makeover—ideal for functional or niche SKUs.",
+        dramaIntro: "Written & directed by CCO Yebi (AI Screenwriter & Director): 45–75s shoppable micro-dramas that weave product benefits into emotional twists. Tap any poster below to watch full reels.",
+        yebiSiteBtn: "Yebi's Full Director Site ↗", dramaCta: "Commission a Story Ad →", watchDrama: "Watch Full Micro-Drama",
+        d1h: "The Candle Warmer · Dorm Twist (1:15)", d1p: "Her roommates smell the candle again—yet nobody can find a flame. Naturally showcases flameless candle warmer safety.",
+        d2h: "Earplugs · Christmas Family Chaos (0:50)", d2p: "Around the Christmas tree, the whole family argues. She puts in her earplugs and smiles: 'Did someone say something?'",
+        d3h: "The Borrowed Scent · Twist Drama (0:49)", d3p: "She sneaks a spray of his girlfriend's perfume. The door opens—the owner walks right in. Engineered for max completion.",
         locPlay: "Watch With Sound →", locTitle: "One Black Dress. Three Local Desires.", locSub: "Mexico / United States / Malaysia Native Angles",
         craftKicker: "VISUAL STANDARD · SIDE-BY-SIDE COMPARE", craftH: "Drag to compare generic low-res batch clips vs. Flowfield commercial output.",
         craftP: "Natural street lighting, woven fabric texture, and matte hardware locked frame-by-frame to avoid early feed drop-off.",
@@ -1275,7 +1348,7 @@
         teamHub: "View All 5 Founder Cards",
         f1n: "Billy Liu", f1r: "Co-Founder · Business & Growth", f1p: "8 years frontline cross-border selling across Amazon & TikTok; oversees product fit and client delivery.",
         f2n: "Mingjian", f2r: "CEO · Product & Automation", f2p: "Ex-DiDi & ByteDance PM, RPA & AI automation specialist, co-author of multiple AI books.",
-        f3n: "Yebi", f3r: "Content Director · Commercial Director", f3p: "Former broadcast television director leading overseas story commerce and visual quality control.",
+        f3n: "Yebi", f3r: "CCO · AI Screenwriter & Director", f3p: "Documentary crew on CCTV's 'Me & My Neighbors' & Guangdong TV's 'Bay Area Stories'; now directs global AI shoppable micro-dramas & brand films.",
         f4r: "Head of TikTok Operations", f4p: "5 years TikTok growth veteran with multi-million GMV track record; leads creative testing & scaling.",
         f5n: "Yeadon", f5r: "CTO · AI Agent Architect", f5p: "Published Tsinghua Univ. Press AI author leading Flowfield's production engine & enterprise FDE.",
         booksKicker: "PUBLISHED METHODOLOGY · 5 AI BOOKS CO-AUTHORED BY OUR TEAM", jdVerify: "Verify on JD ↗",
@@ -1289,6 +1362,10 @@
         doneTag: "REQUEST RECEIVED", doneTitle: "Connect with Billy via WhatsApp or WeCom for fastest delivery", copyBrief: "Copy Brief Summary"
       }
     };
+
+    const heroSrcZh = "./assets/hero-showreel-yebi.mp4";
+    const heroSrcEn = "https://yebi.flowfieldglobal.com/api/team/corporate-en.mp4";
+    function currentHeroSrc() { return LANG === "en" ? heroSrcEn : heroSrcZh; }
 
     function applyLang(lang) {
       LANG = lang;
@@ -1305,6 +1382,14 @@
       document.getElementById("leadContact").placeholder = lang === "en"
         ? "Your work Email, WhatsApp, or WeChat"
         : "国内请留微信号或手机号，海外请留 Email";
+      // Auto-switch Hero Brand Film between updated ZH master & Yebi's EN version!
+      const desired = currentHeroSrc();
+      if (heroVid.getAttribute("src") !== desired) {
+        const wasMuted = heroVid.muted;
+        heroVid.src = desired;
+        heroVid.muted = wasMuted;
+        heroVid.play().catch(() => {});
+      }
       if (!heroVid.muted) heroSoundBtn.textContent = dict.soundOn;
     }
     document.getElementById("langBtn").addEventListener("click", () => applyLang(LANG === "zh" ? "en" : "zh"));
@@ -1313,11 +1398,15 @@
     const heroVid = document.getElementById("heroVid");
     const heroBufBar = document.getElementById("heroBufBar");
     const heroSoundBtn = document.getElementById("heroSoundBtn");
-    const heroSrc = "./assets/hero-showreel-yebi.mp4";
-    heroVid.src = heroSrc;
+    heroVid.src = currentHeroSrc();
     heroVid.play().catch(() => {});
     heroVid.addEventListener("playing", () => heroBufBar.classList.add("done"));
     heroVid.addEventListener("canplay", () => heroBufBar.classList.add("done"));
+
+    document.getElementById("heroFsBtn").addEventListener("click", () => {
+      if (heroVid.requestFullscreen) heroVid.requestFullscreen().catch(() => {});
+      else if (heroVid.webkitEnterFullscreen) heroVid.webkitEnterFullscreen();
+    });
 
     heroSoundBtn.addEventListener("click", () => {
       if (heroVid.muted) {
@@ -1440,12 +1529,32 @@
     }
     window.openReel = openReel;
 
+    const DRAMAS = [
+      { tagZh: "AI 海外短剧 · 01:15 · AI 制作：也比", tagEn: "AI MICRODRAMA · 01:15 · DIRECTED BY YEBI", titleZh: "《无火香薰》· 宿舍禁火反转剧", titleEn: "The Candle Warmer · AI Micro-Drama", metaZh: "室友们又闻到了蜡烛的香气。这一次，谁也找不到火苗。", metaEn: "Her roommates smell the candle again—yet nobody can find a flame.", src: "https://yebi.flowfieldglobal.com/api/team/diffuser.mp4", poster: "./assets/poster-drama-diffuser.webp" },
+      { tagZh: "AI 海外短剧 · 00:50 · AI 制作：也比", tagEn: "AI MICRODRAMA · 00:50 · DIRECTED BY YEBI", titleZh: "《耳塞》· 圣诞家庭吵闹喜剧", titleEn: "Earplugs · AI Micro-Drama", metaZh: "圣诞树旁，一家人吵成一团。她戴上耳塞，笑着问「刚才有人说话吗？」", metaEn: "Around the Christmas tree, the family argues. She smiles: 'Did someone say something?'", src: "https://yebi.flowfieldglobal.com/api/team/earplugs.mp4", poster: "./assets/poster-drama-earplugs.webp" },
+      { tagZh: "AI 海外短剧 · 00:49 · AI 制作：也比", tagEn: "AI MICRODRAMA · 00:49 · DIRECTED BY YEBI", titleZh: "《绿茶》· 香水抓马悬念剧", titleEn: "The Borrowed Scent · AI Micro-Drama", metaZh: "她偷偷喷了他女友的香水。门一开，香水的主人回来了。", metaEn: "She sneaks a spray of his girlfriend's perfume. The door opens—the owner walks right in.", src: "https://yebi.flowfieldglobal.com/api/team/tea.mp4", poster: "./assets/poster-drama-tea.webp" }
+    ];
+    function openDrama(idx) {
+      const r = DRAMAS[idx];
+      vmClean.className = "video-modal-clean portrait";
+      document.getElementById("vmTag").textContent = LANG === "en" ? r.tagEn : r.tagZh;
+      document.getElementById("vmTitle").textContent = LANG === "en" ? r.titleEn : r.titleZh;
+      document.getElementById("vmMeta").textContent = LANG === "en" ? r.metaEn : r.metaZh;
+      vmPlayer.src = r.src;
+      vmPlayer.poster = r.poster;
+      vmPlayer.muted = false;
+      vModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+      vmPlayer.play().catch(() => {});
+    }
+    window.openDrama = openDrama;
+
     function openBrandSegment(sec) {
       vmClean.className = "video-modal-clean wide";
       document.getElementById("vmTag").textContent = "+MX · +US · +MY";
       document.getElementById("vmTitle").textContent = LANG === "en" ? "One Black Dress. Three Local Desires." : "同一条黑裙，三种心动。";
       document.getElementById("vmMeta").textContent = "Mexico ¿Y la espalda? · USA Skip the heels. · Malaysia Satu gaun, dua gaya.";
-      vmPlayer.src = heroSrc;
+      vmPlayer.src = currentHeroSrc();
       vmPlayer.poster = "./assets/proof-one-dress-3countries.jpg";
       vmPlayer.muted = false;
       vModal.classList.add("open");
