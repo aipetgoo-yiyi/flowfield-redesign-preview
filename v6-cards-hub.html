@@ -1,77 +1,114 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Flowfield 流域科技 — 五位主创电子名片总览</title>
-  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flowfield+ 流域科技 — 五位主创电子名片总览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070B0A'/%3E%3Cpath d='M7 21c4-6 7-10 11-10 3 0 5 3 7 6' stroke='%231CD1A1' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='11' r='2.5' fill='%23E5B869'/%3E%3C/svg%3E" />
+  <link href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#FFFFFF; --soft:#F6F6F4; --ink:#111111; --muted:#737373; --line:#E6E6E3; }
-    * { box-sizing:border-box; margin:0; padding:0; }
-    body { font-family:"Inter","PingFang SC",-apple-system,sans-serif; background:var(--bg); color:var(--ink); -webkit-font-smoothing:antialiased; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(1240px,92vw); margin:0 auto; }
-    .nav { height:64px; border-bottom:1px solid var(--line); display:flex; align-items:center; }
-    .nav-in { display:flex; justify-content:space-between; align-items:center; width:100%; }
-    .nav img { height:22px; }
-    .head { padding:56px 0 40px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:flex-end; gap:20px; flex-wrap:wrap; }
-    .kicker { font-family:ui-monospace,Menlo,monospace; font-size:11.5px; letter-spacing:0.1em; color:var(--muted); margin-bottom:12px; }
-    h1 { font-size:clamp(28px,3.6vw,44px); font-weight:600; letter-spacing:-0.035em; }
-    .grid { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:22px; padding:44px 0 72px; }
-    .card { display:flex; flex-direction:column; }
-    .photo { aspect-ratio:4/5; border-radius:4px; overflow:hidden; background:var(--soft); }
-    .photo img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .45s ease; }
-    .card:hover .photo img { transform:scale(1.03); }
-    .nm { margin-top:14px; font-size:16px; font-weight:600; display:flex; justify-content:space-between; }
-    .rl { margin-top:4px; font-size:12.5px; color:var(--muted); }
-    .btn { height:38px; padding:0 16px; border:1px solid var(--ink); border-radius:4px; font-size:13px; font-weight:500; display:inline-flex; align-items:center; gap:6px; }
-    @media (max-width:960px) { .grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+    :root {
+      --obsidian: #070B0A; --forest: #0C1613; --forest-card: #12201C; --forest-line: rgba(255, 255, 255, 0.12);
+      --stone: #EFECE5; --stone-card: #F8F6F1; --stone-line: rgba(14, 23, 20, 0.14);
+      --ink: #0E1714; --ink-2: #2D3D38;
+      --white: #FFFFFF; --white-2: rgba(255, 255, 255, 0.78);
+      --emerald: #0EA57A; --emerald-bright: #1CD1A1; --emerald-deep: #0B7A5A;
+      --gold: #E5B869; --gold-ink: #8E6116;
+      --font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--obsidian); color: var(--white); -webkit-font-smoothing: antialiased; min-height: 100vh; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1220px, 92vw); margin: 0 auto; }
+    .nav { height: 74px; border-bottom: 1px solid var(--forest-line); display: flex; align-items: center; background: rgba(7, 11, 10, 0.92); }
+    .nav-in { display: flex; justify-content: space-between; align-items: center; width: 100%; gap: 14px; }
+    .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 18px; font-weight: 700; }
+    .brand-plus { color: var(--emerald-bright); }
+    .btn { height: 38px; padding: 0 16px; border: 1px solid rgba(255, 255, 255, 0.24); font-size: 13px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s ease; }
+    .btn:hover { border-color: var(--emerald-bright); color: var(--emerald-bright); }
+    .btn-primary { background: var(--emerald-bright); color: var(--obsidian); border-color: var(--emerald-bright); }
+    .btn-primary:hover { background: #36E3B6; color: var(--obsidian); }
+
+    .head { padding: 54px 0 38px; border-bottom: 1px solid var(--forest-line); display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.025em; }
+    .sub { margin-top: 8px; font-size: 15px; color: var(--white-2); }
+
+    .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding: 40px 0 72px; }
+    .card { background: var(--forest-card); border: 1px solid var(--forest-line); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
+    .card:hover { transform: translateY(-5px); border-color: var(--emerald-bright); }
+    .photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--obsidian); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.45s ease; }
+    .card:hover .photo img { transform: scale(1.04); }
+    .card-b { padding: 16px 15px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .nm { font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
+    .nm span:last-child { color: var(--emerald-bright); font-size: 14px; }
+    .rl { font-size: 12px; font-weight: 600; color: var(--gold); }
+    .pd { margin-top: 4px; font-size: 12.5px; color: var(--white-2); line-height: 1.55; }
+
+    @media (max-width: 1040px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    @media (max-width: 640px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; } }
   </style>
 </head>
 <body>
-  <header class="nav"><div class="wrap nav-in"><a href="./v7-wk.html"><img src="./assets/web-logo.png" alt="Flowfield" /></a><a class="btn" href="./v7-wk.html">← 返回 V6 旗舰官网</a></div></header>
+  <header class="nav">
+    <div class="wrap nav-in">
+      <a class="brand" href="./v7-wk.html"><svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 20C8.5 13 12 8.5 16.5 8.5C20 8.5 21.8 11.8 24 15.5" stroke="#1CD1A1" stroke-width="2.6" stroke-linecap="round"/><path d="M4 24C9.5 19.5 13.5 16.5 18 16.5C20.5 16.5 22.5 18 24 19.5" stroke="#E5B869" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/><circle cx="22" cy="7.5" r="2.2" fill="#E5B869"/></svg><span>Flowfield 流域科技<span class="brand-plus">+</span></span></a>
+      <a class="btn" href="./v7-wk.html">← 返回官网首页</a>
+    </div>
+  </header>
   <main class="wrap">
     <section class="head">
       <div>
-        <div class="kicker">FLOWFIELD · FOUNDING TEAM DIRECTORY</div>
+        <div class="kicker">FLOWFIELD · CORE FOUNDING TEAM</div>
         <h1>五位全职主创电子名片</h1>
+        <p class="sub">头像、职务与个人主页严格一一对应，点击直达完整履历与联系方式。</p>
       </div>
-      <a class="btn" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">获取产品出海调研 ↗</a>
+      <a class="btn btn-primary" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">免费试读出海调研报告 ↗</a>
     </section>
     <section class="grid">
-      
-        <a class="card" href="./v6-card-biaoge.html">
-          <div class="photo"><img src="./assets/team-biaoge.jpg" alt="刘志标" /></div>
-          <div class="nm"><span>刘志标 · 标哥</span><span>↗</span></div>
-          <div class="rl">联合创始人 · 商务与增长负责人</div>
-        </a>
-      
-        <a class="card" href="./v6-card-mingjian.html">
-          <div class="photo"><img src="./assets/team-mingjian.jpg" alt="明鉴" /></div>
-          <div class="nm"><span>明鉴 · Mario</span><span>↗</span></div>
-          <div class="rl">CEO · 产品与自动化专家</div>
-        </a>
-      
-        <a class="card" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
-          <div class="photo"><img src="./assets/team-yebi.jpg" alt="也比" /></div>
-          <div class="nm"><span>也比 · Yebi</span><span>↗</span></div>
-          <div class="rl">CCO · AIGC 编剧、导演（个人作品集）</div>
-        </a>
-      
-        <a class="card" href="./v6-card-leo.html">
-          <div class="photo"><img src="./assets/team-leo.jpg" alt="Leo" /></div>
-          <div class="nm"><span>Leo · TikTok Ops</span><span>↗</span></div>
+      <a class="card" href="./v6-card-leo.html">
+        <div class="photo"><img src="./assets/team-leo.jpg" alt="Leo" /></div>
+        <div class="card-b">
+          <div class="nm"><span>Leo</span><span>↗</span></div>
           <div class="rl">TikTok 运营负责人</div>
-        </a>
-      
-        <a class="card" href="./v6-card-yeadon.html">
-          <div class="photo"><img src="./assets/team-yeadon.jpg" alt="伊登" /></div>
+          <p class="pd">千万级 GMV 操盘手，主导达人 UGC 测爆与矩阵放量。</p>
+        </div>
+      </a>
+      <a class="card" href="./v6-card-biaoge.html">
+        <div class="photo"><img src="./assets/team-biaoge.jpg" alt="标哥 · 刘志标" /></div>
+        <div class="card-b">
+          <div class="nm"><span>标哥 · 刘志标</span><span>↗</span></div>
+          <div class="rl">联合创始人 · 商务与增长</div>
+          <p class="pd">8 年跨境卖家实战，统筹选品诊断与规模交付。</p>
+        </div>
+      </a>
+      <a class="card" href="./v6-card-mingjian.html">
+        <div class="photo"><img src="./assets/team-mingjian.jpg" alt="明鉴 · Mario" /></div>
+        <div class="card-b">
+          <div class="nm"><span>明鉴 · Mario</span><span>↗</span></div>
+          <div class="rl">CEO · 产品与自动化</div>
+          <p class="pd">前滴滴、字节产品经理，RPA 与 AI 自动化专家。</p>
+        </div>
+      </a>
+      <a class="card" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
+        <div class="photo"><img src="./assets/team-yebi.jpg" alt="也比 · Yebi" /></div>
+        <div class="card-b">
+          <div class="nm"><span>也比 · Yebi</span><span>↗</span></div>
+          <div class="rl">CCO · AIGC 编剧、导演</div>
+          <p class="pd">央视网/广东卫视纪录片主创，领衔海外 AI 短剧。</p>
+        </div>
+      </a>
+      <a class="card" href="./v6-card-yeadon.html">
+        <div class="photo"><img src="./assets/team-yeadon.jpg" alt="伊登 · Yeadon" /></div>
+        <div class="card-b">
           <div class="nm"><span>伊登 · Yeadon</span><span>↗</span></div>
           <div class="rl">CTO · AI Agent 架构师</div>
-        </a>
-      
+          <p class="pd">清华社 AI 专著作者，负责智能体生产中台研发。</p>
+        </div>
+      </a>
     </section>
   </main>
 </body>
 </html>
-

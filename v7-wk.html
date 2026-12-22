@@ -24,14 +24,13 @@
   </script>
   <style>
     /* ==========================================================================
-       FLOWFIELD V7.6 — 12/21 MEETING CONSENSUS EDITION
-       1. Bigger Brand Logo + Larger Nav Typography + Top-Right Console Jump Link
-       2. Centered Hero Masthead (Text First) + True 1080p ZH/EN Brand Film
-       3. UGC Tab Led by Leo + Drama Tab Led by Yebi (3 Playable AI Micro-Dramas)
-       4. Multi-Country Localization Comparison Grid (MX / US / MY)
-       5. Email-First Lead Capture + Option 3 "Direct Contact Biao Ge"
-       6. Interactive 5-Founder HTML Portrait Cards (Zero Photo/Text Mismatch!)
-       7. Unified 5-Book Pedestal Styling + "购书链接" + Streamlined 1-2-3 Services
+       FLOWFIELD V7.7 — 12/21 MEETING COMPLETE EDITION
+       1. Bigger Brand Logo + Larger Nav + Top-Right Console Jump & Dashboard Preview
+       2. Centered Hero Masthead + True 1080p ZH/EN Film + Inline Email-First Hook Bar
+       3. UGC Tab (Leo) + Drama Tab (Yebi, 3 Playable Micro-Dramas) + Clickable 3-Country Grid
+       4. Email-First Lead Capture + Option 3 "Direct Contact Biao Ge"
+       5. Interactive 5-Founder HTML Portrait Cards + Instant Bio Modal (1-to-1 Match)
+       6. Unified Uncropped 5-Book Pedestals ("购书链接") + Tighter 1-2-3 Services + 100% EN
        ========================================================================== */
     :root {
       --obsidian: #070B0A;
@@ -246,6 +245,35 @@
     }
     .sound-toggle:hover, .sound-toggle.is-on { background: var(--emerald-bright); color: var(--obsidian); border-color: var(--emerald-bright); }
 
+    /* Inline Email-First Research Hook Bar directly beneath Hero 1080p Film */
+    .hero-hook-bar {
+      width: 100%;
+      padding: 20px 24px;
+      background: linear-gradient(180deg, rgba(18, 32, 28, 0.92) 0%, rgba(12, 22, 19, 0.96) 100%);
+      border: 1px solid rgba(28, 209, 161, 0.28);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .hook-bar-top {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
+      margin-bottom: 14px;
+    }
+    .hook-bar-k { font-size: 12.5px; font-weight: 700; color: var(--gold); letter-spacing: 0.08em; }
+    .hook-bar-links { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 13px; }
+    .hook-bar-links a, .hook-bar-links button { color: var(--emerald-bright); font-weight: 600; }
+    .hook-bar-links button.urgent-lnk { color: var(--gold); }
+    .hook-bar-links a:hover, .hook-bar-links button:hover { text-decoration: underline; }
+    .hook-form-row {
+      display: grid; grid-template-columns: 1.25fr 1fr auto; gap: 12px; align-items: stretch;
+    }
+    .hook-input {
+      height: 46px; padding: 0 15px;
+      background: rgba(7, 11, 10, 0.88); color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.2); font-size: 14.5px; outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .hook-input::placeholder { color: rgba(255, 255, 255, 0.46); }
+    .hook-input:focus { border-color: var(--emerald-bright); }
+
     /* ==================== SHARED TYPOGRAPHY & BUTTONS ==================== */
     .reveal { opacity: 0; transform: translate3d(0, 20px, 0); transition: opacity 0.65s var(--ease-wk), transform 0.75s var(--ease-wk); }
     .reveal.in { opacity: 1; transform: translate3d(0, 0, 0); }
@@ -388,14 +416,17 @@
     .country-grid-3 { margin-top: 20px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
     .country-card {
       padding: 20px 22px; background: var(--stone-card); border: 1px solid var(--stone-line);
-      border-top: 3px solid var(--emerald);
+      border-top: 3px solid var(--emerald); cursor: pointer; display: flex; flex-direction: column;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
     }
+    .country-card:hover { transform: translateY(-4px); border-color: var(--emerald); box-shadow: 0 14px 32px rgba(10, 20, 17, 0.09); }
     .country-card:nth-child(2) { border-top-color: var(--gold-ink); }
     .country-card:nth-child(3) { border-top-color: var(--ink); }
     .country-code { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--emerald-deep); }
     .country-quote { margin-top: 6px; font-size: 19px; font-weight: 700; color: var(--ink); }
     .country-cn { margin-top: 4px; font-size: 14px; font-weight: 600; color: var(--gold-ink); }
-    .country-desc { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.58; }
+    .country-desc { margin-top: 8px; font-size: 13.5px; color: var(--ink-2); line-height: 1.55; flex: 1; }
+    .country-play { margin-top: 12px; font-size: 12.5px; font-weight: 700; color: var(--emerald-deep); }
 
     /* Compare Slider */
     .compare-row { display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 40px; align-items: center; }
@@ -439,7 +470,7 @@
     .founders-html-5 { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
     .founder-card {
       background: var(--stone-card); border: 1px solid var(--stone-line);
-      display: flex; flex-direction: column; overflow: hidden; cursor: pointer;
+      display: flex; flex-direction: column; overflow: hidden; cursor: pointer; text-align: left; width: 100%;
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
     .founder-card:hover { transform: translateY(-5px); border-color: var(--emerald); box-shadow: 0 18px 36px rgba(10, 20, 17, 0.12); }
@@ -551,6 +582,35 @@
     .option3-body { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--forest-line); align-items: center; gap: 16px; flex-wrap: wrap; }
     .option3-body.open { display: flex; }
 
+    /* Founder Interactive Bio Modal */
+    .founder-modal-top { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; }
+    .founder-modal-photo {
+      width: 112px; height: 136px; object-fit: cover; object-position: top center;
+      border: 2px solid var(--gold); background: var(--obsidian); flex-shrink: 0;
+    }
+    .founder-modal-ul {
+      margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--forest-line);
+      list-style: none; display: flex; flex-direction: column; gap: 10px;
+    }
+    .founder-modal-ul li {
+      position: relative; padding-left: 16px; font-size: 14px; color: var(--white-2); line-height: 1.6;
+    }
+    .founder-modal-ul li::before {
+      content: ""; position: absolute; left: 0; top: 9px; width: 6px; height: 6px; background: var(--emerald-bright);
+    }
+
+    /* Console Delivery Dashboard Snapshot */
+    .console-kpi-3 {
+      margin-top: 16px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+    }
+    .console-kpi {
+      padding: 14px 12px; background: rgba(7, 11, 10, 0.72); border: 1px solid var(--forest-line);
+      border-top: 2px solid var(--emerald-bright);
+    }
+    .console-kpi:nth-child(2) { border-top-color: var(--gold); }
+    .console-kpi-v { font-size: 20px; font-weight: 700; color: var(--white); }
+    .console-kpi-l { margin-top: 3px; font-size: 11.5px; color: var(--white-muted); }
+
     .toast {
       position: fixed; left: 50%; bottom: 28px; transform: translateX(-50%) translateY(14px);
       background: var(--emerald-bright); color: var(--obsidian); padding: 10px 20px; font-size: 13.5px; font-weight: 600;
@@ -574,6 +634,9 @@
       .hero { padding: 88px 16px 38px; }
       .hero-film-meta { display: none; }
       .hero-video-hud { justify-content: flex-end; padding: 16px 12px 10px; }
+      .hero-hook-bar { padding: 16px; }
+      .hook-form-row { grid-template-columns: 1fr; }
+      .console-kpi-3 { grid-template-columns: 1fr; }
       .band-dark, .band-stone { padding: 54px 18px; }
       .srv-cards-3, .country-grid-3, .drama-grid-3, .steps-4 { grid-template-columns: 1fr; }
       .proof-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -682,6 +745,22 @@
             <button class="sound-toggle" id="heroFsBtn" type="button" data-i18n="btnFs">全屏</button>
           </div>
         </div>
+      </div>
+
+      <!-- Inline Email-First Research Hook Bar (Biao Ge + Yeadon + Mingjian 12/21 Consensus) -->
+      <div class="hero-hook-bar">
+        <div class="hook-bar-top">
+          <span class="hook-bar-k" data-i18n="hookBarK">FREE BRIEF · 留邮箱免费领同品类出海调研</span>
+          <div class="hook-bar-links">
+            <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" data-i18n="hookSample">先看示例报告 ↗</a>
+            <button type="button" class="urgent-lnk" onclick="openLeadModal('hero-urgent', true)" data-i18n="hookUrgent">迫不及待？直接联系标哥 1v1 →</button>
+          </div>
+        </div>
+        <form class="hook-form-row" id="inlineLeadForm">
+          <input class="hook-input" id="inlineProd" required placeholder="输入产品链接或品类（如：TikTok Shop / Amazon / 宠物用品）" />
+          <input class="hook-input" id="inlineEmail" type="email" required placeholder="接收报告邮箱（Email · 自动发送）" />
+          <button type="submit" class="btn-primary" data-i18n="hookSubmit">免费发送到邮箱 →</button>
+        </form>
       </div>
     </div>
   </section>
@@ -858,24 +937,27 @@
           </div>
         </div>
         <div class="country-grid-3">
-          <div class="country-card">
-            <div class="country-code">MEXICO · 墨西哥（西班牙语）</div>
+          <article class="country-card" onclick="openBrandSegment(7)">
+            <div class="country-code" data-i18n="cMxK">MEXICO · 墨西哥（西班牙语）</div>
             <div class="country-quote">¿Y la espalda?</div>
             <div class="country-cn" data-i18n="cMxT">「转身，才是亮点。」</div>
-            <p class="country-desc" data-i18n="cMxD">聚焦拉美市场偏好的露背线条与自信气场，用视觉惊喜替代生硬口播。</p>
-          </div>
-          <div class="country-card">
-            <div class="country-code">UNITED STATES · 美国（美式英语）</div>
+            <p class="country-desc" data-i18n="cMxD">聚焦拉美露背线条与自信气场，视觉反转替代生硬口播。</p>
+            <span class="country-play" data-i18n="cPlay">播放本土化片段 →</span>
+          </article>
+          <article class="country-card" onclick="openBrandSegment(10)">
+            <div class="country-code" data-i18n="cUsK">UNITED STATES · 美国（美式英语）</div>
             <div class="country-quote">Skip the heels.</div>
             <div class="country-cn" data-i18n="cUsT">「长裙配球鞋，刚好。」</div>
-            <p class="country-desc" data-i18n="cUsD">切中北美日常松弛穿搭习惯，降低购买犹豫、快速拉高加购率。</p>
-          </div>
-          <div class="country-card">
-            <div class="country-code">MALAYSIA · 马来西亚（马来语）</div>
+            <p class="country-desc" data-i18n="cUsD">切中北美日常松弛穿搭习惯，降低犹豫、直接拉高加购。</p>
+            <span class="country-play" data-i18n="cPlay">播放本土化片段 →</span>
+          </article>
+          <article class="country-card" onclick="openBrandSegment(13)">
+            <div class="country-code" data-i18n="cMyK">MALAYSIA · 马来西亚（马来语）</div>
             <div class="country-quote">Satu gaun, dua gaya.</div>
             <div class="country-cn" data-i18n="cMyT">「单穿、叠穿，随你。」</div>
-            <p class="country-desc" data-i18n="cMyD">贴合东南亚多元穿搭文化与高性价比心智，一条裙子讲透两穿场景。</p>
-          </div>
+            <p class="country-desc" data-i18n="cMyD">贴合东南亚多元穿搭文化，一条裙子讲透一衣两穿价值。</p>
+            <span class="country-play" data-i18n="cPlay">播放本土化片段 →</span>
+          </article>
         </div>
       </div>
 
@@ -921,17 +1003,17 @@
         <article class="srv-card">
           <div class="srv-n">01 / CREATOR UGC</div>
           <h3 class="srv-h" data-i18n="s1h">达人 UGC 种草视频</h3>
-          <p class="srv-p" data-i18n="s1p">10–20 秒原生自然光开箱与卖点实测，由 Leo 团队把控测爆节奏，支撑品牌主号与多账号矩阵稳定供血。</p>
+          <p class="srv-p" data-i18n="s1p">Leo 领衔，10–20s 原生开箱实测，支撑多账号矩阵放量。</p>
         </article>
         <article class="srv-card">
           <div class="srv-n">02 / STORY COMMERCE</div>
           <h3 class="srv-h" data-i18n="s2h">海外 AI 剧情带货短剧</h3>
-          <p class="srv-p" data-i18n="s2p">45–75 秒强反转情景短剧与创意故事，由首席内容官也比领衔制作，帮高客单与功能品破局转化。</p>
+          <p class="srv-p" data-i18n="s2p">也比领衔，45–75s 强反转短剧，打透高客单与功能卖点。</p>
         </article>
         <article class="srv-card">
           <div class="srv-n">03 / LOCALIZATION</div>
           <h3 class="srv-h" data-i18n="s3h">多语种跨国本土化</h3>
-          <p class="srv-p" data-i18n="s3p">一品适配美国、墨西哥、欧洲与东南亚——按当地消费习惯重构脚本与画面，让好产品说当地话。</p>
+          <p class="srv-p" data-i18n="s3p">一品适配美/墨/欧/东南亚，按本地消费心智重构画面与台词。</p>
         </article>
       </div>
 
@@ -989,52 +1071,52 @@
         <a class="view-link" href="./v6-cards-hub.html"><span data-i18n="teamHub">查看全员名片总览</span> <span class="arr">↗</span></a>
       </div>
 
-      <!-- Interactive 5-Founder HTML Portrait Cards (Strict 1-to-1 Photo + Bio Match!) -->
+      <!-- Interactive 5-Founder HTML Portrait Cards (Strict 1-to-1 Match + Instant Profile Modal!) -->
       <div class="founders-html-5 reveal">
-        <a class="founder-card" href="./v6-card-leo.html">
+        <button type="button" class="founder-card" onclick="openFounderModal('leo')">
           <div class="founder-photo-wrap"><img src="./assets/team-leo.jpg" alt="Leo · TikTok 运营负责人" loading="lazy" /></div>
           <div class="founder-body">
             <div class="f-name"><span>Leo</span><span>↗</span></div>
             <div class="f-role" data-i18n="f4r">TikTok 运营负责人</div>
-            <p class="f-ped" data-i18n="f4p">5 年 TikTok 实战，千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。</p>
+            <p class="f-ped" data-i18n="f4p">千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。</p>
           </div>
-        </a>
+        </button>
 
-        <a class="founder-card" href="./v6-card-biaoge.html">
+        <button type="button" class="founder-card" onclick="openFounderModal('biaoge')">
           <div class="founder-photo-wrap"><img src="./assets/team-biaoge.jpg" alt="标哥 · 刘志标" loading="lazy" /></div>
           <div class="founder-body">
             <div class="f-name"><span data-i18n="f1n">标哥 · 刘志标</span><span>↗</span></div>
             <div class="f-role" data-i18n="f1r">联合创始人 · 商务与增长</div>
-            <p class="f-ped" data-i18n="f1p">8 年跨境卖家实战，熟悉亚马逊与 TikTok 需求，统筹选品与交付。</p>
+            <p class="f-ped" data-i18n="f1p">8 年跨境卖家实战，统筹选品诊断与规模交付。</p>
           </div>
-        </a>
+        </button>
 
-        <a class="founder-card" href="./v6-card-mingjian.html">
+        <button type="button" class="founder-card" onclick="openFounderModal('mingjian')">
           <div class="founder-photo-wrap"><img src="./assets/team-mingjian.jpg" alt="明鉴 · CEO" loading="lazy" /></div>
           <div class="founder-body">
             <div class="f-name"><span data-i18n="f2n">明鉴</span><span>↗</span></div>
             <div class="f-role" data-i18n="f2r">CEO · 产品与自动化</div>
-            <p class="f-ped" data-i18n="f2p">前滴滴、字节产品经理，RPA 与 AI 自动化专家，多本专著编委。</p>
+            <p class="f-ped" data-i18n="f2p">前滴滴、字节产品经理，RPA 与 AI 自动化专家。</p>
           </div>
-        </a>
+        </button>
 
-        <a class="founder-card" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
+        <button type="button" class="founder-card" onclick="openFounderModal('yebi')">
           <div class="founder-photo-wrap"><img src="./assets/team-yebi.jpg" alt="也比 · CCO" loading="lazy" /></div>
           <div class="founder-body">
             <div class="f-name"><span data-i18n="f3n">也比</span><span>↗</span></div>
             <div class="f-role" data-i18n="f3r">CCO · AIGC 编剧、导演</div>
-            <p class="f-ped" data-i18n="f3p">参与央视网《我和我的邻居》、广东卫视《湾区故事》，主导海外 AI 短剧。</p>
+            <p class="f-ped" data-i18n="f3p">央视网/广东卫视纪录片主创，领衔海外 AI 短剧。</p>
           </div>
-        </a>
+        </button>
 
-        <a class="founder-card" href="./v6-card-yeadon.html">
+        <button type="button" class="founder-card" onclick="openFounderModal('yeadon')">
           <div class="founder-photo-wrap"><img src="./assets/team-yeadon.jpg" alt="伊登 · CTO" loading="lazy" /></div>
           <div class="founder-body">
             <div class="f-name"><span data-i18n="f5n">伊登</span><span>↗</span></div>
             <div class="f-role" data-i18n="f5r">CTO · AI Agent 架构师</div>
-            <p class="f-ped" data-i18n="f5p">清华社 AI 专著作者，负责流域智能体内容生产中台与系统研发。</p>
+            <p class="f-ped" data-i18n="f5p">清华社 AI 专著作者，负责智能体生产中台研发。</p>
           </div>
-        </a>
+        </button>
       </div>
 
       <!-- Unified 5-Book Showcase ("购书链接" per Mingjian's Decision!) -->
@@ -1043,32 +1125,32 @@
         <div class="books-5">
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8" target="_blank" rel="noopener noreferrer">
             <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-kouzi.png" alt="扣子开发 AI Agent 智能体应用" loading="lazy" /></div>
-            <div class="bk-pub">清华大学出版社</div>
-            <div class="bk-t">《扣子开发 AI Agent 智能体应用》</div>
+            <div class="bk-pub" data-i18n="bp1">清华大学出版社</div>
+            <div class="bk-t" data-i18n="bt1">《扣子开发 AI Agent 智能体应用》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
             <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-openclaw.jpg" alt="OpenClaw 权威指南" loading="lazy" /></div>
-            <div class="bk-pub">中国水利水电出版社</div>
-            <div class="bk-t">《OpenClaw 权威指南》</div>
+            <div class="bk-pub" data-i18n="bp2">中国水利水电出版社</div>
+            <div class="bk-t" data-i18n="bt2">《OpenClaw 权威指南》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
             <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-opc.jpg" alt="OPC 多智能体团队搭建与应用指南" loading="lazy" /></div>
-            <div class="bk-pub">中国水利水电出版社</div>
-            <div class="bk-t">《OPC 多智能体团队搭建与应用指南》</div>
+            <div class="bk-pub" data-i18n="bp2">中国水利水电出版社</div>
+            <div class="bk-t" data-i18n="bt3">《OPC 多智能体团队搭建与应用指南》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86" target="_blank" rel="noopener noreferrer">
             <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-blue.jpg" alt="多智能体协作系统：技术原理" loading="lazy" /></div>
-            <div class="bk-pub">机械工业出版社</div>
-            <div class="bk-t">《多智能体协作系统：技术原理、框架解析与开发实战》</div>
+            <div class="bk-pub" data-i18n="bp3">机械工业出版社</div>
+            <div class="bk-t" data-i18n="bt4">《多智能体协作系统：技术原理、框架解析与开发实战》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener noreferrer">
             <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-red.jpg" alt="多智能体协作系统：设计模式" loading="lazy" /></div>
-            <div class="bk-pub">机械工业出版社</div>
-            <div class="bk-t">《多智能体协作系统：设计模式、工程实践与实战进阶》</div>
+            <div class="bk-pub" data-i18n="bp3">机械工业出版社</div>
+            <div class="bk-t" data-i18n="bt5">《多智能体协作系统：设计模式、工程实践与实战进阶》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
         </div>
@@ -1206,6 +1288,31 @@
     </div>
   </div>
 
+  <!-- ==================== INTERACTIVE FOUNDER PROFILE MODAL (MINGJIAN 12/21 SPEC) ==================== -->
+  <div class="modal-curtain" id="founderModal">
+    <div class="modal-box lead-box">
+      <div class="modal-x">
+        <span id="fmTag" style="font-size:12.5px;font-weight:600;letter-spacing:0.08em;color:var(--gold);">CORE FOUNDER · 主创档案</span>
+        <button type="button" onclick="closeFounderModal()" style="font-size:24px;line-height:1;color:var(--white);">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="founder-modal-top">
+          <img id="fmPhoto" class="founder-modal-photo" src="./assets/team-leo.jpg" alt="" />
+          <div style="flex:1;min-width:210px;">
+            <h3 id="fmName" style="font-size:24px;font-weight:700;line-height:1.2;"></h3>
+            <div id="fmRole" style="margin-top:5px;font-size:14px;font-weight:600;color:var(--emerald-bright);"></div>
+            <p id="fmSummary" style="margin-top:8px;font-size:14px;color:var(--white-2);line-height:1.6;"></p>
+          </div>
+        </div>
+        <ul class="founder-modal-ul" id="fmBullets"></ul>
+        <div style="margin-top:22px;display:flex;gap:10px;flex-wrap:wrap;">
+          <a id="fmCardLink" class="btn-primary" style="flex:1;min-width:180px;" href="./v6-card-leo.html">查看完整电子名片 ↗</a>
+          <button type="button" class="btn-outline-dark" style="flex:1;min-width:160px;" onclick="closeFounderModal();openLeadModal('founder-modal')" data-i18n="btnGetReport">免费获取调研 ↗</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== CONSOLE / DASHBOARD JUMP MODAL (TOP-RIGHT JUMPBOARD) ==================== -->
   <div class="modal-curtain" id="consoleModal">
     <div class="modal-box lead-box">
@@ -1214,12 +1321,26 @@
         <button type="button" onclick="closeConsoleModal()" style="font-size:24px;line-height:1;color:var(--white);">×</button>
       </div>
       <div class="modal-body">
-        <h3 style="font-size:20px;font-weight:600;" data-i18n="consoleTitle">流域科技交付看板与生产工作台</h3>
-        <p style="margin-top:8px;font-size:14px;color:var(--white-2);line-height:1.65;" data-i18n="consoleDesc">
-          已合作客户与内部团队可由此跳板进入项目交付结果看板与审核工作台（部署正式域名时由研发直接绑定后台地址）。
+        <h3 style="font-size:20px;font-weight:600;" data-i18n="consoleTitle">流域科技交付结果看板与工作台</h3>
+        <p style="margin-top:8px;font-size:13.5px;color:var(--white-2);line-height:1.6;" data-i18n="consoleDesc">
+          已合作客户与团队成员由此跳板直达交付看板，实时查看打样进度、编导终审状态与成片下载链接。
         </p>
+        <div class="console-kpi-3">
+          <div class="console-kpi">
+            <div class="console-kpi-v num">20 → 500+</div>
+            <div class="console-kpi-l" data-i18n="ck1">分级打样与批量追踪</div>
+          </div>
+          <div class="console-kpi">
+            <div class="console-kpi-v num" style="color:var(--gold);">1080P</div>
+            <div class="console-kpi-l" data-i18n="ck2">多语种成片在线审核</div>
+          </div>
+          <div class="console-kpi">
+            <div class="console-kpi-v num" style="color:var(--emerald-bright);">24/7</div>
+            <div class="console-kpi-l" data-i18n="ck3">云端打包与链接回填</div>
+          </div>
+        </div>
         <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
-          <a class="btn-primary" href="https://flowfieldglobal.com/" target="_blank" rel="noopener noreferrer" data-i18n="consoleBtn1">进入流域云图主站 / 后台跳板 ↗</a>
+          <a id="consoleJumpLink" class="btn-primary" href="https://flowfieldglobal.com/" target="_blank" rel="noopener noreferrer" data-i18n="consoleBtn1">进入客户交付看板 / 后台跳板 ↗</a>
           <button type="button" class="btn-outline-dark" onclick="closeConsoleModal();openLeadModal('console')" data-i18n="consoleBtn2">新客户申请试用与专属调研 →</button>
         </div>
       </div>
@@ -1229,6 +1350,11 @@
   <div class="toast" id="toast"></div>
 
   <script>
+    /* ==================== PRODUCTION CONFIG (1-LINE CONSOLE URL SWAP FOR YEADON) ==================== */
+    const FLOWFIELD_CONSOLE_URL = "https://flowfieldglobal.com/";
+    const consoleJumpEl = document.getElementById("consoleJumpLink");
+    if (consoleJumpEl) consoleJumpEl.href = FLOWFIELD_CONSOLE_URL;
+
     /* ==================== CPS REFERRAL ATTRIBUTION (?ref=xxx) ==================== */
     const urlParams = new URLSearchParams(window.location.search);
     const urlRef = urlParams.get("ref") || urlParams.get("channel") || urlParams.get("from");
@@ -1246,6 +1372,7 @@
         heroSub: "单季 4,388 万+ 实测播放 · 累计交付 58,936 条出海视频。聚焦达人 UGC 种草、海外 AI 剧情带货与多语种本土化交付。",
         heroPrimaryCta: "免费获取专属调研 →", heroSecondaryCta: "查看实测成片 ↓",
         filmMeta: "OFFICIAL BRAND FILM · 1080P · 01:00", soundOff: "开启原声 · 01:00", soundOn: "关闭原声", btnFs: "全屏",
+        hookBarK: "FREE BRIEF · 留邮箱免费领同品类出海调研", hookSample: "先看示例报告 ↗", hookUrgent: "迫不及待？直接联系标哥 1v1 →", hookSubmit: "免费发送到邮箱 →",
         workKicker: "01 / VERIFIED WORK · 实战战绩与成片展示", workH1: "真实后台数据与原片实测。", workH2: "每一帧都有据可查。", workCta: "免费获取同品类出海调研",
         p1l: "单季实测播放量（2026.09–11）", p2l: "达人归因订单（成交 72,523 件）", p3l: "累计制作出海视频（条）", p4v: "680万 PHP", p4l: "单季达人归因 GMV（约 ¥70.91 万）",
         tabUgc: "达人 UGC 种草", tabDrama: "海外剧情带货", tabLoc: "跨国本土化实证", tabCraft: "画质标准对比",
@@ -1259,29 +1386,32 @@
         d1h: "《无火香薰》· 宿舍禁火反转剧", d1p: "室友们又闻到了蜡烛香气，这一次谁也找不到火苗——自然打透融蜡灯安全卖点。",
         d2h: "《耳塞》· 圣诞家庭吵闹喜剧", d2p: "圣诞树旁一家人吵成一团，她戴上耳塞笑着问「刚才有人说话吗？」",
         d3h: "《绿茶》· 香水抓马悬念剧", d3p: "她偷偷喷了他女友的香水，门一开，香水的主人回来了——极高完播与评论热度。",
-        locPlay: "开声看完整实拍 →",
-        cMxT: "「转身，才是亮点。」", cMxD: "聚焦拉美市场偏好的露背线条与自信气场，用视觉惊喜替代生硬口播。",
-        cUsT: "「长裙配球鞋，刚好。」", cUsD: "切中北美日常松弛穿搭习惯，降低购买犹豫、快速拉高加购率。",
-        cMyT: "「单穿、叠穿，随你。」", cMyD: "贴合东南亚多元穿搭文化与高性价比心智，一条裙子讲透两穿场景。",
+        locPlay: "开声看完整实拍 →", cPlay: "播放本土化片段 →",
+        cMxK: "MEXICO · 墨西哥（西班牙语）", cMxT: "「转身，才是亮点。」", cMxD: "聚焦拉美露背线条与自信气场，视觉反转替代生硬口播。",
+        cUsK: "UNITED STATES · 美国（美式英语）", cUsT: "「长裙配球鞋，刚好。」", cUsD: "切中北美日常松弛穿搭习惯，降低犹豫、直接拉高加购。",
+        cMyK: "MALAYSIA · 马来西亚（马来语）", cMyT: "「单穿、叠穿，随你。」", cMyD: "贴合东南亚多元穿搭文化，一条裙子讲透一衣两穿价值。",
         craftKicker: "VISUAL STANDARD · 画质与细节对比", craftH: "左右拖动，直观看清粗糙批量片与流域商业成片的差距。",
         craftP: "自然光影、面料纹理与五金细节清晰锁定，减少塑胶感与画面畸变带来的欧美信息流跳失。",
         craftCta: "预约看同品类实拍样片", lblLeft: "480P 普通粗糙片", lblRight: "1080P 流域商业成片",
         srvKicker: "02 / STANDARDIZED SERVICES · 流域核心 3 项标准化服务", srvH1: "只做最擅长的三件事。", srvH2: "标准清晰，可控交付。",
-        s1h: "达人 UGC 种草视频", s1p: "10–20 秒原生自然光开箱与卖点实测，由 Leo 团队把控测爆节奏，支撑品牌主号与多账号矩阵稳定供血。",
-        s2h: "海外 AI 剧情带货短剧", s2p: "45–75 秒强反转情景短剧与创意故事，由首席内容官也比领衔制作，帮高客单与功能品破局转化。",
-        s3h: "多语种跨国本土化", s3p: "一品适配美国、墨西哥、欧洲与东南亚——按当地消费习惯重构脚本与画面，让好产品说当地话。",
+        s1h: "达人 UGC 种草视频", s1p: "Leo 领衔，10–20s 原生开箱实测，支撑多账号矩阵放量。",
+        s2h: "海外 AI 剧情带货短剧", s2p: "也比领衔，45–75s 强反转短剧，打透高客单与功能卖点。",
+        s3h: "多语种跨国本土化", s3p: "一品适配美/墨/欧/东南亚，按本地消费心智重构画面与台词。",
         st1k: "01 · 产品诊断", st1t: "输出专属调研报告", st1d: "填邮箱自动发送，明确市场买点",
         st2k: "02 · 20 条打样", st2t: "小批实测锁画质", st2d: "编导逐帧确认，对齐质量等级",
         st3k: "03 · 200 条放量", st3t: "多账号多语种扩量", st3d: "数据复盘，复制跑爆方向",
         st4k: "04 · 500+ 稳态", st4t: "持续周期交付迭代", st4d: "同步交付看板追踪进度",
         contactKicker: "DIRECT CONTACT · 商务直连", biaogeName: "刘志标 · 标哥", btnGetReport: "免费获取调研 ↗", btnCopyWx: "复制微信",
         teamKicker: "03 / CORE TEAM · 核心主创与出版专著", teamH1: "五位全职主创，点击头像直达个人主页。", teamHub: "查看全员名片总览",
-        f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "8 年跨境卖家实战，熟悉亚马逊与 TikTok 需求，统筹选品与交付。",
-        f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "前滴滴、字节产品经理，RPA 与 AI 自动化专家，多本专著编委。",
-        f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "参与央视网《我和我的邻居》、广东卫视《湾区故事》，主导海外 AI 短剧。",
-        f4r: "TikTok 运营负责人", f4p: "5 年 TikTok 实战，千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。",
-        f5n: "伊登", f5r: "CTO · AI Agent 架构师", f5p: "清华社 AI 专著作者，负责流域智能体内容生产中台与系统研发。",
+        f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "8 年跨境卖家实战，统筹选品诊断与规模交付。",
+        f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "前滴滴、字节产品经理，RPA 与 AI 自动化专家。",
+        f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "央视网/广东卫视纪录片主创，领衔海外 AI 短剧。",
+        f4r: "TikTok 运营负责人", f4p: "千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。",
+        f5n: "伊登", f5r: "CTO · AI Agent 架构师", f5p: "清华社 AI 专著作者，负责智能体生产中台研发。",
         booksKicker: "PUBLISHED BOOKS · 团队参与编著五本 AI 专著", buyLink: "购书链接 ↗",
+        bp1: "清华大学出版社", bp2: "中国水利水电出版社", bp3: "机械工业出版社",
+        bt1: "《扣子开发 AI Agent 智能体应用》", bt2: "《OpenClaw 权威指南》", bt3: "《OPC 多智能体团队搭建与应用指南》",
+        bt4: "《多智能体协作系统：技术原理、框架解析与开发实战》", bt5: "《多智能体协作系统：设计模式、工程实践与实战进阶》",
         footerTagline: "把卖点，拍成买点。专注全球出海商业短视频、达人 UGC 种草与海外 AI 剧情带货。",
         footerCta: "免费获取出海调研 →", copyright: "© Flowfield 流域科技 2026 · 深圳市流域云图科技有限公司 · 严格保护客户商业机密",
         sampleLink: "示例调研报告 ↗", biaogeCard: "标哥名片", contactBiaoge: "联系标哥",
@@ -1291,9 +1421,10 @@
         leadSubmit: "提交并发送到我的邮箱 →", leadSample: "先看看报告长什么样？免费试读示例报告 ↗",
         opt3Title: "3. 迫不及待想直接沟通？点击主动联系标哥 1v1", opt3Sub: "着急出片 / 预约看同品类实测样片，直接加企业微信最快",
         doneTag: "REQUEST RECEIVED · 已登记邮箱发送队列", doneTitle: "报告将自动发至您的邮箱，急单可扫码直联标哥", copyBrief: "复制需求发微信",
-        consoleTag: "FLOWFIELD CONSOLE · 客户交付看板 & 内部后台入口", consoleTitle: "流域科技交付看板与生产工作台",
-        consoleDesc: "已合作客户与内部团队可由此跳板进入项目交付结果看板与审核工作台（部署正式域名时由研发直接绑定后台地址）。",
-        consoleBtn1: "进入流域云图主站 / 后台跳板 ↗", consoleBtn2: "新客户申请试用与专属调研 →"
+        consoleTag: "FLOWFIELD CONSOLE · 客户交付看板 & 内部后台入口", consoleTitle: "流域科技交付结果看板与工作台",
+        consoleDesc: "已合作客户与团队成员由此跳板直达交付看板，实时查看打样进度、编导终审状态与成片下载链接。",
+        ck1: "分级打样与批量追踪", ck2: "多语种成片在线审核", ck3: "云端打包与链接回填",
+        consoleBtn1: "进入客户交付看板 / 后台跳板 ↗", consoleBtn2: "新客户申请试用与专属调研 →"
       },
       en: {
         brandCn: "GLOBAL", brandShort: "Global", navWork: "Work", navServices: "Services", navProcess: "Process", navTeam: "Team",
@@ -1303,6 +1434,7 @@
         heroSub: "43.88M quarterly verified views · 58,936 overseas commerce videos delivered. Focused on Creator UGC, AI Story Micro-Dramas, and Multi-Market Localization.",
         heroPrimaryCta: "Get Free Product Brief →", heroSecondaryCta: "Watch Verified Work ↓",
         filmMeta: "OFFICIAL BRAND FILM (EN) · 1080P · 01:00", soundOff: "Unmute Reel · 01:00", soundOn: "Mute Audio", btnFs: "Fullscreen",
+        hookBarK: "FREE PRODUCT BRIEF · AUTO-DELIVERED TO YOUR EMAIL", hookSample: "Read Sample Report ↗", hookUrgent: "Urgent launch? Chat 1-on-1 with Billy →", hookSubmit: "Email My Free Brief →",
         workKicker: "01 / VERIFIED WORK & RESULTS", workH1: "Verified backend metrics & real video output.", workH2: "Every frame is auditable.", workCta: "Request Niche Research",
         p1l: "Quarterly Verified Views (2026.09–11)", p2l: "Attributed Orders (72,523 Items Sold)", p3l: "Overseas Videos Produced", p4v: "6.8M PHP", p4l: "Quarterly Attributed GMV (~$100K)",
         tabUgc: "Creator UGC", tabDrama: "Story & Micro-Dramas", tabLoc: "Global Localization", tabCraft: "Visual Quality Compare",
@@ -1316,29 +1448,32 @@
         d1h: "The Candle Warmer · Dorm Twist (1:15)", d1p: "Her roommates smell the candle again—yet nobody can find a flame. Naturally proves flameless safety.",
         d2h: "Earplugs · Christmas Family Chaos (0:50)", d2p: "Around the Christmas tree, the family argues. She smiles: 'Did someone say something?'",
         d3h: "The Borrowed Scent · Twist Drama (0:49)", d3p: "She sneaks a spray of his girlfriend's perfume. The door opens—the owner walks right in.",
-        locPlay: "Watch With Sound →",
-        cMxT: "\"The back is the real highlight.\"", cMxD: "Tailored to LATAM style confidence with a visual reveal instead of hard-sell voiceover.",
-        cUsT: "\"A long dress with sneakers—just right.\"", cUsD: "Matches effortless US everyday styling to cut hesitation and boost add-to-cart.",
-        cMyT: "\"Wear it solo or layered—your call.\"", cMyD: "Speaks directly to SEA versatile styling culture and high practical value.",
+        locPlay: "Watch With Sound →", cPlay: "Watch Local Cut →",
+        cMxK: "MEXICO · SPANISH NATIVE", cMxT: "\"The back is the real highlight.\"", cMxD: "LATAM confidence angle with a visual twist over hard sell.",
+        cUsK: "UNITED STATES · AMERICAN ENGLISH", cUsT: "\"A long dress with sneakers—just right.\"", cUsD: "Effortless US everyday styling that cuts buyer hesitation.",
+        cMyK: "MALAYSIA · BAHASA MELAYU", cMyT: "\"Wear it solo or layered—your call.\"", cMyD: "Speaks to SEA versatile styling culture and real value.",
         craftKicker: "VISUAL STANDARD · SIDE-BY-SIDE COMPARE", craftH: "Drag to compare generic low-res clips vs. Flowfield commercial craft.",
         craftP: "Natural lighting, fabric texture, and matte hardware locked cleanly to eliminate early feed drop-off.",
         craftCta: "View Samples For Your Niche", lblLeft: "480P GENERIC BATCH", lblRight: "1080P FLOWFIELD CRAFT",
         srvKicker: "02 / STANDARDIZED SERVICES · 3 CORE OFFERINGS", srvH1: "Focused on three standardized offerings.", srvH2: "Clear scope, predictable delivery.",
-        s1h: "Creator-Style UGC Videos", s1p: "10–20s natural-light unboxings & hook tests overseen by Leo's team to feed main accounts and matrices.",
-        s2h: "Overseas AI Micro-Dramas", s2p: "45–75s twist story ads written & directed by CCO Yebi to unlock high-AOV and hard-to-demo categories.",
-        s3h: "Multi-Market Localization", s3p: "One SKU adapted for US, Mexico, Europe, and SEA—rebuilt around local buying psychology, never literal translation.",
+        s1h: "Creator-Style UGC Videos", s1p: "Led by Leo · 10–20s native unboxings built for multi-account scaling.",
+        s2h: "Overseas AI Micro-Dramas", s2p: "Led by Yebi · 45–75s twist story ads for high-AOV conversion.",
+        s3h: "Multi-Market Localization", s3p: "One SKU rebuilt for US, MX, EU & SEA local buying psychology.",
         st1k: "01 · AUDIT", st1t: "Custom Product Brief", st1d: "Auto-delivered via email with local hooks",
         st2k: "02 · 20 PILOTS", st2t: "Visual & Quality Lock", st2d: "Director-reviewed frame by frame",
         st3k: "03 · 200 SCALE", st3t: "Multi-Market Rollout", st3d: "Data review & winning angle replication",
         st4k: "04 · 500+ STEADY", st4t: "Continuous Delivery", st4d: "Tracked cleanly via client delivery dashboard",
         contactKicker: "DIRECT CONTACT", biaogeName: "Billy Liu (Biao Ge)", btnGetReport: "Get Free Brief ↗", btnCopyWx: "Copy Number",
         teamKicker: "03 / CORE TEAM & PUBLISHED BOOKS", teamH1: "Five full-time founders. Tap any portrait for full profile.", teamHub: "All Founder Cards",
-        f1n: "Billy Liu", f1r: "Co-Founder · Business & Growth", f1p: "8 years Amazon & TikTok seller veteran; oversees product fit and client delivery.",
-        f2n: "Mingjian", f2r: "CEO · Product & Automation", f2p: "Ex-DiDi & ByteDance PM, RPA & AI automation specialist, published AI co-author.",
-        f3n: "Yebi", f3r: "CCO · AI Screenwriter & Director", f3p: "Documentary crew on CCTV & Guangdong TV; leads overseas AI micro-dramas & brand films.",
-        f4r: "Head of TikTok Operations", f4p: "5 years TikTok growth veteran with multi-million GMV track record; leads UGC scaling.",
-        f5n: "Yeadon", f5r: "CTO · AI Agent Architect", f5p: "Tsinghua Univ. Press AI author leading Flowfield's multi-agent production engine.",
+        f1n: "Billy Liu", f1r: "Co-Founder · Business & Growth", f1p: "8-year Amazon & TikTok seller overseeing product fit & delivery.",
+        f2n: "Mingjian", f2r: "CEO · Product & Automation", f2p: "Ex-DiDi & ByteDance PM, RPA & AI automation specialist.",
+        f3n: "Yebi", f3r: "CCO · AI Screenwriter & Director", f3p: "CCTV & Guangdong TV documentary crew; leads AI micro-dramas.",
+        f4r: "Head of TikTok Operations", f4p: "Multi-million GMV operator leading UGC hook tests & matrix scale.",
+        f5n: "Yeadon", f5r: "CTO · AI Agent Architect", f5p: "Tsinghua Univ. Press AI author architecting Flowfield's studio engine.",
         booksKicker: "PUBLISHED METHODOLOGY · 5 AI BOOKS CO-AUTHORED BY OUR TEAM", buyLink: "Buy Book ↗",
+        bp1: "Tsinghua University Press", bp2: "China Water & Power Press", bp3: "China Machine Press",
+        bt1: "Building AI Agents with Coze", bt2: "The Definitive Guide to OpenClaw", bt3: "OPC Multi-Agent Teams: Build & Apply",
+        bt4: "Multi-Agent Collaboration: Principles & Frameworks", bt5: "Multi-Agent Collaboration: Patterns & Engineering",
         footerTagline: "Turn selling points into reasons to buy. Global creator UGC, AI story commerce, and localized production.",
         footerCta: "Get Product Brief →", copyright: "© Flowfield Global 2026 · Shenzhen Flowfield Cloud Studio · Client NDA Protected",
         sampleLink: "Sample Report ↗", biaogeCard: "Billy's Card", contactBiaoge: "Contact Billy",
@@ -1349,8 +1484,9 @@
         opt3Title: "3. Need an immediate 1-on-1 chat? Contact Billy directly", opt3Sub: "Urgent launch or private sample review — connect via WeCom / WhatsApp",
         doneTag: "REQUEST RECEIVED · QUEUED FOR EMAIL DELIVERY", doneTitle: "Your brief is queued — scan below if you want an urgent 1-on-1", copyBrief: "Copy Brief Summary",
         consoleTag: "FLOWFIELD CONSOLE · CLIENT DASHBOARD & WORKSPACE", consoleTitle: "Client Delivery Dashboard & Production Console",
-        consoleDesc: "Active clients and team members can jump directly into the delivery review console from here.",
-        consoleBtn1: "Open Flowfield Console ↗", consoleBtn2: "New Client? Request Free Brief →"
+        consoleDesc: "Active clients and team members jump directly into the delivery board to review pilots, QA status, and batch downloads.",
+        ck1: "Pilot-to-Scale Batch Tracking", ck2: "1080P Multilingual QA Review", ck3: "Cloud Delivery & Link Sync",
+        consoleBtn1: "Open Client Delivery Console ↗", consoleBtn2: "New Client? Request Free Brief →"
       }
     };
 
@@ -1370,6 +1506,11 @@
       document.getElementById("leadProduct").placeholder = lang === "en"
         ? "e.g., Amazon / TikTok Shop URL, or 'Apparel / Pet Tech'"
         : "例如：TikTok Shop / Amazon 链接，或「欧美连衣裙 / 宠物用品」";
+      const ip = document.getElementById("inlineProd");
+      const ie = document.getElementById("inlineEmail");
+      if (ip) ip.placeholder = lang === "en" ? "Product URL or category (e.g., TikTok Shop / Amazon)" : "输入产品链接或品类（如：TikTok Shop / Amazon / 宠物用品）";
+      if (ie) ie.placeholder = lang === "en" ? "Your Email (auto-delivered)" : "接收报告邮箱（Email · 自动发送）";
+      renderClocks();
       const desired = currentHeroSrc();
       if (heroVid.getAttribute("src") !== desired) {
         const wasMuted = heroVid.muted;
@@ -1538,16 +1679,138 @@
     window.closeVideoModal = closeVideoModal;
     vModal.addEventListener("click", e => { if (e.target === vModal) closeVideoModal(); });
 
-    /* ==================== EMAIL-FIRST LEAD MODAL + CONSOLE MODAL ==================== */
+    /* ==================== EMAIL-FIRST LEAD MODAL + FOUNDER MODAL + CONSOLE MODAL ==================== */
     const leadModal = document.getElementById("leadModal");
+    const founderModal = document.getElementById("founderModal");
     const consoleModal = document.getElementById("consoleModal");
     let lastLeadBriefText = "";
     let lastLeadSource = "website";
 
-    window.openLeadModal = (source) => {
+    const FOUNDERS = {
+      leo: {
+        photo: "./assets/team-leo.jpg",
+        nameZh: "Leo", nameEn: "Leo",
+        roleZh: "TikTok 运营负责人 · 达人 UGC 专场总负责", roleEn: "Head of TikTok Operations · Creator UGC Lead",
+        sumZh: "5 年 TikTok 一线实战，千万级 GMV 操盘手，专攻自然流 UGC 测爆与多账号矩阵放量。",
+        sumEn: "5 years frontline TikTok growth with multi-million GMV track record, specializing in organic UGC hook testing and matrix scaling.",
+        bulletsZh: [
+          "操盘验证单季 4,388 万+ 播放、58,513 单达人归因订单与 72,523 件成交",
+          "主导 20 条测爆模型筛选 → 200/500+ 条多账号矩阵持续扩量",
+          "参编《OpenClaw 权威指南》，将一线爆款脚本结构沉淀进流域中台"
+        ],
+        bulletsEn: [
+          "Verified 43.88M quarterly views and 58,513 creator-attributed orders (72,523 items)",
+          "Leads 20-video pilot testing into 200–500+ multi-account matrix rollouts",
+          "Co-author of The Definitive Guide to OpenClaw, codifying viral hook systems"
+        ],
+        cardHref: "./v6-card-leo.html", cardTarget: "_self",
+        btnZh: "打开 Leo 完整电子名片 ↗", btnEn: "Open Leo's Full Card ↗"
+      },
+      biaoge: {
+        photo: "./assets/team-biaoge.jpg",
+        nameZh: "标哥 · 刘志标", nameEn: "Billy Liu (Biao Ge)",
+        roleZh: "联合创始人 · 商务与增长负责人", roleEn: "Co-Founder · Head of Business & Growth",
+        sumZh: "8 年跨境卖家一线实战，服务上市品牌与出海大卖，统筹选品诊断、样片对接与规模交付。",
+        sumEn: "8 years cross-border seller veteran serving listed brands and major sellers across Amazon & TikTok.",
+        bulletsZh: [
+          "熟悉欧美与东南亚主流类目转化痛点，直击首帧买点与选品节奏",
+          "统筹 1-2-3 标准化视觉交付：达人 UGC、海外 AI 剧情短剧、多语种本土化",
+          "商务直连 17666555167（企业微信 / 电话 / WhatsApp）"
+        ],
+        bulletsEn: [
+          "Deep buyer insight across US, EU & SEA e-commerce categories and opening hooks",
+          "Oversees Flowfield's 3 standardized tracks: Creator UGC, AI Micro-Dramas & Localization",
+          "Direct line: +86 17666555167 (WeCom / Phone / WhatsApp)"
+        ],
+        cardHref: "./v6-card-biaoge.html", cardTarget: "_self",
+        btnZh: "打开标哥完整电子名片 ↗", btnEn: "Open Billy's Full Card ↗"
+      },
+      mingjian: {
+        photo: "./assets/team-mingjian.jpg",
+        nameZh: "明鉴 · Mario", nameEn: "Mingjian (Mario)",
+        roleZh: "CEO · 产品与自动化专家", roleEn: "CEO · Product & Automation",
+        sumZh: "香港大学硕士，前滴滴、字节跳动产品经理，主导流域商业化架构与大规模内容自动化体系。",
+        sumEn: "HKU MSc, ex-DiDi & ByteDance PM driving Flowfield's commercial architecture and scalable automation.",
+        bulletsZh: [
+          "长期操盘复杂商业产品与 RPA/AI 自动化流程，支撑 58,936 条视频稳定交付",
+          "建立可复盘的爆款数据拆解与多国本土化视觉实证方法论",
+          "五本权威出版社 AI 专著核心编委"
+        ],
+        bulletsEn: [
+          "Built Flowfield's scalable production workflow supporting 58,936 overseas commerce videos",
+          "Architects cross-market visual localization frameworks and hook benchmarks",
+          "Core co-author across 5 published AI & multi-agent engineering books"
+        ],
+        cardHref: "./v6-card-mingjian.html", cardTarget: "_self",
+        btnZh: "打开明鉴完整电子名片 ↗", btnEn: "Open Mingjian's Full Card ↗"
+      },
+      yebi: {
+        photo: "./assets/team-yebi.jpg",
+        nameZh: "也比 · Yebi", nameEn: "Yebi",
+        roleZh: "CCO · AIGC 编剧、导演 · 海外剧情带货总导", roleEn: "CCO · AI Screenwriter & Director",
+        sumZh: "参与央视网《我和我的邻居》、广东卫视《湾区故事》纪录片制作，领衔海外 AI 剧情带货短剧与品牌宣传片。",
+        sumEn: "Former CCTV & Guangdong TV documentary crew leading Flowfield's shoppable AI micro-dramas and brand films.",
+        bulletsZh: [
+          "代表作：《无火香薰》《耳塞》《绿茶》等 45–75 秒强反转海外剧情带货短剧",
+          "执导流域科技 1080P 中英文官方品牌宣传片，把核心卖点藏进情绪冲突",
+          "兼顾商业转化与电影级画面质感，帮高客单产品突破同质化信息流"
+        ],
+        bulletsEn: [
+          "Directed viral shoppable AI micro-dramas including The Candle Warmer, Earplugs & The Borrowed Scent",
+          "Directed Flowfield's 1080p ZH/EN flagship brand films with high-retention narrative pacing",
+          "Turns complex functional selling points into thumb-stopping emotional stories"
+        ],
+        cardHref: "https://yebi.flowfieldglobal.com", cardTarget: "_blank",
+        btnZh: "访问也比导演完整作品集 ↗", btnEn: "Visit Yebi's Director Site ↗"
+      },
+      yeadon: {
+        photo: "./assets/team-yeadon.jpg",
+        nameZh: "伊登 · Yeadon", nameEn: "Yeadon",
+        roleZh: "CTO · AI Agent 架构师", roleEn: "CTO · AI Agent Architect",
+        sumZh: "清华大学出版社 AI 专著作者，负责流域多智能体内容生产中台、自动调研系统与客户交付看板研发。",
+        sumEn: "Tsinghua Univ. Press AI author architecting Flowfield's multi-agent video studio and client delivery console.",
+        bulletsZh: [
+          "著有《扣子开发 AI Agent 智能体应用》，参编《多智能体协作系统》系列专著",
+          "攻克商品 1:1 材质锁帧、多语种原生口型配音与千人场景去重工程难题",
+          "主导全自动产品出海调研系统与客户实时交付看板基础设施"
+        ],
+        bulletsEn: [
+          "Lead author of Building AI Agents with Coze & co-author of the Multi-Agent Collaboration series",
+          "Engineered 1:1 product fidelity locking, multilingual lip-sync & high-scale scene deduplication",
+          "Builds Flowfield's automated product brief engine and live client delivery dashboard"
+        ],
+        cardHref: "./v6-card-yeadon.html", cardTarget: "_self",
+        btnZh: "打开伊登完整电子名片 ↗", btnEn: "Open Yeadon's Full Card ↗"
+      }
+    };
+
+    window.openFounderModal = (key) => {
+      const f = FOUNDERS[key];
+      if (!f) return;
+      document.getElementById("fmPhoto").src = f.photo;
+      document.getElementById("fmPhoto").alt = LANG === "en" ? f.nameEn : f.nameZh;
+      document.getElementById("fmName").textContent = LANG === "en" ? f.nameEn : f.nameZh;
+      document.getElementById("fmRole").textContent = LANG === "en" ? f.roleEn : f.roleZh;
+      document.getElementById("fmSummary").textContent = LANG === "en" ? f.sumEn : f.sumZh;
+      const ul = document.getElementById("fmBullets");
+      ul.innerHTML = (LANG === "en" ? f.bulletsEn : f.bulletsZh).map(b => `<li>${b}</li>`).join("");
+      const lnk = document.getElementById("fmCardLink");
+      lnk.href = f.cardHref;
+      lnk.target = f.cardTarget;
+      lnk.rel = f.cardTarget === "_blank" ? "noopener noreferrer" : "";
+      lnk.textContent = LANG === "en" ? f.btnEn : f.btnZh;
+      founderModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    };
+    window.closeFounderModal = () => { founderModal.classList.remove("open"); document.body.style.overflow = ""; };
+    founderModal.addEventListener("click", e => { if (e.target === founderModal) closeFounderModal(); });
+
+    window.openLeadModal = (source, expandOpt3) => {
       lastLeadSource = source || "website";
       document.getElementById("leadFormView").style.display = "block";
       document.getElementById("leadDoneView").style.display = "none";
+      const opt3 = document.getElementById("opt3Body");
+      if (opt3) opt3.classList.toggle("open", !!expandOpt3);
       const ref = getCpsRef();
       const banner = document.getElementById("leadRefBanner");
       if (ref) {
@@ -1564,15 +1827,13 @@
     window.closeConsoleModal = () => { consoleModal.classList.remove("open"); document.body.style.overflow = ""; };
     consoleModal.addEventListener("click", e => { if (e.target === consoleModal) closeConsoleModal(); });
 
-    document.getElementById("leadForm").addEventListener("submit", (e) => {
-      e.preventDefault();
-      const prod = document.getElementById("leadProduct").value.trim();
-      const email = document.getElementById("leadEmail").value.trim();
+    function submitLeadRequest(prod, email, source) {
       const ref = getCpsRef();
-      lastLeadBriefText = `【流域科技·出海调研申请】\n产品/品类：${prod}\n接收邮箱：${email}${ref ? `\n推荐渠道(CPS)：${ref}` : ""}\n入口位置：${lastLeadSource}`;
+      lastLeadSource = source;
+      lastLeadBriefText = `【流域科技·出海调研申请】\n产品/品类：${prod}\n接收邮箱：${email}${ref ? `\n推荐渠道(CPS)：${ref}` : ""}\n入口位置：${source}`;
       try {
         const list = JSON.parse(localStorage.getItem("ff_leads_log") || "[]");
-        list.push({ prod, email, ref, source: lastLeadSource, at: new Date().toISOString() });
+        list.push({ prod, email, ref, source, at: new Date().toISOString() });
         localStorage.setItem("ff_leads_log", JSON.stringify(list));
       } catch {}
       document.getElementById("doneSummary").textContent = LANG === "en"
@@ -1580,13 +1841,32 @@
         : `产品/品类：${prod} · 接收邮箱：${email}${ref ? ` · 渠道归因：${ref}` : ""}`;
       document.getElementById("leadFormView").style.display = "none";
       document.getElementById("leadDoneView").style.display = "block";
+      leadModal.classList.add("open");
+      document.body.style.overflow = "hidden";
+    }
+
+    document.getElementById("leadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitLeadRequest(
+        document.getElementById("leadProduct").value.trim(),
+        document.getElementById("leadEmail").value.trim(),
+        lastLeadSource
+      );
+    });
+    document.getElementById("inlineLeadForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      submitLeadRequest(
+        document.getElementById("inlineProd").value.trim(),
+        document.getElementById("inlineEmail").value.trim(),
+        "hero-inline-bar"
+      );
     });
 
     document.getElementById("copyLeadBriefBtn").addEventListener("click", () => {
       navigator.clipboard?.writeText(lastLeadBriefText).catch(() => {});
       showToast(LANG === "en" ? "Brief copied!" : "已复制需求摘要，可直接发给标哥");
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeVideoModal(); closeLeadModal(); closeConsoleModal(); toggleMenu(false); } });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") { closeVideoModal(); closeLeadModal(); closeFounderModal(); closeConsoleModal(); toggleMenu(false); } });
 
     /* ==================== WORK TABS ==================== */
     document.querySelectorAll("#workTabs .wk-tab").forEach(btn => {
@@ -1608,28 +1888,31 @@
       });
     });
 
-    /* ==================== 6 LIVE GLOBAL CLOCKS ==================== */
+    /* ==================== 6 LIVE GLOBAL CLOCKS (BILINGUAL) ==================== */
     const CITIES = [
-      { name: "Shenzhen HQ", tz: "Asia/Shanghai", l1: "深圳市流域云图科技有限公司", l2: "商务直连：17666555167" },
-      { name: "New York", tz: "America/New_York", l1: "North America · TikTok Shop", l2: "美区达人种草与投流矩阵" },
-      { name: "Mexico City", tz: "America/Mexico_City", l1: "LATAM · Spanish Native", l2: "墨西哥与拉美西语本地化" },
-      { name: "London", tz: "Europe/London", l1: "Europe · EN / DE / FR", l2: "欧美高客单品牌与剧情广告" },
-      { name: "Manila", tz: "Asia/Manila", l1: "Southeast Asia · Verified", l2: "单季 680 万 PHP 归因实测" },
-      { name: "Kuala Lumpur", tz: "Asia/Kuala_Lumpur", l1: "MY / SG · Multilingual", l2: "马来多语种本地化交付" }
+      { name: "Shenzhen HQ", tz: "Asia/Shanghai", l1Zh: "深圳市流域云图科技有限公司", l2Zh: "商务直连：17666555167", l1En: "Flowfield Cloud Studio HQ", l2En: "Direct: +86 17666555167" },
+      { name: "New York", tz: "America/New_York", l1Zh: "North America · TikTok Shop", l2Zh: "美区达人种草与投流矩阵", l1En: "North America · TikTok Shop", l2En: "US Creator UGC & Paid Matrix" },
+      { name: "Mexico City", tz: "America/Mexico_City", l1Zh: "LATAM · Spanish Native", l2Zh: "墨西哥与拉美西语本地化", l1En: "LATAM · Spanish Native", l2En: "Mexico & LATAM Localization" },
+      { name: "London", tz: "Europe/London", l1Zh: "Europe · EN / DE / FR", l2Zh: "欧美高客单品牌与剧情广告", l1En: "Europe · EN / DE / FR", l2En: "High-AOV Story Commerce" },
+      { name: "Manila", tz: "Asia/Manila", l1Zh: "Southeast Asia · Verified", l2Zh: "单季 680 万 PHP 归因实测", l1En: "Southeast Asia · Verified", l2En: "6.8M PHP Quarterly GMV" },
+      { name: "Kuala Lumpur", tz: "Asia/Kuala_Lumpur", l1Zh: "MY / SG · Multilingual", l2Zh: "马来多语种本地化交付", l1En: "MY / SG · Multilingual", l2En: "Multilingual SEA Delivery" }
     ];
-    document.getElementById("footerClocks").innerHTML = CITIES.map(c => `
-      <div class="city-item">
-        <svg class="clock-svg" data-tz="${c.tz}" viewBox="0 0 32 32" aria-hidden="true">
-          <circle class="clk-face" cx="16" cy="16" r="14" stroke="#E5B869" stroke-width="1.4" fill="#E5B869" />
-          <line class="clk-h" x1="16" y1="16" x2="16" y2="8.5" stroke="#070B0A" stroke-width="1.7" stroke-linecap="round" />
-          <line class="clk-m" x1="16" y1="16" x2="16" y2="5.5" stroke="#070B0A" stroke-width="1.2" stroke-linecap="round" />
-        </svg>
-        <div>
-          <div class="city-head"><div class="city-name">${c.name}</div><div class="city-time num" data-tz-txt="${c.tz}">--:--</div></div>
-          <div class="city-meta"><div>${c.l1}</div><div><strong>${c.l2}</strong></div></div>
+    function renderClocks() {
+      document.getElementById("footerClocks").innerHTML = CITIES.map(c => `
+        <div class="city-item">
+          <svg class="clock-svg" data-tz="${c.tz}" viewBox="0 0 32 32" aria-hidden="true">
+            <circle class="clk-face" cx="16" cy="16" r="14" stroke="#E5B869" stroke-width="1.4" fill="#E5B869" />
+            <line class="clk-h" x1="16" y1="16" x2="16" y2="8.5" stroke="#070B0A" stroke-width="1.7" stroke-linecap="round" />
+            <line class="clk-m" x1="16" y1="16" x2="16" y2="5.5" stroke="#070B0A" stroke-width="1.2" stroke-linecap="round" />
+          </svg>
+          <div>
+            <div class="city-head"><div class="city-name">${c.name}</div><div class="city-time num" data-tz-txt="${c.tz}">--:--</div></div>
+            <div class="city-meta"><div>${LANG === "en" ? c.l1En : c.l1Zh}</div><div><strong>${LANG === "en" ? c.l2En : c.l2Zh}</strong></div></div>
+          </div>
         </div>
-      </div>
-    `).join("");
+      `).join("");
+      updateClocks();
+    }
     function updateClocks() {
       const now = new Date();
       document.querySelectorAll(".clock-svg").forEach(svg => {
@@ -1649,7 +1932,7 @@
         el.textContent = `${parts.find(p => p.type === "hour")?.value || "12"}:${parts.find(p => p.type === "minute")?.value || "00"}`;
       });
     }
-    updateClocks();
+    renderClocks();
     setInterval(updateClocks, 15000);
 
     /* ==================== TOAST & COPY ==================== */

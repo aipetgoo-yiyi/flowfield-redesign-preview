@@ -4,403 +4,228 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>刘志标（标哥）— Flowfield 流域科技</title>
-  <meta name="description" content="刘志标（标哥）｜流域科技 Flowfield 联合创始人 · 商务与增长负责人｜8 年跨境电商实战，累计交付 58,936 条出海商业短视频。" />
-  <link rel="icon" href="https://pub-b8995e087ba3451b916cb8533758498a.r2.dev/flowfield/site-v1/media/brand/flowfield-mark.png" />
-      <link href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <meta name="description" content="刘志标｜联合创始人 · 商务与增长负责人｜Flowfield 流域科技：单季 4,388 万+ 播放，累计交付 58,936 条出海商业短视频。" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070B0A'/%3E%3Cpath d='M7 21c4-6 7-10 11-10 3 0 5 3 7 6' stroke='%231CD1A1' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='11' r='2.5' fill='%23E5B869'/%3E%3C/svg%3E" />
+  <link href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    /* ==========================================================================
-       FLOWFIELD V7 DIGITAL CALLING CARD — OBSIDIAN · WARM STONE · EMERALD · GOLD
-       1. Visual Match with V7.4 Flagship Website (Zero pale white card look)
-       2. Full 100% ZH / EN Bilingual Toggle
-       3. Dedicated Track-Record Visual Proof Gallery (Ready for Amazon/TK Screenshots)
-       4. One-Tap WeCom QR · Save vCard (.vcf) · WhatsApp · Direct Call · ?ref= Passthrough
-       ========================================================================== */
     :root {
-      --obsidian: #070B0A;
-      --forest: #0C1613;
-      --forest-card: #12201C;
-      --forest-line: rgba(255, 255, 255, 0.12);
-      --stone: #EFECE5;
-      --stone-card: #F8F6F1;
-      --stone-line: rgba(14, 23, 20, 0.14);
-      --ink: #0E1714;
-      --ink-2: #2D3D38;
-      --muted: #566862;
-      --white: #FFFFFF;
-      --white-2: rgba(255, 255, 255, 0.78);
-      --white-muted: rgba(255, 255, 255, 0.56);
-      --emerald: #0EA57A;
-      --emerald-bright: #1CD1A1;
-      --emerald-deep: #0B7A5A;
-      --gold: #E5B869;
-      --gold-ink: #8E6116;
+      --obsidian: #070B0A; --forest: #0C1613; --forest-card: #12201C; --forest-line: rgba(255, 255, 255, 0.12);
+      --stone: #EFECE5; --stone-card: #F8F6F1; --stone-line: rgba(14, 23, 20, 0.14);
+      --ink: #0E1714; --ink-2: #2D3D38; --muted: #566862;
+      --white: #FFFFFF; --white-2: rgba(255, 255, 255, 0.78); --white-muted: rgba(255, 255, 255, 0.56);
+      --emerald: #0EA57A; --emerald-bright: #1CD1A1; --emerald-deep: #0B7A5A;
+      --gold: #E5B869; --gold-ink: #8E6116;
       --font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
     body {
       font-family: var(--font);
-      background:
-        radial-gradient(ellipse 80% 40% at 50% 0%, rgba(28, 209, 161, 0.12), transparent 65%),
-        var(--obsidian);
-      color: var(--white);
-      -webkit-font-smoothing: antialiased;
-      line-height: 1.58;
-      padding: 20px 14px 48px;
+      background: radial-gradient(ellipse 80% 40% at 50% 0%, rgba(28, 209, 161, 0.12), transparent 65%), var(--obsidian);
+      color: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.58; padding: 20px 14px 48px;
     }
     img, video { display: block; max-width: 100%; }
     a { color: inherit; text-decoration: none; transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease; }
     button { font-family: inherit; font-weight: 500; background: none; border: none; color: inherit; cursor: pointer; }
     .num { font-variant-numeric: tabular-nums; }
 
-    .card-shell {
-      width: min(560px, 100%);
-      margin: 0 auto;
-      background: var(--forest);
-      border: 1px solid rgba(28, 209, 161, 0.24);
-      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55);
-      overflow: hidden;
-    }
-
-    /* Top Bar */
-    .top-bar {
-      height: 54px;
-      padding: 0 22px;
-      background: rgba(7, 11, 10, 0.72);
-      border-bottom: 1px solid var(--forest-line);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-    }
-    .brand-back {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--white-2);
-    }
+    .card-shell { width: min(560px, 100%); margin: 0 auto; background: var(--forest); border: 1px solid rgba(28, 209, 161, 0.24); box-shadow: 0 28px 80px rgba(0, 0, 0, 0.55); overflow: hidden; }
+    .top-bar { height: 56px; padding: 0 22px; background: rgba(7, 11, 10, 0.78); border-bottom: 1px solid var(--forest-line); display: flex; align-items: center; justify-content: space-between; }
+    .brand-back { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--white-2); }
     .brand-back:hover { color: var(--emerald-bright); }
     .brand-plus { color: var(--emerald-bright); font-weight: 700; }
-
-    .lang-toggle {
-      height: 28px;
-      padding: 0 11px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--white-2);
-    }
+    .lang-toggle { height: 28px; padding: 0 11px; border: 1px solid rgba(255, 255, 255, 0.24); font-size: 12px; font-weight: 600; color: var(--white-2); }
     .lang-toggle:hover { border-color: var(--emerald-bright); color: var(--emerald-bright); }
 
     .pad { padding: 26px 22px; }
     .band-stone { background: var(--stone); color: var(--ink); }
-
-    /* Identity Hero */
     .id-head { display: flex; align-items: center; gap: 18px; }
-    .avatar {
-      width: 80px;
-      height: 80px;
-      object-fit: cover;
-      object-position: top center;
-      flex-shrink: 0;
-      border: 2px solid var(--gold);
-      background: var(--obsidian);
-    }
+    .avatar { width: 82px; height: 82px; object-fit: cover; object-position: top center; flex-shrink: 0; border: 2px solid var(--gold); background: var(--obsidian); }
     .id-name { font-size: 24px; font-weight: 700; letter-spacing: -0.02em; line-height: 1.18; }
     .id-alias { font-size: 14px; font-weight: 500; color: var(--gold); margin-left: 6px; }
     .id-role { margin-top: 4px; font-size: 13.5px; font-weight: 600; color: var(--emerald-bright); }
     .id-org { margin-top: 2px; font-size: 12px; color: var(--white-muted); }
     .id-bio { margin-top: 16px; font-size: 14.5px; color: var(--white-2); line-height: 1.65; }
 
-    /* Action Bar */
     .actions-primary { margin-top: 22px; display: grid; gap: 10px; }
-    .btn-emerald {
-      height: 46px;
-      background: var(--emerald-bright);
-      color: var(--obsidian);
-      font-size: 14.5px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      transition: background 0.18s ease, transform 0.18s ease;
-    }
+    .btn-emerald { height: 46px; background: var(--emerald-bright); color: var(--obsidian); font-size: 14.5px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.18s ease, transform 0.18s ease; }
     .btn-emerald:hover { background: #36E3B6; transform: translateY(-1px); }
-
     .actions-sub { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .btn-ghost {
-      height: 40px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(255, 255, 255, 0.03);
-      font-size: 13px;
-      font-weight: 500;
-      color: var(--white);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 5px;
-    }
+    .btn-ghost { height: 40px; border: 1px solid rgba(255, 255, 255, 0.22); background: rgba(255, 255, 255, 0.03); font-size: 13px; font-weight: 500; color: var(--white); display: inline-flex; align-items: center; justify-content: center; gap: 5px; }
     .btn-ghost:hover { border-color: var(--emerald-bright); color: var(--emerald-bright); }
 
-    /* 2x2 Gold & Emerald Proof Grid */
-    .stats-2x2 {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      border-top: 1px solid var(--forest-line);
-      border-bottom: 1px solid var(--forest-line);
-      background: rgba(7, 11, 10, 0.45);
-    }
-    .stat-box { padding: 18px 22px; border-right: 1px solid var(--forest-line); border-bottom: 1px solid var(--forest-line); }
+    .stats-2x2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--forest-line); border-bottom: 1px solid var(--forest-line); background: var(--obsidian); }
+    .stat-box { padding: 18px 20px; border-right: 1px solid var(--forest-line); border-bottom: 1px solid var(--forest-line); }
     .stat-box:nth-child(2n) { border-right: none; }
     .stat-box:nth-child(n+3) { border-bottom: none; }
-    .stat-v { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--gold); }
-    .stat-box:nth-child(2) .stat-v { color: var(--emerald-bright); }
-    .stat-l { margin-top: 4px; font-size: 12px; color: var(--white-2); }
+    .stat-v { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; color: var(--gold); line-height: 1.1; }
+    .stat-box:nth-child(2) .stat-v, .stat-box:nth-child(4) .stat-v { color: var(--emerald-bright); }
+    .stat-l { margin-top: 5px; font-size: 12px; color: var(--white-muted); line-height: 1.4; }
 
-    /* Section Kicker */
-    .sec-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11.5px;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--emerald-deep);
-      margin-bottom: 14px;
-    }
+    .sec-kicker { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--emerald-deep); margin-bottom: 14px; }
     .sec-kicker::before { content: ""; width: 16px; height: 2px; background: var(--emerald); }
     .dark-kicker { color: var(--gold); }
     .dark-kicker::before { background: var(--emerald-bright); }
 
-    /* Visual Proof Gallery (For Amazon / TikTok Track Record Screenshots!) */
-    .proof-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .proof-shot {
-      background: var(--stone-card);
-      border: 1px solid var(--stone-line);
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-    }
-    .proof-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; background: var(--obsidian); }
-    .proof-shot-cap { padding: 10px 12px; font-size: 12px; font-weight: 600; color: var(--ink); line-height: 1.4; }
-    .proof-shot-sub { padding: 0 12px 10px; font-size: 11.5px; color: var(--muted); }
+    .cv-list { border-top: 1px solid var(--stone-line); }
+    .cv-row { padding: 14px 0; border-bottom: 1px solid var(--stone-line); display: grid; grid-template-columns: 82px 1fr; gap: 12px; align-items: baseline; }
+    .cv-k { font-size: 11px; font-weight: 700; color: var(--gold-ink); letter-spacing: 0.05em; }
+    .cv-h { font-size: 15px; font-weight: 600; color: var(--ink); }
+    .cv-d { margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.55; }
 
-    /* Inline 59s Showreel */
+    .books-scroll { display: grid; grid-template-columns: repeat(5, 118px); gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
+    .bk-tile { display: flex; flex-direction: column; background: var(--stone-card); border: 1px solid var(--stone-line); padding: 10px 8px; }
+    .bk-img { aspect-ratio: 4 / 5; background: #FFFFFF; border: 1px solid rgba(14,23,20,0.08); padding: 8px; display: flex; align-items: center; justify-content: center; }
+    .bk-img img { width: 100%; height: 100%; object-fit: contain; }
+    .bk-pub { margin-top: 7px; font-size: 10px; font-weight: 600; color: var(--gold-ink); }
+    .bk-name { margin-top: 2px; font-size: 11px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+    .bk-buy { margin-top: auto; padding-top: 6px; font-size: 10.5px; font-weight: 700; color: var(--emerald-deep); }
+
     .reel-box { position: relative; aspect-ratio: 16 / 9; overflow: hidden; background: #000; border: 1px solid var(--forest-line); }
-    .reel-box video { width: 100%; height: 100%; object-fit: contain; }
-    .reel-caption { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 12.5px; color: var(--white-muted); flex-wrap: wrap; }
+    .reel-box video { width: 100%; height: 100%; object-fit: contain; background: #000; }
+    .reel-caption { margin-top: 10px; display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; color: var(--white-muted); gap: 10px; flex-wrap: wrap; }
     .reel-caption a { color: var(--emerald-bright); font-weight: 600; }
 
-    /* Concise 3-Row Focus */
-    .cv-list { border-top: 1px solid var(--stone-line); }
-    .cv-row { padding: 14px 0; border-bottom: 1px solid var(--stone-line); display: grid; grid-template-columns: 74px 1fr; gap: 12px; align-items: baseline; }
-    .cv-k { font-size: 11.5px; font-weight: 600; color: var(--gold-ink); letter-spacing: 0.04em; }
-    .cv-h { font-size: 14.5px; font-weight: 600; color: var(--ink); }
-    .cv-d { margin-top: 3px; font-size: 13px; color: var(--ink-2); line-height: 1.58; }
-
-    /* 5 Real Books Horizontal Gallery */
-    .books-scroll { display: grid; grid-template-columns: repeat(5, 108px); gap: 10px; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
-    .bk-tile { display: flex; flex-direction: column; }
-    .bk-img { aspect-ratio: 3 / 4; background: var(--forest); padding: 8px; display: flex; align-items: center; justify-content: center; }
-    .bk-img img { max-height: 100%; width: auto; object-fit: contain; }
-    .bk-pub { margin-top: 6px; font-size: 10.5px; font-weight: 600; color: var(--gold-ink); }
-    .bk-name { margin-top: 2px; font-size: 11.5px; font-weight: 600; color: var(--ink); line-height: 1.35; }
-
-    /* Direct PLG Bar */
-    .plg-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      padding: 20px 22px; background: var(--obsidian); color: var(--white);
-      border-top: 1px solid rgba(28, 209, 161, 0.25);
-    }
-    .plg-row:hover { background: #0C1814; }
+    .plg-row { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 20px 22px; background: var(--forest-card); border-top: 1px solid rgba(28, 209, 161, 0.25); border-bottom: 1px solid var(--forest-line); color: var(--white); }
+    .plg-row:hover { background: #162924; }
     .plg-row-k { font-size: 11px; font-weight: 600; color: var(--gold); letter-spacing: 0.08em; }
     .plg-row-t { margin-top: 4px; font-size: 15px; font-weight: 600; }
 
-    /* Team Switcher */
     .peers-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
-    .peer-chip {
-      padding: 8px 4px; border: 1px solid var(--forest-line); background: rgba(255, 255, 255, 0.02);
-      display: flex; flex-direction: column; align-items: center; gap: 6px;
-      font-size: 12px; color: var(--white-2);
-    }
+    .peer-chip { padding: 8px 4px; border: 1px solid var(--forest-line); background: rgba(255, 255, 255, 0.02); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; color: var(--white-2); }
     .peer-chip img { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: top center; }
     .peer-chip:hover, .peer-chip.active { border-color: var(--emerald-bright); color: var(--emerald-bright); font-weight: 600; }
 
-    .card-footer {
-      padding: 16px 22px; border-top: 1px solid var(--forest-line); background: var(--obsidian);
-      display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--white-muted); flex-wrap: wrap; gap: 10px;
-    }
+    .card-footer { padding: 18px 22px; background: var(--obsidian); border-top: 1px solid var(--forest-line); display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--white-muted); flex-wrap: wrap; gap: 10px; }
     .card-footer a:hover { color: var(--emerald-bright); }
 
-    /* QR Sheet Modal */
-    .sheet-bg {
-      position: fixed; inset: 0; z-index: 100; background: rgba(4, 7, 6, 0.84); backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center; padding: 20px;
-    }
+    .sheet-bg { position: fixed; inset: 0; z-index: 100; background: rgba(4, 7, 6, 0.88); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 20px; }
     .sheet-bg.open { display: flex; }
-    .sheet {
-      width: min(360px, 100%); background: var(--forest); color: var(--white);
-      border: 1px solid rgba(28, 209, 161, 0.35); padding: 26px 22px 22px; text-align: center;
-    }
-    .sheet-qr { width: 204px; height: 204px; margin: 16px auto 12px; padding: 8px; background: var(--white); border: 2px solid var(--emerald-bright); }
+    .sheet { width: min(360px, 100%); background: var(--forest); border: 1px solid rgba(28, 209, 161, 0.35); padding: 26px 22px; text-align: center; }
+    .sheet-qr { width: 210px; height: 210px; margin: 16px auto 12px; background: #fff; padding: 8px; border: 2px solid var(--emerald-bright); }
     .sheet-qr img { width: 100%; height: 100%; object-fit: contain; }
     .sheet-actions { margin-top: 14px; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-    .toast {
-      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(14px);
-      background: var(--emerald-bright); color: var(--obsidian); padding: 9px 18px;
-      font-size: 13px; font-weight: 600; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200;
-    }
+    .toast { position: fixed; left: 50%; bottom: 26px; transform: translateX(-50%) translateY(14px); background: var(--emerald-bright); color: var(--obsidian); padding: 10px 18px; font-size: 13px; font-weight: 700; opacity: 0; pointer-events: none; transition: all 0.2s ease; z-index: 200; }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-    @media (max-width: 460px) {
-      .proof-gallery { grid-template-columns: 1fr; }
-      .pad { padding: 22px 18px; }
+    @media (max-width: 520px) {
+      body { padding: 0; }
+      .card-shell { border: none; }
+      .top-bar, .pad { padding-left: 18px; padding-right: 18px; }
+      .cv-row { grid-template-columns: 72px 1fr; gap: 10px; }
     }
   </style>
 </head>
 <body>
   <main class="card-shell">
-    <!-- Top Bar -->
-    <div class="top-bar">
+    <header class="top-bar">
       <a class="brand-back" id="homeLink" href="./v7-wk.html">
-        <span>← Flowfield</span><span class="brand-plus">+</span> <span data-i18n="backHome">官网首页</span>
+        <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 20C8.5 13 12 8.5 16.5 8.5C20 8.5 21.8 11.8 24 15.5" stroke="#1CD1A1" stroke-width="2.6" stroke-linecap="round"/><path d="M4 24C9.5 19.5 13.5 16.5 18 16.5C20.5 16.5 22.5 18 24 19.5" stroke="#E5B869" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/><circle cx="22" cy="7.5" r="2.2" fill="#E5B869"/></svg>
+        <span>← Flowfield<span class="brand-plus">+</span> · <span data-i18n="backHome">官网首页</span></span>
       </a>
       <button class="lang-toggle" id="langBtn" type="button">EN</button>
-    </div>
+    </header>
 
-    <!-- Identity Hero -->
     <section class="pad">
       <div class="id-head">
-        <img class="avatar" src="./assets/team-biaoge.jpg" alt="刘志标（标哥）" />
+        <img class="avatar" src="./assets/team-biaoge.jpg" alt="刘志标" />
         <div>
           <h1 class="id-name"><span data-i18n="nameMain">刘志标</span><span class="id-alias" data-i18n="nameAlias">标哥</span></h1>
           <div class="id-role" data-i18n="role">联合创始人 · 商务与增长负责人</div>
           <div class="id-org" data-i18n="org">Flowfield 流域科技 · 深圳</div>
         </div>
       </div>
-
-      <p class="id-bio" data-i18n="bio">
-        8 年跨境电商一线卖家实战，服务上市品牌与出海大卖。负责出海短视频选品诊断、同品类样片对接与规模交付落地。
-      </p>
+      <p class="id-bio" data-i18n="bio">8 年跨境电商一线卖家实战，服务上市品牌与出海大卖。统筹选品诊断、同品类样片对接与规模交付落地。</p>
 
       <div class="actions-primary">
-        <button class="btn-emerald" id="openQrBtn" type="button" data-i18n="btnWecom">添加企业微信 · 获取产品出海调研</button>
+        <button class="btn-emerald" id="openQrBtn" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM20 14v7h-6"/></svg>
+          <span data-i18n="btnWecom">添加企业微信 · 获取产品出海调研</span>
+        </button>
         <div class="actions-sub">
           <button class="btn-ghost" id="saveVcfBtn" type="button" data-i18n="btnVcf">存通讯录</button>
           <a class="btn-ghost" href="tel:+8617666555167" data-i18n="btnCall">拨打电话</a>
-          <a class="btn-ghost" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn-ghost" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- 2x2 Real Verified Stats -->
-    <section class="stats-2x2">
-      <div class="stat-box">
-        <div class="stat-v num">43,882,493</div>
-        <div class="stat-l" data-i18n="st1">单季实测播放量（2026.09–11）</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-v num">58,936</div>
-        <div class="stat-l" data-i18n="st2">累计交付出海视频（条）</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-v num" data-i18n="st3v">680万 PHP</div>
-        <div class="stat-l" data-i18n="st3">单季达人归因 GMV（58,513 单）</div>
-      </div>
-      <div class="stat-box">
-        <div class="stat-v num" data-i18n="st4v">8 年实战</div>
-        <div class="stat-l" data-i18n="st4">亚马逊 / TikTok 卖家与出海操盘</div>
-      </div>
+    <section class="stats-2x2" aria-label="核心实测战绩">
+      <div class="stat-box"><div class="stat-v num">43,882,493</div><div class="stat-l" data-i18n="st1">单季实测播放量（2026.09–11）</div></div>
+      <div class="stat-box"><div class="stat-v num">58,936</div><div class="stat-l" data-i18n="st2">累计交付出海视频（条）</div></div>
+      <div class="stat-box"><div class="stat-v num" data-i18n="st3v">680万 PHP</div><div class="stat-l" data-i18n="st3">单季达人归因 GMV（58,513 单）</div></div>
+      <div class="stat-box"><div class="stat-v num" data-i18n="st4v">8 年实战</div><div class="stat-l" data-i18n="st4">亚马逊 / TikTok 卖家与出海操盘</div></div>
     </section>
 
-    <!-- Visual Track-Record Proof (Warm Stone Band — Ready for Biao Ge's Historical Screenshots!) -->
     <section class="pad band-stone">
-      <div class="sec-kicker" data-i18n="proofKicker">TRACK RECORD · 真实战绩与实战截图</div>
-      <div class="proof-gallery">
-        <div class="proof-shot">
-          <img src="./assets/proof-gmv-dashboard.jpg" alt="TikTok Shop 单季后台真实数据" loading="lazy" />
-          <div class="proof-shot-cap" data-i18n="ps1t">TikTok Shop 单季真实后台数据</div>
-          <div class="proof-shot-sub" data-i18n="ps1s">58,513 笔归因订单 · 72,523 件成交</div>
-        </div>
-        <div class="proof-shot">
-          <img src="./assets/proof-one-dress-3countries.jpg" alt="跨国本土化实拍案例" loading="lazy" />
-          <div class="proof-shot-cap" data-i18n="ps2t">一产品打全球 · 跨国本土化实拍</div>
-          <div class="proof-shot-sub" data-i18n="ps2s">墨西哥 / 美国 / 马来西亚差异化转化</div>
-        </div>
-      </div>
-
-      <div class="sec-kicker" style="margin-top:26px;" data-i18n="focusKicker">WHAT I DO · 核心负责板块</div>
+      <div class="sec-kicker" data-i18n="focusKicker">TRACK RECORD · 核心负责板块</div>
       <div class="cv-list">
         <div class="cv-row">
-          <div class="cv-k">01 / SCALE</div>
+          <div class="cv-k">DELIVERY</div>
           <div>
-            <div class="cv-h" data-i18n="c1h">出海视频规模交付对接</div>
-            <div class="cv-d" data-i18n="c1d">覆盖 10–15s 达人 UGC 种草与 45–60s 海外剧情带货，按质量分级清晰交付。</div>
+            <div class="cv-h" data-i18n="cvh0">1-2-3 标准化视觉规模交付</div>
+            <div class="cv-d" data-i18n="cvd0">统筹达人 UGC 种草、海外 AI 剧情短剧与多语种本土化交付，质量清晰可控。</div>
           </div>
         </div>
         <div class="cv-row">
-          <div class="cv-k">02 / AUDIT</div>
+          <div class="cv-k">AUDIT</div>
           <div>
-            <div class="cv-h" data-i18n="c2h">跨境选品与短视频诊断</div>
-            <div class="cv-d" data-i18n="c2d">结合 8 年亚马逊与跨境实战经验，帮品牌快速找准目标市场的首帧买点。</div>
+            <div class="cv-h" data-i18n="cvh1">跨境选品与短视频诊断</div>
+            <div class="cv-d" data-i18n="cvd1">结合 8 年一线卖家经验，帮品牌快速锁定目标市场的首帧买点。</div>
           </div>
         </div>
         <div class="cv-row">
-          <div class="cv-k">03 / PARTNER</div>
+          <div class="cv-k">GROWTH</div>
           <div>
-            <div class="cv-h" data-i18n="c3h">大客户与渠道分销合作</div>
-            <div class="cv-d" data-i18n="c3d">服务上市企业、大卖与跨境服务商渠道，欢迎圈主与合作伙伴洽谈分销合作。</div>
+            <div class="cv-h" data-i18n="cvh2">品牌大客户与渠道合作</div>
+            <div class="cv-d" data-i18n="cvd2">服务上市品牌、多账号大卖与跨境生态渠道，商务直连 17666555167。</div>
           </div>
-        </div>
-      </div>
+        </div></div>
 
       <div class="sec-kicker" style="margin-top:26px;" data-i18n="booksKicker">5 PUBLISHED AI BOOKS · 团队参与编著专著</div>
       <div class="books-scroll">
         <a class="bk-tile" href="https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8" target="_blank" rel="noopener noreferrer">
-          <div class="bk-img"><img src="./assets/book-kouzi.png" alt="扣子开发" loading="lazy" /></div>
-          <div class="bk-pub">清华大学出版社</div>
-          <div class="bk-name">扣子开发 AI Agent</div>
+          <div class="bk-img"><img src="./assets/book-kouzi.png" alt="《扣子开发 AI Agent 智能体应用》" loading="lazy" /></div>
+          <div class="bk-pub" data-i18n="bp0">清华大学出版社</div>
+          <div class="bk-name" data-i18n="bn0">《扣子开发 AI Agent 智能体应用》</div>
+          <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
         </a>
         <a class="bk-tile" href="https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
-          <div class="bk-img"><img src="./assets/book-openclaw.jpg" alt="OpenClaw" loading="lazy" /></div>
-          <div class="bk-pub">水利水电出版社</div>
-          <div class="bk-name">OpenClaw 权威指南</div>
+          <div class="bk-img"><img src="./assets/book-openclaw.jpg" alt="《OpenClaw 权威指南》" loading="lazy" /></div>
+          <div class="bk-pub" data-i18n="bp1">中国水利水电出版社</div>
+          <div class="bk-name" data-i18n="bn1">《OpenClaw 权威指南》</div>
+          <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
         </a>
-        <a class="bk-tile" href="https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93" target="_blank" rel="noopener noreferrer">
-          <div class="bk-img"><img src="./assets/book-opc.jpg" alt="OPC 多智能体" loading="lazy" /></div>
-          <div class="bk-pub">水利水电出版社</div>
-          <div class="bk-name">OPC 多智能体团队</div>
+        <a class="bk-tile" href="https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
+          <div class="bk-img"><img src="./assets/book-opc.jpg" alt="《OPC 多智能体团队搭建与应用指南》" loading="lazy" /></div>
+          <div class="bk-pub" data-i18n="bp2">中国水利水电出版社</div>
+          <div class="bk-name" data-i18n="bn2">《OPC 多智能体团队搭建与应用指南》</div>
+          <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
         </a>
         <a class="bk-tile" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86" target="_blank" rel="noopener noreferrer">
-          <div class="bk-img"><img src="./assets/book-multiagent-blue.jpg" alt="多智能体技术原理" loading="lazy" /></div>
-          <div class="bk-pub">机械工业出版社</div>
-          <div class="bk-name">多智能体·技术原理</div>
+          <div class="bk-img"><img src="./assets/book-multiagent-blue.jpg" alt="《多智能体协作系统：技术原理》" loading="lazy" /></div>
+          <div class="bk-pub" data-i18n="bp3">机械工业出版社</div>
+          <div class="bk-name" data-i18n="bn3">《多智能体协作系统：技术原理》</div>
+          <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
         </a>
         <a class="bk-tile" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener noreferrer">
-          <div class="bk-img"><img src="./assets/book-multiagent-red.jpg" alt="多智能体设计模式" loading="lazy" /></div>
-          <div class="bk-pub">机械工业出版社</div>
-          <div class="bk-name">多智能体·设计模式</div>
-        </a>
-      </div>
+          <div class="bk-img"><img src="./assets/book-multiagent-red.jpg" alt="《多智能体协作系统：设计模式》" loading="lazy" /></div>
+          <div class="bk-pub" data-i18n="bp4">机械工业出版社</div>
+          <div class="bk-name" data-i18n="bn4">《多智能体协作系统：设计模式》</div>
+          <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
+        </a></div>
     </section>
 
-    <!-- 59s Showreel (Dark Band) -->
     <section class="pad">
-      <div class="sec-kicker dark-kicker" data-i18n="reelKicker">59S SHOWREEL · 流域科技官方品牌片</div>
+      <div class="sec-kicker dark-kicker" data-i18n="reelKicker">OFFICIAL BRAND FILM · 1080P 官方宣传片</div>
       <div class="reel-box">
-        <video src="./assets/hero-showreel-yebi.mp4" poster="./assets/hero-showreel-poster.jpg" controls playsinline webkit-playsinline preload="metadata"></video>
+        <video id="cardReel" src="./assets/hero-showreel-yebi.mp4" poster="./assets/hero-showreel-poster.jpg" controls playsinline webkit-playsinline preload="metadata"></video>
       </div>
       <div class="reel-caption">
-        <span data-i18n="reelCap">把卖点，拍成买点 · 原声高清 00:59</span>
+        <span data-i18n="reelCap">把卖点，拍成买点 · 原声高清 01:00</span>
         <a id="homeWorksLink" href="./v7-wk.html#work" data-i18n="moreWorks">去官网看全部案例 →</a>
       </div>
     </section>
 
-    <!-- Direct PLG Research Entry -->
     <a class="plg-row" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">
       <div>
         <div class="plg-row-k" data-i18n="plgK">FREE SAMPLE · 免费试读示例报告</div>
@@ -409,16 +234,29 @@
       <span style="font-size:20px;color:var(--emerald-bright);">↗</span>
     </a>
 
-    <!-- 5 Founders Switcher -->
     <section class="pad">
       <div class="sec-kicker dark-kicker" data-i18n="peersKicker">CORE TEAM · 切换其他主创名片</div>
       <div class="peers-row">
-        <a class="peer-chip active" href="./v6-card-biaoge.html"><img src="./assets/team-biaoge.jpg" alt="标哥" /><span data-i18n="pBiaoge">标哥</span></a>
-        <a class="peer-chip" href="./v6-card-mingjian.html"><img src="./assets/team-mingjian.jpg" alt="明鉴" /><span data-i18n="pMingjian">明鉴</span></a>
-        <a class="peer-chip" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer"><img src="./assets/team-yebi.jpg" alt="也比" /><span data-i18n="pYebi">也比</span></a>
-        <a class="peer-chip" href="./v6-card-leo.html"><img src="./assets/team-leo.jpg" alt="Leo" /><span>Leo</span></a>
-        <a class="peer-chip" href="./v6-card-yeadon.html"><img src="./assets/team-yeadon.jpg" alt="伊登" /><span data-i18n="pYeadon">伊登</span></a>
-      </div>
+        <a class="peer-chip" href="./v6-card-leo.html">
+          <img src="./assets/team-leo.jpg" alt="Leo" />
+          <span data-i18n="peer_leo">Leo</span>
+        </a>
+        <a class="peer-chip active" href="./v6-card-biaoge.html">
+          <img src="./assets/team-biaoge.jpg" alt="标哥" />
+          <span data-i18n="peer_biaoge">标哥</span>
+        </a>
+        <a class="peer-chip" href="./v6-card-mingjian.html">
+          <img src="./assets/team-mingjian.jpg" alt="明鉴" />
+          <span data-i18n="peer_mingjian">明鉴</span>
+        </a>
+        <a class="peer-chip" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
+          <img src="./assets/team-yebi.jpg" alt="也比" />
+          <span data-i18n="peer_yebi">也比</span>
+        </a>
+        <a class="peer-chip" href="./v6-card-yeadon.html">
+          <img src="./assets/team-yeadon.jpg" alt="伊登" />
+          <span data-i18n="peer_yeadon">伊登</span>
+        </a></div>
     </section>
 
     <footer class="card-footer">
@@ -430,13 +268,12 @@
     </footer>
   </main>
 
-  <!-- WeCom QR Modal -->
   <div class="sheet-bg" id="qrSheet">
     <div class="sheet">
-      <div style="font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.08em;" data-i18n="qrTag">WECOM · 标哥企业微信</div>
+      <div style="font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.08em;" data-i18n="qrTag">WECOM · 流域科技商务直连</div>
       <div style="margin-top:6px;font-size:20px;font-weight:700;" data-i18n="qrTitle">刘志标 · Flowfield 流域科技</div>
-      <div style="margin-top:6px;font-size:13px;color:var(--white-2);" data-i18n="qrSub">长按识别或扫码添加，发「产品链接 + 市场」领专属调研</div>
-      <div class="sheet-qr"><img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标企业微信二维码" /></div>
+      <div style="margin-top:6px;font-size:13px;color:var(--white-2);" data-i18n="qrSub">扫码添加商务企业微信，发「产品链接 + 市场」领专属调研</div>
+      <div class="sheet-qr"><img src="./assets/qr-biaoge-wecom.jpg" alt="流域科技企业微信二维码" /></div>
       <div style="font-size:16px;font-weight:600;color:var(--emerald-bright);" class="num">17666555167</div>
       <div class="sheet-actions">
         <button class="btn-emerald" style="height:40px;font-size:13.5px;" id="copyNumBtn" type="button" data-i18n="btnCopy">复制号码</button>
@@ -448,7 +285,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* ==================== CPS ?ref= PASSTHROUGH ==================== */
     const params = new URLSearchParams(window.location.search);
     const ref = params.get("ref") || "";
     if (ref) {
@@ -461,51 +297,10 @@
       if (hw) hw.href = `./v7-wk.html?ref=${encodeURIComponent(ref)}#work`;
     }
 
-    /* ==================== FULL 100% ZH / EN BILINGUAL ENGINE ==================== */
     let LANG = params.get("lang") === "en" ? "en" : "zh";
-    const I18N = {
-      zh: {
-        backHome: "官网首页", nameMain: "刘志标", nameAlias: "标哥", role: "联合创始人 · 商务与增长负责人", org: "Flowfield 流域科技 · 深圳",
-        bio: "8 年跨境电商一线卖家实战，服务上市品牌与出海大卖。负责出海短视频选品诊断、同品类样片对接与规模交付落地。",
-        btnWecom: "添加企业微信 · 获取产品出海调研", btnVcf: "存通讯录", btnCall: "拨打电话",
-        st1: "单季实测播放量（2026.09–11）", st2: "累计交付出海视频（条）", st3v: "680万 PHP", st3: "单季达人归因 GMV（58,513 单）", st4v: "8 年实战", st4: "亚马逊 / TikTok 卖家与出海操盘",
-        proofKicker: "TRACK RECORD · 真实战绩与实战截图",
-        ps1t: "TikTok Shop 单季真实后台数据", ps1s: "58,513 笔归因订单 · 72,523 件成交",
-        ps2t: "一产品打全球 · 跨国本土化实拍", ps2s: "墨西哥 / 美国 / 马来西亚差异化转化",
-        focusKicker: "WHAT I DO · 核心负责板块",
-        c1h: "出海视频规模交付对接", c1d: "覆盖 10–15s 达人 UGC 种草与 45–60s 海外剧情带货，按质量分级清晰交付。",
-        c2h: "跨境选品与短视频诊断", c2d: "结合 8 年亚马逊与跨境实战经验，帮品牌快速找准目标市场的首帧买点。",
-        c3h: "大客户与渠道分销合作", c3d: "服务上市企业、大卖与跨境服务商渠道，欢迎圈主与合作伙伴洽谈分销合作。",
-        booksKicker: "5 PUBLISHED AI BOOKS · 团队参与编著专著",
-        reelKicker: "59S SHOWREEL · 流域科技官方品牌片", reelCap: "把卖点，拍成买点 · 原声高清 00:59", moreWorks: "去官网看全部案例 →",
-        plgK: "FREE SAMPLE · 免费试读示例报告", plgT: "查看《产品出海短视频增长调研报告》示例",
-        peersKicker: "CORE TEAM · 切换其他主创名片", pBiaoge: "标哥", pMingjian: "明鉴", pYebi: "也比", pYeadon: "伊登",
-        allHub: "全员总览", siteLink: "访问官网 ↗",
-        qrTag: "WECOM · 标哥企业微信", qrTitle: "刘志标 · Flowfield 流域科技", qrSub: "长按识别或扫码添加，发「产品链接 + 市场」领专属调研",
-        btnCopy: "复制号码", btnClose: "关闭"
-      },
-      en: {
-        backHome: "Official Site", nameMain: "Billy Liu", nameAlias: "Biao Ge", role: "Co-Founder · Head of Business & Growth", org: "Flowfield Global · Shenzhen HQ",
-        bio: "8 years frontline cross-border selling across Amazon & TikTok. Leads product angle audits, niche sample previews, and scalable video delivery.",
-        btnWecom: "Connect on WeCom · Request Product Brief", btnVcf: "Save Contact", btnCall: "Call +86",
-        st1: "Quarterly Verified Views (2026.09–11)", st2: "Overseas Commerce Videos Delivered", st3v: "6.8M PHP", st3: "Quarterly Attributed GMV (58,513 Orders)", st4v: "8 Years", st4: "Cross-Border Amazon & TikTok Track Record",
-        proofKicker: "VERIFIED TRACK RECORD",
-        ps1t: "TikTok Shop Backend Verified GMV", ps1s: "58,513 Attributed Orders · 72,523 Items Sold",
-        ps2t: "One Product, Multi-Market Localization", ps2s: "Native angles for Mexico, US & Malaysia",
-        focusKicker: "CORE RESPONSIBILITIES",
-        c1h: "Scalable Commerce Video Delivery", c1d: "10–15s creator UGC & 45–60s story ads delivered with clear quality tiers.",
-        c2h: "Product & Hook Strategy Audit", c2d: "8 years seller insight to pinpoint high-converting opening angles for target markets.",
-        c3h: "Enterprise & Channel Partnerships", c3d: "Serving listed brands, multi-account sellers, and affiliate distribution partners.",
-        booksKicker: "5 AI BOOKS CO-AUTHORED BY OUR TEAM",
-        reelKicker: "59S OFFICIAL SHOWREEL", reelCap: "Turn product specs into buying impulse · 00:59", moreWorks: "Explore Full Portfolio →",
-        plgK: "FREE SAMPLE REPORT", plgT: "Preview Our Overseas Video Growth Research Report",
-        peersKicker: "CORE FOUNDING TEAM", pBiaoge: "Billy", pMingjian: "Mingjian", pYebi: "Yebi", pYeadon: "Yeadon",
-        allHub: "All Cards", siteLink: "Official Site ↗",
-        qrTag: "WECOM QR · BILLY LIU", qrTitle: "Billy Liu · Flowfield Global", qrSub: "Scan to add WeCom — send your product URL & target market for a custom brief",
-        btnCopy: "Copy Number", btnClose: "Close"
-      }
-    };
-
+    const I18N = {"zh":{"backHome":"官网首页","nameMain":"刘志标","nameAlias":"标哥","role":"联合创始人 · 商务与增长负责人","org":"Flowfield 流域科技 · 深圳","bio":"8 年跨境电商一线卖家实战，服务上市品牌与出海大卖。统筹选品诊断、同品类样片对接与规模交付落地。","btnWecom":"添加企业微信 · 获取产品出海调研","btnVcf":"存通讯录","btnCall":"拨打电话","st1":"单季实测播放量（2026.09–11）","st2":"累计交付出海视频（条）","st3v":"680万 PHP","st3":"单季达人归因 GMV（58,513 单）","st4v":"8 年实战","st4":"亚马逊 / TikTok 卖家与出海操盘","focusKicker":"TRACK RECORD · 核心负责板块","booksKicker":"5 PUBLISHED AI BOOKS · 团队参与编著专著","buyLink":"购书链接 ↗","reelKicker":"OFFICIAL BRAND FILM · 1080P 官方宣传片","reelCap":"把卖点，拍成买点 · 原声高清 01:00","moreWorks":"去官网看全部案例 →","plgK":"FREE SAMPLE · 免费试读示例报告","plgT":"查看《产品出海短视频增长调研报告》示例","peersKicker":"CORE TEAM · 切换其他主创名片","allHub":"全员总览","siteLink":"访问官网 ↗","qrTag":"WECOM · 流域科技商务直连","qrTitle":"刘志标 · Flowfield 流域科技","qrSub":"扫码添加商务企业微信，发「产品链接 + 市场」领专属调研","btnCopy":"复制号码","btnClose":"关闭","cvh0":"1-2-3 标准化视觉规模交付","cvd0":"统筹达人 UGC 种草、海外 AI 剧情短剧与多语种本土化交付，质量清晰可控。","cvh1":"跨境选品与短视频诊断","cvd1":"结合 8 年一线卖家经验，帮品牌快速锁定目标市场的首帧买点。","cvh2":"品牌大客户与渠道合作","cvd2":"服务上市品牌、多账号大卖与跨境生态渠道，商务直连 17666555167。","bp0":"清华大学出版社","bn0":"《扣子开发 AI Agent 智能体应用》","bp1":"中国水利水电出版社","bn1":"《OpenClaw 权威指南》","bp2":"中国水利水电出版社","bn2":"《OPC 多智能体团队搭建与应用指南》","bp3":"机械工业出版社","bn3":"《多智能体协作系统：技术原理》","bp4":"机械工业出版社","bn4":"《多智能体协作系统：设计模式》","peer_leo":"Leo","peer_biaoge":"标哥","peer_mingjian":"明鉴","peer_yebi":"也比","peer_yeadon":"伊登"},"en":{"backHome":"Official Site","nameMain":"Billy Liu","nameAlias":"Biao Ge","role":"Co-Founder · Head of Business & Growth","org":"Flowfield Global · Shenzhen HQ","bio":"8 years frontline cross-border selling across Amazon & TikTok. Leads product audits, niche sample previews, and scalable video delivery.","btnWecom":"Connect on WeCom · Request Product Brief","btnVcf":"Save Contact","btnCall":"Call +86","st1":"Quarterly Verified Views (2026.09–11)","st2":"Overseas Commerce Videos Delivered","st3v":"6.8M PHP","st3":"Quarterly Attributed GMV (58,513 Orders)","st4v":"8 Years","st4":"Amazon & TikTok Seller Track Record","focusKicker":"CORE RESPONSIBILITIES & TRACK RECORD","booksKicker":"5 AI BOOKS CO-AUTHORED BY OUR TEAM","buyLink":"Buy Book ↗","reelKicker":"OFFICIAL BRAND FILM · 1080P","reelCap":"Turn selling points into reasons to buy · 01:00","moreWorks":"Explore Full Portfolio →","plgK":"FREE SAMPLE REPORT","plgT":"Preview Our Overseas Video Growth Research Report","peersKicker":"CORE FOUNDING TEAM","allHub":"All Cards","siteLink":"Official Site ↗","qrTag":"WECOM QR · FLOWFIELD DIRECT","qrTitle":"Billy Liu · Flowfield Global","qrSub":"Scan to add WeCom — send your product URL & target market for a custom brief","btnCopy":"Copy Number","btnClose":"Close","cvh0":"Standardized 1-2-3 Video Delivery","cvd0":"Creator UGC, overseas AI micro-dramas, and multi-market localization at scale.","cvh1":"Product & Hook Strategy Audit","cvd1":"8 years seller insight pinpointing high-converting local angles.","cvh2":"Enterprise & Channel Partnerships","cvd2":"Serving listed brands, multi-account sellers, and affiliate partners.","bp0":"Tsinghua Univ. Press","bn0":"Building AI Agents with Coze","bp1":"Water & Power Press","bn1":"The Definitive Guide to OpenClaw","bp2":"Water & Power Press","bn2":"OPC Multi-Agent Teams","bp3":"China Machine Press","bn3":"Multi-Agent: Principles","bp4":"China Machine Press","bn4":"Multi-Agent: Design Patterns","peer_leo":"Leo","peer_biaoge":"Billy","peer_mingjian":"Mingjian","peer_yebi":"Yebi","peer_yeadon":"Yeadon"}};
+    const reelSrcZh = "./assets/hero-showreel-yebi.mp4";
+    const reelSrcEn = "./assets/corporate-en.mp4";
     function applyLang(l) {
       LANG = l;
       document.documentElement.lang = l === "en" ? "en" : "zh-CN";
@@ -515,11 +310,12 @@
         const k = el.getAttribute("data-i18n");
         if (d[k] !== undefined) el.textContent = d[k];
       });
+      const v = document.getElementById("cardReel");
+      if (v) v.src = l === "en" ? reelSrcEn : reelSrcZh;
     }
     document.getElementById("langBtn").addEventListener("click", () => applyLang(LANG === "zh" ? "en" : "zh"));
     if (LANG === "en") applyLang("en");
 
-    /* ==================== QR MODAL, COPY & ONE-TAP VCARD ==================== */
     const sheet = document.getElementById("qrSheet");
     const toast = document.getElementById("toast");
     function showToast(msg) {
@@ -540,11 +336,11 @@
       const vcf = [
         "BEGIN:VCARD",
         "VERSION:3.0",
-        "N:刘;志标;;;",
         "FN:刘志标 (标哥 · Flowfield 流域科技)",
         "ORG:深圳市流域云图科技有限公司 (Flowfield Global)",
         "TITLE:联合创始人 · 商务与增长负责人",
         "TEL;TYPE=CELL,VOICE:+8617666555167",
+        "EMAIL:biao@flowfieldglobal.com",
         "URL:https://aipetgoo-yiyi.github.io/flowfield-redesign-preview/v7-wk.html",
         "NOTE:企业微信/电话 17666555167 | 全球出海商业短视频交付",
         "END:VCARD"
@@ -553,7 +349,7 @@
       a.href = URL.createObjectURL(new Blob([vcf], { type: "text/vcard;charset=utf-8" }));
       a.download = "Flowfield-BillyLiu-Biaoge.vcf";
       a.click();
-      showToast(LANG === "en" ? "Contact card (.vcf) downloaded" : "已保存标哥通讯录名片 (.vcf)");
+      showToast(LANG === "en" ? "Contact card (.vcf) downloaded" : "已保存通讯录名片 (.vcf)");
     });
   </script>
 </body>
