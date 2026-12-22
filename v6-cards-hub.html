@@ -35,10 +35,11 @@
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding: 40px 0 72px; }
     .card { background: var(--forest-card); border: 1px solid var(--forest-line); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
     .card:hover { transform: translateY(-5px); border-color: var(--emerald-bright); }
-    .photo { aspect-ratio: 345 / 455; overflow: hidden; background: var(--obsidian); }
-    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.45s ease; }
+    .photo { position: relative; aspect-ratio: 345 / 540; overflow: hidden; background: var(--obsidian); }
+    .photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 44%, rgba(18,32,28,0.72) 80%, var(--forest-card) 100%); pointer-events: none; }
+    .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; filter: brightness(1.08) contrast(1.04) saturate(1.18); transition: transform 0.45s ease; }
     .card:hover .photo img { transform: scale(1.04); }
-    .card-b { padding: 16px 15px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+    .card-b { position: relative; z-index: 2; margin-top: -54px; padding: 0 15px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; background: linear-gradient(180deg, transparent 0%, var(--forest-card) 38%); }
     .nm { font-size: 17px; font-weight: 700; display: flex; justify-content: space-between; align-items: baseline; }
     .nm span:last-child { color: var(--emerald-bright); font-size: 14px; }
     .rl { font-size: 12px; font-weight: 600; color: var(--gold); }

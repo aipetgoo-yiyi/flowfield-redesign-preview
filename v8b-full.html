@@ -731,6 +731,73 @@
       .ver-pill-bar { right: 12px; bottom: 12px; }
     }
   
+  
+    /* ==================== FLOWFIELD OBSIDIAN DARK EDITORIAL TEAM & BOOKS BAND ==================== */
+    .team-obsidian-band {
+      background:
+        radial-gradient(ellipse 72% 38% at 50% 0%, rgba(28, 209, 161, 0.14), transparent 68%),
+        linear-gradient(180deg, #070B0A 0%, #0A1310 100%);
+      color: var(--white);
+      border-top: 1px solid rgba(28, 209, 161, 0.24);
+    }
+    .team-obsidian-band .founders-html-5 { gap: 12px; }
+    .team-obsidian-band .founder-card {
+      position: relative;
+      background: #080E0C;
+      border: 1px solid rgba(229, 184, 105, 0.22);
+      border-top: 2px solid rgba(229, 184, 105, 0.58);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.52);
+    }
+    .team-obsidian-band .founder-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--emerald-bright);
+      border-top-color: var(--emerald-bright);
+      box-shadow: 0 28px 60px rgba(28, 209, 161, 0.18);
+    }
+    .team-obsidian-band .founder-photo-wrap {
+      aspect-ratio: 345 / 540;
+      background: #070B0A;
+    }
+    .team-obsidian-band .founder-photo-wrap img {
+      filter: brightness(1.08) contrast(1.04) saturate(1.18);
+    }
+    .team-obsidian-band .founder-photo-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(7, 11, 10, 0.0) 42%, rgba(8, 14, 12, 0.72) 78%, #080E0C 100%);
+      pointer-events: none;
+    }
+    .team-obsidian-band .founder-body {
+      position: relative;
+      z-index: 2;
+      margin-top: -64px;
+      padding: 0 16px 18px;
+      background: linear-gradient(180deg, transparent 0%, #080E0C 38%);
+    }
+    .team-obsidian-band .f-name { color: var(--white); font-size: 19px; }
+    .team-obsidian-band .f-name .f-arr { color: var(--emerald-bright); font-size: 16px; }
+    .team-obsidian-band .f-role { color: var(--gold); font-size: 12.5px; margin-top: 2px; }
+    .team-obsidian-band .f-ped { color: var(--white-2); font-size: 12.5px; line-height: 1.55; margin-top: 6px; }
+
+    /* Dark Flowfield Book Gallery */
+    .team-obsidian-band .bk-item {
+      background: var(--forest-card);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-top: 2px solid rgba(28, 209, 161, 0.35);
+    }
+    .team-obsidian-band .bk-item:hover {
+      border-color: var(--emerald-bright);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.55);
+    }
+    .team-obsidian-band .bk-stage {
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .team-obsidian-band .bk-pub { color: var(--gold); }
+    .team-obsidian-band .bk-t { color: var(--white); }
+    .team-obsidian-band .bk-buy { color: var(--emerald-bright); }
+
   </style>
 </head>
 <body>
@@ -1155,7 +1222,7 @@
   </section>
 
   <!-- ==================== BAND 3: INTERACTIVE 5-FOUNDER HTML CARDS + UNIFIED 5 BOOKS (#team) ==================== -->
-  <section class="band-stone" id="team">
+  <section class="band-dark team-obsidian-band" id="team">
     <div class="wrap-inner">
       <div class="section-top reveal">
         <div>
