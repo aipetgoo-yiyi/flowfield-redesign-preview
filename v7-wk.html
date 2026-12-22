@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Flowfield+ 流域科技 — 把卖点，拍成买点 | 全球出海商业短视频团队</title>
+  <title>Flowfield+ 流域科技 — 方案 A · 聚焦出海标品版 | 全球出海商业短视频团队</title>
   <meta name="description" content="流域科技 Flowfield：单季 43,882,493 次实测播放，累计交付 58,936 条出海商业短视频。专注达人 UGC 种草、海外 AI 剧情带货与多语种本土化交付。" />
   <meta property="og:title" content="Flowfield+ 流域科技 — 把卖点，拍成买点" />
   <meta property="og:description" content="单季 4,388 万+ 实测播放 · 累计交付 58,936 条出海短视频 · 达人 UGC 种草 × 海外剧情带货 × 多语种本土化。" />
@@ -24,7 +24,7 @@
   </script>
   <style>
     /* ==========================================================================
-       FLOWFIELD V7.7 — 12/21 MEETING COMPLETE EDITION
+       FLOWFIELD V8A — VARIANT A: FOCUSED 1-2-3 STANDARDIZED DELIVERY
        1. Bigger Brand Logo + Larger Nav + Top-Right Console Jump & Dashboard Preview
        2. Centered Hero Masthead + True 1080p ZH/EN Film + Inline Email-First Hook Bar
        3. UGC Tab (Leo) + Drama Tab (Yebi, 3 Playable Micro-Dramas) + Clickable 3-Country Grid
@@ -475,7 +475,7 @@
     }
     .founder-card:hover { transform: translateY(-5px); border-color: var(--emerald); box-shadow: 0 18px 36px rgba(10, 20, 17, 0.12); }
     .founder-photo-wrap {
-      position: relative; width: 100%; aspect-ratio: 4 / 5; background: var(--obsidian); overflow: hidden;
+      position: relative; width: 100%; aspect-ratio: 345 / 455; background: var(--obsidian); overflow: hidden;
     }
     .founder-photo-wrap img {
       width: 100%; height: 100%; object-fit: cover; object-position: top center;
@@ -496,7 +496,7 @@
     }
     .bk-item:hover { transform: translateY(-4px); border-color: var(--emerald); box-shadow: 0 14px 30px rgba(10, 20, 17, 0.08); }
     .bk-stage {
-      width: 100%; aspect-ratio: 4 / 5; background: #FFFFFF;
+      width: 100%; aspect-ratio: 3 / 4; background: #FFFFFF;
       border: 1px solid rgba(14, 23, 20, 0.08);
       padding: 14px; display: flex; align-items: center; justify-content: center;
     }
@@ -652,6 +652,85 @@
       .site-footer { padding: 48px 18px 28px; }
     }
     @media (max-width: 480px) { .clocks-grid { grid-template-columns: 1fr; } }
+  
+    /* Lead Modal Top Dual-Mode Switcher (Option 3 Elevated to Top!) */
+    .lead-top-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding-bottom: 14px; border-bottom: 1px solid var(--forest-line); }
+    .lead-sw-btn {
+      padding: 11px 10px; font-size: 13px; font-weight: 700; text-align: center;
+      border: 1px solid rgba(255,255,255,0.2); background: rgba(7,11,10,0.65); color: var(--white-2);
+      transition: all 0.2s ease;
+    }
+    .lead-sw-btn.active { background: var(--emerald-bright); color: var(--obsidian); border-color: var(--emerald-bright); }
+    .lead-sw-btn.urgent { border-color: rgba(229,184,105,0.55); color: var(--gold); }
+    .lead-sw-btn.urgent.active { background: var(--gold); color: var(--obsidian); border-color: var(--gold); }
+    .lead-direct-top {
+      margin-top: 16px; padding: 18px; background: rgba(7,11,10,0.72);
+      border: 1px solid rgba(229,184,105,0.45); display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+    }
+    .f-arr { display: inline-block; transition: transform 0.2s ease; }
+    .founder-card:hover .f-arr { transform: translate(3px, -3px); }
+
+    /* Subtle Version Switcher Floating Pill (for internal horizontal A/B/C comparison) */
+    .ver-pill-bar {
+      position: fixed; right: 20px; bottom: 20px; z-index: 1025;
+      display: flex; align-items: center; gap: 4px; padding: 5px;
+      background: rgba(7, 11, 10, 0.92); border: 1px solid rgba(28, 209, 161, 0.42);
+      backdrop-filter: blur(10px); box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+    }
+    .ver-pill {
+      padding: 6px 10px; font-size: 11.5px; font-weight: 700; color: var(--white-2);
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .ver-pill:hover { color: var(--emerald-bright); }
+    .ver-pill.active { background: var(--emerald-bright); color: var(--obsidian); }
+    .ver-pill.hub { border-left: 1px solid var(--forest-line); color: var(--gold); }
+
+    /* Variant B: Split Data + Film Hero & 5-Service Full Ecosystem Grid */
+    .hero-split-grid {
+      width: 100%; display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 36px; align-items: center;
+    }
+    .hero-split-left { color: var(--white); display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+    .hero-mini-kpi {
+      margin-top: 22px; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px;
+    }
+    .hero-mini-box {
+      padding: 14px 16px; background: rgba(18, 32, 28, 0.85); border: 1px solid var(--forest-line);
+      border-left: 2px solid var(--gold);
+    }
+    .hero-mini-box:nth-child(2) { border-left-color: var(--emerald-bright); }
+    .hero-mini-v { font-size: 24px; font-weight: 700; color: var(--gold); line-height: 1.1; }
+    .hero-mini-box:nth-child(2) .hero-mini-v { color: var(--emerald-bright); }
+    .hero-mini-l { margin-top: 4px; font-size: 12px; color: var(--white-muted); }
+
+    .srv-enterprise-2 { margin-top: 18px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .srv-ent-card {
+      padding: 26px 24px; background: linear-gradient(135deg, rgba(18,32,28,0.95) 0%, rgba(12,22,19,0.98) 100%);
+      border: 1px solid rgba(229, 184, 105, 0.35); border-left: 3px solid var(--gold);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .srv-ent-badge {
+      display: inline-flex; width: fit-content; padding: 3px 9px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.08em; background: rgba(229,184,105,0.16); color: var(--gold);
+    }
+
+    /* Variant C: Cinema-First Hero + Quiet Invite-Only Enterprise Bar */
+    .hero-cinema-top { width: 100%; display: flex; flex-direction: column; gap: 20px; }
+    .hero-cinema-caption {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px;
+      color: var(--white);
+    }
+    .ent-invite-strip {
+      margin-top: 22px; padding: 18px 24px; background: rgba(255, 255, 255, 0.03);
+      border: 1px dashed rgba(229, 184, 105, 0.42);
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-split-grid, .srv-enterprise-2 { grid-template-columns: 1fr; }
+      .lead-top-switch { grid-template-columns: 1fr; }
+      .ver-pill-bar { right: 12px; bottom: 12px; }
+    }
+  
   </style>
 </head>
 <body>
@@ -806,7 +885,7 @@
       <div class="work-panel" data-wpanel="ugc">
         <div class="lead-owner-strip">
           <div class="lead-owner-left">
-            <img class="lead-owner-avatar" src="./assets/team-leo.jpg" alt="Leo · TikTok 运营负责人" />
+            <img class="lead-owner-avatar" src="./assets/team-slice-leo.jpg" alt="Leo · TikTok 运营负责人" />
             <div>
               <div class="lead-owner-name">
                 <span>Leo</span>
@@ -877,7 +956,7 @@
       <div class="work-panel" data-wpanel="drama" style="display:none;">
         <div class="lead-owner-strip" style="border-left-color:var(--gold-ink);">
           <div class="lead-owner-left">
-            <img class="lead-owner-avatar" style="border-color:var(--gold-ink);" src="./assets/team-yebi.jpg" alt="也比 · CCO AIGC 编剧导演" />
+            <img class="lead-owner-avatar" style="border-color:var(--gold-ink);" src="./assets/team-slice-yebi.jpg" alt="也比 · CCO AIGC 编剧导演" />
             <div>
               <div class="lead-owner-name">
                 <span data-i18n="f3n">也比</span>
@@ -1066,57 +1145,57 @@
       <div class="section-top reveal">
         <div>
           <div class="kicker" data-i18n="teamKicker">03 / CORE TEAM · 核心主创与出版专著</div>
-          <h2 class="section-h2"><span data-i18n="teamH1">五位全职主创，点击头像直达个人主页。</span></h2>
+          <h2 class="section-h2"><span data-i18n="teamH1">五位合伙人，一线带队交付。</span><span class="dim" data-i18n="teamH2">了解各自负责板块。</span></h2>
         </div>
         <a class="view-link" href="./v6-cards-hub.html"><span data-i18n="teamHub">查看全员名片总览</span> <span class="arr">↗</span></a>
       </div>
 
-      <!-- Interactive 5-Founder HTML Portrait Cards (Strict 1-to-1 Match + Instant Profile Modal!) -->
+      <!-- Same-Photo Sliced 5-Founder Editorial Grid (100% Uniform Eye-Line + Direct Arrow to Flowfield-Only Card!) -->
       <div class="founders-html-5 reveal">
-        <button type="button" class="founder-card" onclick="openFounderModal('leo')">
-          <div class="founder-photo-wrap"><img src="./assets/team-leo.jpg" alt="Leo · TikTok 运营负责人" loading="lazy" /></div>
+        <a class="founder-card" href="./v6-card-leo.html">
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-leo.jpg" alt="Leo · TikTok 运营负责人" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span>Leo</span><span>↗</span></div>
+            <div class="f-name"><span>Leo</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f4r">TikTok 运营负责人</div>
-            <p class="f-ped" data-i18n="f4p">千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。</p>
+            <p class="f-ped" data-i18n="f4p">负责流域达人 UGC 测爆与多账号矩阵放量。</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="founder-card" onclick="openFounderModal('biaoge')">
-          <div class="founder-photo-wrap"><img src="./assets/team-biaoge.jpg" alt="标哥 · 刘志标" loading="lazy" /></div>
+        <a class="founder-card" href="./v6-card-biaoge.html">
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-biaoge.jpg" alt="标哥 · 刘志标" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span data-i18n="f1n">标哥 · 刘志标</span><span>↗</span></div>
+            <div class="f-name"><span data-i18n="f1n">标哥 · 刘志标</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f1r">联合创始人 · 商务与增长</div>
-            <p class="f-ped" data-i18n="f1p">8 年跨境卖家实战，统筹选品诊断与规模交付。</p>
+            <p class="f-ped" data-i18n="f1p">负责流域出海选品诊断与大客户规模交付。</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="founder-card" onclick="openFounderModal('mingjian')">
-          <div class="founder-photo-wrap"><img src="./assets/team-mingjian.jpg" alt="明鉴 · CEO" loading="lazy" /></div>
+        <a class="founder-card" href="./v6-card-mingjian.html">
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-mingjian.jpg" alt="明鉴 · CEO" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span data-i18n="f2n">明鉴</span><span>↗</span></div>
+            <div class="f-name"><span data-i18n="f2n">明鉴</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f2r">CEO · 产品与自动化</div>
-            <p class="f-ped" data-i18n="f2p">前滴滴、字节产品经理，RPA 与 AI 自动化专家。</p>
+            <p class="f-ped" data-i18n="f2p">负责流域商业化流水线与跨国本土化架构。</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="founder-card" onclick="openFounderModal('yebi')">
-          <div class="founder-photo-wrap"><img src="./assets/team-yebi.jpg" alt="也比 · CCO" loading="lazy" /></div>
+        <a class="founder-card" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-yebi.jpg" alt="也比 · CCO" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span data-i18n="f3n">也比</span><span>↗</span></div>
+            <div class="f-name"><span data-i18n="f3n">也比</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f3r">CCO · AIGC 编剧、导演</div>
-            <p class="f-ped" data-i18n="f3p">央视网/广东卫视纪录片主创，领衔海外 AI 短剧。</p>
+            <p class="f-ped" data-i18n="f3p">领衔流域海外 AI 剧情带货短剧与品牌宣传片。</p>
           </div>
-        </button>
+        </a>
 
-        <button type="button" class="founder-card" onclick="openFounderModal('yeadon')">
-          <div class="founder-photo-wrap"><img src="./assets/team-yeadon.jpg" alt="伊登 · CTO" loading="lazy" /></div>
+        <a class="founder-card" href="./v6-card-yeadon.html">
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-yeadon.jpg" alt="伊登 · CTO" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span data-i18n="f5n">伊登</span><span>↗</span></div>
+            <div class="f-name"><span data-i18n="f5n">伊登</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f5r">CTO · AI Agent 架构师</div>
-            <p class="f-ped" data-i18n="f5p">清华社 AI 专著作者，负责智能体生产中台研发。</p>
+            <p class="f-ped" data-i18n="f5p">负责流域智能体内容生产中台与客户交付看板。</p>
           </div>
-        </button>
+        </a>
       </div>
 
       <!-- Unified 5-Book Showcase ("购书链接" per Mingjian's Decision!) -->
@@ -1124,31 +1203,31 @@
         <div class="kicker" data-i18n="booksKicker">PUBLISHED BOOKS · 团队参与编著五本 AI 专著</div>
         <div class="books-5">
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E6%89%A3%E5%AD%90%E5%BC%80%E5%8F%91%20AI%20Agent%20%E6%99%BA%E8%83%BD%E4%BD%93%E5%BA%94%E7%94%A8" target="_blank" rel="noopener noreferrer">
-            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-kouzi.png" alt="扣子开发 AI Agent 智能体应用" loading="lazy" /></div>
+            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-kouzi-v8.jpg" alt="扣子开发 AI Agent 智能体应用" loading="lazy" /></div>
             <div class="bk-pub" data-i18n="bp1">清华大学出版社</div>
             <div class="bk-t" data-i18n="bt1">《扣子开发 AI Agent 智能体应用》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=OpenClaw%20%E6%9D%83%E5%A8%81%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
-            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-openclaw.jpg" alt="OpenClaw 权威指南" loading="lazy" /></div>
+            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-openclaw-v8.jpg" alt="OpenClaw 权威指南" loading="lazy" /></div>
             <div class="bk-pub" data-i18n="bp2">中国水利水电出版社</div>
             <div class="bk-t" data-i18n="bt2">《OpenClaw 权威指南》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=OPC%20%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%9B%A2%E9%98%9F%E6%90%AD%E5%BB%BA%E4%B8%8E%E5%BA%94%E7%94%A8%E6%8C%87%E5%8D%97" target="_blank" rel="noopener noreferrer">
-            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-opc.jpg" alt="OPC 多智能体团队搭建与应用指南" loading="lazy" /></div>
+            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-opc-v8.jpg" alt="OPC 多智能体团队搭建与应用指南" loading="lazy" /></div>
             <div class="bk-pub" data-i18n="bp2">中国水利水电出版社</div>
             <div class="bk-t" data-i18n="bt3">《OPC 多智能体团队搭建与应用指南》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E6%8A%80%E6%9C%AF%E5%8E%9F%E7%90%86" target="_blank" rel="noopener noreferrer">
-            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-blue.jpg" alt="多智能体协作系统：技术原理" loading="lazy" /></div>
+            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-blue-v8.jpg" alt="多智能体协作系统：技术原理" loading="lazy" /></div>
             <div class="bk-pub" data-i18n="bp3">机械工业出版社</div>
             <div class="bk-t" data-i18n="bt4">《多智能体协作系统：技术原理、框架解析与开发实战》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
           </a>
           <a class="bk-item" href="https://search.jd.com/Search?keyword=%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E7%B3%BB%E7%BB%9F%20%E8%AE%BE%E8%AE%A1%E6%A8%A1%E5%BC%8F" target="_blank" rel="noopener noreferrer">
-            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-red.jpg" alt="多智能体协作系统：设计模式" loading="lazy" /></div>
+            <div class="bk-stage"><img class="bk-cover-uniform" src="./assets/book-multiagent-red-v8.jpg" alt="多智能体协作系统：设计模式" loading="lazy" /></div>
             <div class="bk-pub" data-i18n="bp3">机械工业出版社</div>
             <div class="bk-t" data-i18n="bt5">《多智能体协作系统：设计模式、工程实践与实战进阶》</div>
             <span class="bk-buy" data-i18n="buyLink">购书链接 ↗</span>
@@ -1226,49 +1305,49 @@
       </div>
       <div class="modal-body">
         <div id="leadFormView">
-          <h3 style="font-size:21px;font-weight:600;line-height:1.3;" data-i18n="leadTitle">留邮箱，自动发送您的专属产品出海调研报告</h3>
-          <p style="margin-top:6px;font-size:13.5px;color:var(--white-2);line-height:1.6;" data-i18n="leadDesc">
-            只需填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发到您邮箱。
-          </p>
-          <div id="leadRefBanner" class="lead-ref-pill" style="display:none;"></div>
+          <!-- TOP DUAL-MODE SWITCHER: Option 3 Elevated Right to Top! -->
+          <div class="lead-top-switch" role="tablist">
+            <button type="button" class="lead-sw-btn active" id="swEmailBtn" onclick="setLeadMode('email')" data-i18n="swEmail">1. 留邮箱 · 自动发调研报告</button>
+            <button type="button" class="lead-sw-btn urgent" id="swDirectBtn" onclick="setLeadMode('direct')" data-i18n="swDirect">2. 急单直连 · 立即联系标哥 1v1 ↗</button>
+          </div>
 
-          <form id="leadForm">
-            <div class="lead-field">
-              <label class="lead-label" for="leadProduct" data-i18n="leadL1">1. 产品链接或品类名称</label>
-              <input class="lead-input" id="leadProduct" required placeholder="例如：TikTok Shop / Amazon 链接，或「欧美连衣裙 / 宠物用品」" />
+          <div id="leadDirectPane" class="lead-direct-top" style="display:none;">
+            <div class="qr-box" style="width:136px;height:136px;padding:6px;">
+              <img src="./assets/qr-biaoge-wecom.jpg" alt="标哥企业微信二维码" />
             </div>
-            <div class="lead-field">
-              <label class="lead-label" for="leadEmail" data-i18n="leadL2">2. 接收报告的邮箱（Email · 自动发送）</label>
-              <input class="lead-input" id="leadEmail" type="email" required placeholder="name@company.com" />
+            <div style="flex:1;min-width:200px;">
+              <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0.08em;" data-i18n="directTopK">FAST TRACK · 迫不及待直接沟通</div>
+              <div style="margin-top:4px;font-size:19px;font-weight:700;" data-i18n="biaogeName">刘志标 · 标哥</div>
+              <div style="margin-top:4px;font-size:14.5px;color:var(--emerald-bright);font-weight:600;" class="num">WeCom / 电话：17666555167</div>
+              <p style="margin-top:6px;font-size:12.5px;color:var(--white-2);line-height:1.55;" data-i18n="opt3Sub">着急出片 / 预约看同品类实测样片，直接加企业微信最快</p>
+              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn-primary" style="height:36px;padding:0 14px;font-size:12.5px;" onclick="copyNum()" data-i18n="btnCopyWx">复制微信号</button>
+                <a class="btn-outline-dark" style="height:36px;padding:0 12px;font-size:12.5px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              </div>
             </div>
-            <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
-              <button type="submit" class="btn-primary" style="width:100%;" data-i18n="leadSubmit">提交并发送到我的邮箱 →</button>
-              <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" style="text-align:center;font-size:13px;color:var(--emerald-bright);font-weight:600;" data-i18n="leadSample">先看看报告长什么样？免费试读示例报告 ↗</a>
-            </div>
-          </form>
+          </div>
 
-          <!-- Option 3 (Mingjian's Compromise): Urgent Direct Contact with Biao Ge -->
-          <div class="option3-box">
-            <div class="option3-head" onclick="document.getElementById('opt3Body').classList.toggle('open')">
-              <div>
-                <div style="font-size:13.5px;font-weight:700;color:var(--gold);" data-i18n="opt3Title">3. 迫不及待想直接沟通？点击主动联系标哥 1v1</div>
-                <div style="font-size:12px;color:var(--white-muted);margin-top:2px;" data-i18n="opt3Sub">着急出片 / 预约看同品类实测样片，直接加企业微信最快</div>
+          <div id="leadEmailPane">
+            <h3 style="margin-top:16px;font-size:20px;font-weight:600;line-height:1.3;" data-i18n="leadTitle">留邮箱，自动发送您的专属产品出海调研报告</h3>
+            <p style="margin-top:6px;font-size:13.5px;color:var(--white-2);line-height:1.58;" data-i18n="leadDesc">
+              填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发送到您邮箱。
+            </p>
+            <div id="leadRefBanner" class="lead-ref-pill" style="display:none;"></div>
+
+            <form id="leadForm">
+              <div class="lead-field">
+                <label class="lead-label" for="leadProduct" data-i18n="leadL1">1. 产品链接或品类名称</label>
+                <input class="lead-input" id="leadProduct" required placeholder="例如：TikTok Shop / Amazon 链接，或「欧美连衣裙 / 宠物用品」" />
               </div>
-              <span style="color:var(--gold);font-size:18px;font-weight:700;">+</span>
-            </div>
-            <div class="option3-body" id="opt3Body">
-              <div class="qr-box" style="width:118px;height:118px;padding:5px;">
-                <img src="./assets/qr-biaoge-wecom.jpg" alt="标哥企业微信二维码" />
+              <div class="lead-field">
+                <label class="lead-label" for="leadEmail" data-i18n="leadL2">2. 接收报告的邮箱（Email · 自动发送）</label>
+                <input class="lead-input" id="leadEmail" type="email" required placeholder="name@company.com" />
               </div>
-              <div style="flex:1;min-width:180px;">
-                <div style="font-size:15px;font-weight:600;">刘志标 · 标哥</div>
-                <div style="margin-top:4px;font-size:14px;color:var(--emerald-bright);font-weight:600;" class="num">WeCom / 电话：17666555167</div>
-                <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-                  <button type="button" class="btn-outline-dark" style="height:34px;padding:0 12px;font-size:12px;" onclick="copyNum()" data-i18n="btnCopyWx">复制微信号</button>
-                  <a class="btn-outline-dark" style="height:34px;padding:0 12px;font-size:12px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-                </div>
+              <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+                <button type="submit" class="btn-primary" style="width:100%;" data-i18n="leadSubmit">提交并发送到我的邮箱 →</button>
+                <a href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer" style="text-align:center;font-size:13px;color:var(--emerald-bright);font-weight:600;" data-i18n="leadSample">先看看报告长什么样？免费试读示例报告 ↗</a>
               </div>
-            </div>
+            </form>
           </div>
         </div>
 
@@ -1297,7 +1376,7 @@
       </div>
       <div class="modal-body">
         <div class="founder-modal-top">
-          <img id="fmPhoto" class="founder-modal-photo" src="./assets/team-leo.jpg" alt="" />
+          <img id="fmPhoto" class="founder-modal-photo" src="./assets/team-slice-leo.jpg" alt="" />
           <div style="flex:1;min-width:210px;">
             <h3 id="fmName" style="font-size:24px;font-weight:700;line-height:1.2;"></h3>
             <div id="fmRole" style="margin-top:5px;font-size:14px;font-weight:600;color:var(--emerald-bright);"></div>
@@ -1347,6 +1426,14 @@
     </div>
   </div>
 
+  
+  <!-- Floating Horizontal Comparison Switcher (A / B / C / Matrix) -->
+  <nav class="ver-pill-bar" aria-label="版本横向对比">
+    <a class="ver-pill active" href="./v8a-focus.html">A 聚焦标品</a>
+    <a class="ver-pill" href="./v8b-full.html">B 含FDE/培训</a>
+    <a class="ver-pill" href="./v8c-showcase.html">C 沉浸作品</a>
+    <a class="ver-pill hub" href="./v8-compare.html">对比总览 ↗</a>
+  </nav>
   <div class="toast" id="toast"></div>
 
   <script>
@@ -1402,12 +1489,12 @@
         st3k: "03 · 200 条放量", st3t: "多账号多语种扩量", st3d: "数据复盘，复制跑爆方向",
         st4k: "04 · 500+ 稳态", st4t: "持续周期交付迭代", st4d: "同步交付看板追踪进度",
         contactKicker: "DIRECT CONTACT · 商务直连", biaogeName: "刘志标 · 标哥", btnGetReport: "免费获取调研 ↗", btnCopyWx: "复制微信",
-        teamKicker: "03 / CORE TEAM · 核心主创与出版专著", teamH1: "五位全职主创，点击头像直达个人主页。", teamHub: "查看全员名片总览",
-        f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "8 年跨境卖家实战，统筹选品诊断与规模交付。",
-        f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "前滴滴、字节产品经理，RPA 与 AI 自动化专家。",
-        f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "央视网/广东卫视纪录片主创，领衔海外 AI 短剧。",
-        f4r: "TikTok 运营负责人", f4p: "千万级 GMV 操盘手，主导 UGC 测爆与矩阵放量。",
-        f5n: "伊登", f5r: "CTO · AI Agent 架构师", f5p: "清华社 AI 专著作者，负责智能体生产中台研发。",
+        teamKicker: "03 / CORE TEAM · 核心主创与出版专著", teamH1: "五位合伙人，一线带队交付。", teamH2: "了解各自负责板块。", teamHub: "查看全员名片总览",
+        f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "负责流域出海选品诊断与大客户规模交付。",
+        f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "负责流域商业化流水线与跨国本土化架构。",
+        f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "领衔流域海外 AI 剧情带货短剧与品牌宣传片。",
+        f4r: "TikTok 运营负责人", f4p: "负责流域达人 UGC 测爆与多账号矩阵放量。",
+        f5n: "伊登", f5r: "CTO · AI Agent 架构师", f5p: "负责流域智能体内容生产中台与客户交付看板。",
         booksKicker: "PUBLISHED BOOKS · 团队参与编著五本 AI 专著", buyLink: "购书链接 ↗",
         bp1: "清华大学出版社", bp2: "中国水利水电出版社", bp3: "机械工业出版社",
         bt1: "《扣子开发 AI Agent 智能体应用》", bt2: "《OpenClaw 权威指南》", bt3: "《OPC 多智能体团队搭建与应用指南》",
@@ -1419,7 +1506,7 @@
         leadDesc: "只需填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发到您邮箱。",
         leadL1: "1. 产品链接或品类名称", leadL2: "2. 接收报告的邮箱（Email · 自动发送）",
         leadSubmit: "提交并发送到我的邮箱 →", leadSample: "先看看报告长什么样？免费试读示例报告 ↗",
-        opt3Title: "3. 迫不及待想直接沟通？点击主动联系标哥 1v1", opt3Sub: "着急出片 / 预约看同品类实测样片，直接加企业微信最快",
+        swEmail: "1. 留邮箱 · 自动发调研报告", swDirect: "2. 急单直连 · 立即联系标哥 1v1 ↗", directTopK: "FAST TRACK · 迫不及待直接沟通", opt3Title: "3. 迫不及待想直接沟通？点击主动联系标哥 1v1", opt3Sub: "着急出片 / 预约看同品类实测样片，直接加企业微信最快",
         doneTag: "REQUEST RECEIVED · 已登记邮箱发送队列", doneTitle: "报告将自动发至您的邮箱，急单可扫码直联标哥", copyBrief: "复制需求发微信",
         consoleTag: "FLOWFIELD CONSOLE · 客户交付看板 & 内部后台入口", consoleTitle: "流域科技交付结果看板与工作台",
         consoleDesc: "已合作客户与团队成员由此跳板直达交付看板，实时查看打样进度、编导终审状态与成片下载链接。",
@@ -1464,7 +1551,7 @@
         st3k: "03 · 200 SCALE", st3t: "Multi-Market Rollout", st3d: "Data review & winning angle replication",
         st4k: "04 · 500+ STEADY", st4t: "Continuous Delivery", st4d: "Tracked cleanly via client delivery dashboard",
         contactKicker: "DIRECT CONTACT", biaogeName: "Billy Liu (Biao Ge)", btnGetReport: "Get Free Brief ↗", btnCopyWx: "Copy Number",
-        teamKicker: "03 / CORE TEAM & PUBLISHED BOOKS", teamH1: "Five full-time founders. Tap any portrait for full profile.", teamHub: "All Founder Cards",
+        teamKicker: "03 / CORE TEAM & PUBLISHED BOOKS", teamH1: "Five founding partners on every delivery.", teamH2: "Explore each lead's focus.", teamHub: "All Founder Cards",
         f1n: "Billy Liu", f1r: "Co-Founder · Business & Growth", f1p: "8-year Amazon & TikTok seller overseeing product fit & delivery.",
         f2n: "Mingjian", f2r: "CEO · Product & Automation", f2p: "Ex-DiDi & ByteDance PM, RPA & AI automation specialist.",
         f3n: "Yebi", f3r: "CCO · AI Screenwriter & Director", f3p: "CCTV & Guangdong TV documentary crew; leads AI micro-dramas.",
@@ -1481,7 +1568,7 @@
         leadDesc: "Share your product and email address—we'll send tailored hooks and niche references straight to your inbox.",
         leadL1: "1. Product Link or Category", leadL2: "2. Your Email (for automatic report delivery)",
         leadSubmit: "Send Brief to My Email →", leadSample: "Want a preview first? Read sample report ↗",
-        opt3Title: "3. Need an immediate 1-on-1 chat? Contact Billy directly", opt3Sub: "Urgent launch or private sample review — connect via WeCom / WhatsApp",
+        swEmail: "1. Email · Auto Brief", swDirect: "2. Urgent · Chat 1-on-1 with Billy ↗", directTopK: "FAST TRACK · DIRECT 1-ON-1", opt3Title: "3. Need an immediate 1-on-1 chat? Contact Billy directly", opt3Sub: "Urgent launch or private sample review — connect via WeCom / WhatsApp",
         doneTag: "REQUEST RECEIVED · QUEUED FOR EMAIL DELIVERY", doneTitle: "Your brief is queued — scan below if you want an urgent 1-on-1", copyBrief: "Copy Brief Summary",
         consoleTag: "FLOWFIELD CONSOLE · CLIENT DASHBOARD & WORKSPACE", consoleTitle: "Client Delivery Dashboard & Production Console",
         consoleDesc: "Active clients and team members jump directly into the delivery board to review pilots, QA status, and batch downloads.",
@@ -1688,7 +1775,7 @@
 
     const FOUNDERS = {
       leo: {
-        photo: "./assets/team-leo.jpg",
+        photo: "./assets/team-slice-leo.jpg",
         nameZh: "Leo", nameEn: "Leo",
         roleZh: "TikTok 运营负责人 · 达人 UGC 专场总负责", roleEn: "Head of TikTok Operations · Creator UGC Lead",
         sumZh: "5 年 TikTok 一线实战，千万级 GMV 操盘手，专攻自然流 UGC 测爆与多账号矩阵放量。",
@@ -1707,7 +1794,7 @@
         btnZh: "打开 Leo 完整电子名片 ↗", btnEn: "Open Leo's Full Card ↗"
       },
       biaoge: {
-        photo: "./assets/team-biaoge.jpg",
+        photo: "./assets/team-slice-biaoge.jpg",
         nameZh: "标哥 · 刘志标", nameEn: "Billy Liu (Biao Ge)",
         roleZh: "联合创始人 · 商务与增长负责人", roleEn: "Co-Founder · Head of Business & Growth",
         sumZh: "8 年跨境卖家一线实战，服务上市品牌与出海大卖，统筹选品诊断、样片对接与规模交付。",
@@ -1726,7 +1813,7 @@
         btnZh: "打开标哥完整电子名片 ↗", btnEn: "Open Billy's Full Card ↗"
       },
       mingjian: {
-        photo: "./assets/team-mingjian.jpg",
+        photo: "./assets/team-slice-mingjian.jpg",
         nameZh: "明鉴 · Mario", nameEn: "Mingjian (Mario)",
         roleZh: "CEO · 产品与自动化专家", roleEn: "CEO · Product & Automation",
         sumZh: "香港大学硕士，前滴滴、字节跳动产品经理，主导流域商业化架构与大规模内容自动化体系。",
@@ -1745,7 +1832,7 @@
         btnZh: "打开明鉴完整电子名片 ↗", btnEn: "Open Mingjian's Full Card ↗"
       },
       yebi: {
-        photo: "./assets/team-yebi.jpg",
+        photo: "./assets/team-slice-yebi.jpg",
         nameZh: "也比 · Yebi", nameEn: "Yebi",
         roleZh: "CCO · AIGC 编剧、导演 · 海外剧情带货总导", roleEn: "CCO · AI Screenwriter & Director",
         sumZh: "参与央视网《我和我的邻居》、广东卫视《湾区故事》纪录片制作，领衔海外 AI 剧情带货短剧与品牌宣传片。",
@@ -1764,7 +1851,7 @@
         btnZh: "访问也比导演完整作品集 ↗", btnEn: "Visit Yebi's Director Site ↗"
       },
       yeadon: {
-        photo: "./assets/team-yeadon.jpg",
+        photo: "./assets/team-slice-yeadon.jpg",
         nameZh: "伊登 · Yeadon", nameEn: "Yeadon",
         roleZh: "CTO · AI Agent 架构师", roleEn: "CTO · AI Agent Architect",
         sumZh: "清华大学出版社 AI 专著作者，负责流域多智能体内容生产中台、自动调研系统与客户交付看板研发。",
@@ -1805,12 +1892,18 @@
     window.closeFounderModal = () => { founderModal.classList.remove("open"); document.body.style.overflow = ""; };
     founderModal.addEventListener("click", e => { if (e.target === founderModal) closeFounderModal(); });
 
+    window.setLeadMode = (mode) => {
+      const isDirect = mode === "direct";
+      document.getElementById("leadEmailPane").style.display = isDirect ? "none" : "block";
+      document.getElementById("leadDirectPane").style.display = isDirect ? "flex" : "none";
+      document.getElementById("swEmailBtn").classList.toggle("active", !isDirect);
+      document.getElementById("swDirectBtn").classList.toggle("active", isDirect);
+    };
     window.openLeadModal = (source, expandOpt3) => {
       lastLeadSource = source || "website";
       document.getElementById("leadFormView").style.display = "block";
       document.getElementById("leadDoneView").style.display = "none";
-      const opt3 = document.getElementById("opt3Body");
-      if (opt3) opt3.classList.toggle("open", !!expandOpt3);
+      setLeadMode(expandOpt3 ? "direct" : "email");
       const ref = getCpsRef();
       const banner = document.getElementById("leadRefBanner");
       if (ref) {

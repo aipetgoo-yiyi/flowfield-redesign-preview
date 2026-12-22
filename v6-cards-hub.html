@@ -9,11 +9,8 @@
   <style>
     :root {
       --obsidian: #070B0A; --forest: #0C1613; --forest-card: #12201C; --forest-line: rgba(255, 255, 255, 0.12);
-      --stone: #EFECE5; --stone-card: #F8F6F1; --stone-line: rgba(14, 23, 20, 0.14);
-      --ink: #0E1714; --ink-2: #2D3D38;
       --white: #FFFFFF; --white-2: rgba(255, 255, 255, 0.78);
-      --emerald: #0EA57A; --emerald-bright: #1CD1A1; --emerald-deep: #0B7A5A;
-      --gold: #E5B869; --gold-ink: #8E6116;
+      --emerald-bright: #1CD1A1; --gold: #E5B869;
       --font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -38,7 +35,7 @@
     .grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; padding: 40px 0 72px; }
     .card { background: var(--forest-card); border: 1px solid var(--forest-line); display: flex; flex-direction: column; overflow: hidden; transition: transform 0.22s ease, border-color 0.22s ease; }
     .card:hover { transform: translateY(-5px); border-color: var(--emerald-bright); }
-    .photo { aspect-ratio: 4 / 5; overflow: hidden; background: var(--obsidian); }
+    .photo { aspect-ratio: 345 / 455; overflow: hidden; background: var(--obsidian); }
     .photo img { width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform 0.45s ease; }
     .card:hover .photo img { transform: scale(1.04); }
     .card-b { padding: 16px 15px 18px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
@@ -61,51 +58,51 @@
   <main class="wrap">
     <section class="head">
       <div>
-        <div class="kicker">FLOWFIELD · CORE FOUNDING TEAM</div>
-        <h1>五位全职主创电子名片</h1>
-        <p class="sub">头像、职务与个人主页严格一一对应，点击直达完整履历与联系方式。</p>
+        <div class="kicker">FLOWFIELD · CORE PARTNERS</div>
+        <h1>流域科技核心主创团队</h1>
+        <p class="sub">五位合伙人一线带队交付，点击卡片直达各自在流域的业务专长与名片。</p>
       </div>
       <a class="btn btn-primary" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">免费试读出海调研报告 ↗</a>
     </section>
     <section class="grid">
       <a class="card" href="./v6-card-leo.html">
-        <div class="photo"><img src="./assets/team-leo.jpg" alt="Leo" /></div>
+        <div class="photo"><img src="./assets/team-slice-leo.jpg" alt="Leo" /></div>
         <div class="card-b">
           <div class="nm"><span>Leo</span><span>↗</span></div>
           <div class="rl">TikTok 运营负责人</div>
-          <p class="pd">千万级 GMV 操盘手，主导达人 UGC 测爆与矩阵放量。</p>
+          <p class="pd">负责流域达人 UGC 测爆与多账号矩阵放量。</p>
         </div>
       </a>
       <a class="card" href="./v6-card-biaoge.html">
-        <div class="photo"><img src="./assets/team-biaoge.jpg" alt="标哥 · 刘志标" /></div>
+        <div class="photo"><img src="./assets/team-slice-biaoge.jpg" alt="标哥 · 刘志标" /></div>
         <div class="card-b">
           <div class="nm"><span>标哥 · 刘志标</span><span>↗</span></div>
           <div class="rl">联合创始人 · 商务与增长</div>
-          <p class="pd">8 年跨境卖家实战，统筹选品诊断与规模交付。</p>
+          <p class="pd">负责流域出海选品诊断与规模交付落地。</p>
         </div>
       </a>
       <a class="card" href="./v6-card-mingjian.html">
-        <div class="photo"><img src="./assets/team-mingjian.jpg" alt="明鉴 · Mario" /></div>
+        <div class="photo"><img src="./assets/team-slice-mingjian.jpg" alt="明鉴 · Mario" /></div>
         <div class="card-b">
           <div class="nm"><span>明鉴 · Mario</span><span>↗</span></div>
           <div class="rl">CEO · 产品与自动化</div>
-          <p class="pd">前滴滴、字节产品经理，RPA 与 AI 自动化专家。</p>
+          <p class="pd">负责流域商业化流水线与跨国本土化体系。</p>
         </div>
       </a>
       <a class="card" href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">
-        <div class="photo"><img src="./assets/team-yebi.jpg" alt="也比 · Yebi" /></div>
+        <div class="photo"><img src="./assets/team-slice-yebi.jpg" alt="也比 · Yebi" /></div>
         <div class="card-b">
           <div class="nm"><span>也比 · Yebi</span><span>↗</span></div>
           <div class="rl">CCO · AIGC 编剧、导演</div>
-          <p class="pd">央视网/广东卫视纪录片主创，领衔海外 AI 短剧。</p>
+          <p class="pd">领衔流域海外 AI 剧情带货短剧与品牌宣传片。</p>
         </div>
       </a>
       <a class="card" href="./v6-card-yeadon.html">
-        <div class="photo"><img src="./assets/team-yeadon.jpg" alt="伊登 · Yeadon" /></div>
+        <div class="photo"><img src="./assets/team-slice-yeadon.jpg" alt="伊登 · Yeadon" /></div>
         <div class="card-b">
           <div class="nm"><span>伊登 · Yeadon</span><span>↗</span></div>
           <div class="rl">CTO · AI Agent 架构师</div>
-          <p class="pd">清华社 AI 专著作者，负责智能体生产中台研发。</p>
+          <p class="pd">负责流域智能体内容生产中台与客户交付看板。</p>
         </div>
       </a>
     </section>

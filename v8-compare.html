@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Flowfield+ 流域科技 — 官网三版本横向对比与设计逻辑总览</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23070B0A'/%3E%3Cpath d='M7 21c4-6 7-10 11-10 3 0 5 3 7 6' stroke='%231CD1A1' stroke-width='2.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='11' r='2.5' fill='%23E5B869'/%3E%3C/svg%3E" />
+  <link href="https://miaoda.feishu.cn/fonts/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --obsidian: #070B0A; --forest: #0C1613; --forest-card: #12201C; --forest-line: rgba(255,255,255,0.12);
+      --stone: #EFECE5; --stone-card: #F8F6F1; --stone-line: rgba(14,23,20,0.14);
+      --ink: #0E1714; --ink-2: #2D3D38;
+      --white: #FFFFFF; --white-2: rgba(255,255,255,0.8); --white-muted: rgba(255,255,255,0.56);
+      --emerald-bright: #1CD1A1; --emerald-deep: #0B7A5A; --gold: #E5B869;
+      --font: "Inter", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font); background: var(--obsidian); color: var(--white); -webkit-font-smoothing: antialiased; line-height: 1.6; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1220px, 92vw); margin: 0 auto; }
+    .top { padding: 48px 0 36px; border-bottom: 1px solid var(--forest-line); }
+    .kicker { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 10px; }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.18; }
+    .lead { margin-top: 10px; font-size: 15.5px; color: var(--white-2); max-width: 820px; }
+
+    .sec { padding: 42px 0; border-bottom: 1px solid var(--forest-line); }
+    .sec-h { font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+    .locked-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .locked-item { padding: 18px 20px; background: var(--forest-card); border: 1px solid var(--forest-line); border-left: 2px solid var(--emerald-bright); }
+    .locked-t { font-size: 15px; font-weight: 700; color: var(--white); }
+    .locked-d { margin-top: 5px; font-size: 13px; color: var(--white-2); }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .v-card {
+      background: var(--forest-card); border: 1px solid var(--forest-line); border-top: 3px solid var(--emerald-bright);
+      padding: 26px 22px; display: flex; flex-direction: column; gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+    .v-card:nth-child(2) { border-top-color: var(--gold); }
+    .v-card:hover { transform: translateY(-4px); border-color: var(--emerald-bright); }
+    .v-tag { font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; color: var(--gold); }
+    .v-h { font-size: 22px; font-weight: 700; }
+    .v-ul { list-style: none; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .v-ul li { font-size: 13.5px; color: var(--white-2); padding-left: 14px; position: relative; }
+    .v-ul li::before { content: ""; position: absolute; left: 0; top: 9px; width: 5px; height: 5px; background: var(--emerald-bright); }
+    .btn { height: 44px; padding: 0 18px; background: var(--emerald-bright); color: var(--obsidian); font-size: 14px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+    .btn:hover { background: #36E3B6; }
+    .btn-gold { background: var(--gold); }
+    .btn-gold:hover { background: #f2cb81; }
+    .btn-out { background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.28); }
+    .btn-out:hover { border-color: var(--emerald-bright); color: var(--emerald-bright); }
+
+    .tbl-wrap { overflow-x: auto; margin-top: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 14px 16px; border: 1px solid var(--forest-line); text-align: left; vertical-align: top; }
+    th { background: var(--forest); color: var(--gold); font-weight: 700; }
+    td { color: var(--white-2); background: rgba(18,32,28,0.55); }
+    td strong { color: var(--white); }
+
+    .foot-links { padding: 34px 0 60px; display: flex; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 920px) { .locked-grid, .cards-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="kicker">FLOWFIELD V8 · HORIZONTAL DECISION LAB</div>
+      <h1>流域科技官网 · 三版本横向对比与设计逻辑</h1>
+      <p class="lead">
+        把团队<strong>已经拍板确定的共识</strong>锁定为统一底座，把<strong>尚未定案的战略分支</strong>（开头视觉节奏、是否保留 FDE 深度定制与企业赋能培训）拆成 A / B / C 三个独立可点击版本，方便全员直接横向对比与投流实测。
+      </p>
+    </header>
+
+    <section class="sec">
+      <h2 class="sec-h">一、三个版本全部锁定一致的 6 项共识底座（不再反复扯皮）</h2>
+      <div class="locked-grid">
+        <div class="locked-item">
+          <div class="locked-t">1. 同图切割 5 位主创，眼线 100% 齐平</div>
+          <div class="locked-d">全部从 1080P 五人合影统一精准切片，彻底解决旧图上下高低不一的问题；标题改得克制婉转（五位合伙人，一线带队交付）。</div>
+        </div>
+        <div class="locked-item">
+          <div class="locked-t">2. 箭头直达个人名片 · 只讲流域相关</div>
+          <div class="locked-d">点击卡片右上角 ↗ 直接跳进个人统一电子名片（也比直达导演作品集），名片内容全部精简为「只讲在流域负责的业务与实绩」。</div>
+        </div>
+        <div class="locked-item">
+          <div class="locked-t">3. 五本 AI 专著 100% 高清统一排版</div>
+          <div class="locked-d">清掉淘宝促销图与水印、修复模糊小图，统一为同一视角、同一大小、纯白棚拍立体书封，全部按钮统一为「购书链接 ↗」。</div>
+        </div>
+        <div class="locked-item">
+          <div class="locked-t">4. 留资弹窗把「直连标哥 1v1」提到最顶部</div>
+          <div class="locked-d">顶部并列双模式切换：方式 1 留邮箱自动发报告 / 方式 2 急单立即 1v1 联系标哥，绝不藏在底部漏看。</div>
+        </div>
+        <div class="locked-item">
+          <div class="locked-t">5. 双主创作品墙 + 3 国本土化实证</div>
+          <div class="locked-d">达人 UGC（Leo 领衔）× 海外 AI 短剧（也比领衔 3 条原片直播）× 墨西哥/美国/马来西亚可点击对比实证框。</div>
+        </div>
+        <div class="locked-item">
+          <div class="locked-t">6. 顶部大 Logo + 右上角「后台 ↗」+ 完整 EN</div>
+          <div class="locked-d">大屏投屏清晰醒目，右上角预留客户交付看板跳板，一键切英文自动换播 1080P 英文版宣传片。</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h">二、一键直达三个横向对比版本（页面右下角也可随时互切）</h2>
+      <div class="cards-3">
+        <article class="v-card">
+          <div class="v-tag">VARIANT A · 12/21 会议极简标品路线</div>
+          <h3 class="v-h">方案 A · 聚焦出海标品版</h3>
+          <ul class="v-ul">
+            <li><strong>开头</strong>：居中大字金句 + 1080P 宣传片 + 片下直嵌「留邮箱领调研」钩子条。</li>
+            <li><strong>中段业务</strong>：<strong>只推 1-2-3 标准化出海视觉交付</strong>（达人 UGC / 海外 AI 短剧 / 多语种本土化），彻底去掉 FDE 与培训。</li>
+            <li><strong>最适合测试</strong>：面向跨境大卖与品牌投流，追求「3 秒看懂、直接下单」的最短转化路径。</li>
+          </ul>
+          <a class="btn" href="./v8a-focus.html">打开方案 A 体验 ↗</a>
+        </article>
+
+        <article class="v-card">
+          <div class="v-tag">VARIANT B · 对齐宣传片全业务路线</div>
+          <h3 class="v-h">方案 B · 全生态企业赋能版</h3>
+          <ul class="v-ul">
+            <li><strong>开头</strong>：左右双栏「战绩数据先攻」——左侧直接亮出 4,388 万播放 & 58,936 条交付，右侧同步播 1080P 宣传片。</li>
+            <li><strong>中段业务</strong>：<strong>完整保留 5 大服务</strong>（1-2-3 视频交付 + <strong>04 FDE 项目深度合作</strong> + <strong>05 个人实操与企业 AI 赋能培训</strong>），与宣传片结尾三幕 100% 呼应。</li>
+            <li><strong>最适合测试</strong>：面向大客户/上市企业老板展示「不止拍片，更有中台与赋能实力」。</li>
+          </ul>
+          <a class="btn btn-gold" href="./v8b-full.html">打开方案 B 体验 ↗</a>
+        </article>
+
+        <article class="v-card">
+          <div class="v-tag">VARIANT C · 国际创意厂牌折中路线</div>
+          <h3 class="v-h">方案 C · 沉浸作品优先版</h3>
+          <ul class="v-ul">
+            <li><strong>开头</strong>：宽银幕 1080P 品牌片贴顶震撼开场，紧接 Leo UGC × 也比短剧案例墙，让客户先被作品打动。</li>
+            <li><strong>中段业务</strong>：<strong>主次分层折中</strong>——主线聚焦 1-2-3 标准交付，底部配一条低调高阶通道「上市品牌 FDE / 企业内训 · 定向邀约」。</li>
+            <li><strong>最适合测试</strong>：既保持标品主线干净利落，又不流失高客单企业定制与培训询盘。</li>
+          </ul>
+          <a class="btn btn-out" href="./v8c-showcase.html">打开方案 C 体验 ↗</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="sec">
+      <h2 class="sec-h">三、决策对照表（给团队开会拍板用）</h2>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>对比维度</th>
+              <th>方案 A（聚焦标品）</th>
+              <th>方案 B（全生态含 FDE/培训）</th>
+              <th>方案 C（沉浸作品 + 分层折中）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>首屏第一眼冲击</strong></td>
+              <td>居中品牌主张 + 电影大片</td>
+              <td><strong>真实战绩数字 + 品牌片并列</strong></td>
+              <td>宽银幕大片直接扑面而来</td>
+            </tr>
+            <tr>
+              <td><strong>与宣传片三幕一致性</strong></td>
+              <td>聚焦第 1 幕（出海视频）</td>
+              <td><strong>100% 覆盖全部三幕（含 FDE/培训）</strong></td>
+              <td>主推第 1 幕，底部承接第 2/3 幕</td>
+            </tr>
+            <tr>
+              <td><strong>页面阅读负担</strong></td>
+              <td><strong>最轻、转化路径最短</strong></td>
+              <td>信息最全、适合深度背调</td>
+              <td>轻重平衡、创意厂牌质感强</td>
+            </tr>
+            <tr>
+              <td><strong>建议投流/商务用法</strong></td>
+              <td>TikTok/跨境大卖获客落地页</td>
+              <td>大客户提案/企业背调主官网</td>
+              <td>品牌门面兼顾高低客单分流</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="foot-links">
+      <a class="btn" href="./v6-cards-hub.html">查看 5 位主创统一电子名片（仅流域相关）↗</a>
+      <a class="btn btn-out" href="./plg-research-sample.html" target="_blank" rel="noopener noreferrer">查看免费示例出海调研报告 ↗</a>
+    </footer>
+  </div>
+</body>
+</html>
