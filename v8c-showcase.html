@@ -28,7 +28,7 @@
        1. Bigger Brand Logo + Larger Nav + Top-Right Console Jump & Dashboard Preview
        2. Centered Hero Masthead + True 1080p ZH/EN Film + Inline Email-First Hook Bar
        3. UGC Tab (Leo) + Drama Tab (Yebi, 3 Playable Micro-Dramas) + Clickable 3-Country Grid
-       4. Email-First Lead Capture + Option 3 "Direct Contact Biao Ge"
+       4. Email-First Lead Capture + Option 3 "Direct Contact Bryant Liu"
        5. Interactive 5-Founder HTML Portrait Cards + Instant Bio Modal (1-to-1 Match)
        6. Unified Uncropped 5-Book Pedestals ("购书链接") + Tighter 1-2-3 Services + 100% EN
        ========================================================================== */
@@ -798,6 +798,24 @@
     .team-obsidian-band .bk-t { color: var(--white); }
     .team-obsidian-band .bk-buy { color: var(--emerald-bright); }
 
+  
+    /* 2-Column Side-by-Side Lead Modal (Mingjian's Zero-Extra-Click Spec!) */
+    .modal-box.lead-box { width: min(840px, 100%); }
+    .lead-split-2col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 24px; align-items: stretch; }
+    .lead-col-left { display: flex; flex-direction: column; }
+    .lead-col-right {
+      padding: 20px; background: rgba(7, 11, 10, 0.72);
+      border: 1px solid rgba(229, 184, 105, 0.36); border-radius: 12px;
+      display: flex; flex-direction: column; justify-content: center;
+    }
+    .lead-col-k {
+      display: inline-flex; width: fit-content; padding: 4px 10px; border-radius: 999px;
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.05em;
+      background: rgba(28, 209, 161, 0.14); color: var(--emerald-bright);
+    }
+    .lead-col-k.gold { background: rgba(229, 184, 105, 0.16); color: var(--gold); margin: 0 auto; }
+    @media (max-width: 780px) { .lead-split-2col { grid-template-columns: 1fr; } }
+
   </style>
 </head>
 <body>
@@ -827,7 +845,7 @@
     <div class="header-right">
       <button class="lang-btn" id="langBtn" type="button">EN</button>
       <button class="header-cta" type="button" onclick="openLeadModal('header')" data-i18n="navCta">免费获取调研 ↗</button>
-      <button class="console-btn" type="button" onclick="openConsoleModal()" data-i18n="navConsole">后台 ↗</button>
+      <a class="console-btn" href="https://aigrowthplatform.stream" target="_blank" rel="noopener noreferrer" data-i18n="navConsole">登录后台 ↗</a>
       <button class="burger" id="burgerBtn" type="button" aria-label="展开全屏菜单">
         <span></span><span></span>
       </button>
@@ -844,7 +862,7 @@
         <a href="#team" class="nav-close" data-i18n="navTeam">核心团队</a>
         <a href="./v6-cards-hub.html" class="nav-close" data-i18n="navCards">主创名片 ↗</a>
         <button type="button" class="nav-close" style="color:var(--emerald-bright);" onclick="openLeadModal('menu')" data-i18n="navLead">免费获取出海调研 ↗</button>
-        <button type="button" class="nav-close" style="color:var(--gold);" onclick="openConsoleModal()" data-i18n="navConsole">客户看板 / 后台 ↗</button>
+        <a class="nav-close" style="color:var(--gold);" href="https://aigrowthplatform.stream" target="_blank" rel="noopener noreferrer" data-i18n="navConsole">客户后台登录 ↗</a>
       </div>
     </div>
     <div class="wrap-inner" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-top:18px;border-top:1px solid var(--forest-line);font-size:13px;color:var(--white-muted);">
@@ -868,7 +886,7 @@
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
             <button type="button" class="btn-primary" onclick="openLeadModal('hero-c-email', false)" data-i18n="heroPrimaryCta">免费获取专属调研 →</button>
-            <button type="button" class="btn-outline-dark" onclick="openLeadModal('hero-c-direct', true)">直接 1v1 联系标哥</button>
+            <button type="button" class="btn-outline-dark" onclick="openLeadModal('hero-c-direct', true)">定制化 1v1 联系 Bryant</button>
           </div>
         </div>
       <div class="hero-stage">
@@ -886,7 +904,7 @@
           <span class="hook-bar-k" data-i18n="hookBarK">FREE BRIEF · 留邮箱免费领同品类出海调研</span>
           <div class="hook-bar-links">
             <a href="./plg-research-sample.html?from=c" target="_blank" rel="noopener noreferrer" data-i18n="hookSample">先看示例报告 ↗</a>
-            <button type="button" class="urgent-lnk" onclick="openLeadModal('hero-urgent', true)" data-i18n="hookUrgent">迫不及待？直接联系标哥 1v1 →</button>
+            <button type="button" class="urgent-lnk" onclick="openLeadModal('hero-urgent', true)" data-i18n="hookUrgent">定制化需求？直接 1v1 联系 Bryant →</button>
           </div>
         </div>
         <form class="hook-form-row" id="inlineLeadForm">
@@ -1156,7 +1174,7 @@
           <div style="font-size:11.5px;font-weight:700;letter-spacing:0.1em;color:var(--gold);">ENTERPRISE CUSTOM · 上市品牌与集团专项通道（定向邀约）</div>
           <div style="margin-top:4px;font-size:15px;color:var(--white);font-weight:600;">除 1-2-3 标准化视频交付外，针对年千万美金级品牌另提供「FDE 智能体中台定制」与「企业团队 AI 赋能内训」。</div>
         </div>
-        <button type="button" class="btn-outline-dark" style="height:40px;padding:0 18px;border-color:rgba(229,184,105,0.55);color:var(--gold);" onclick="openLeadModal('tier-enterprise', true)">联系标哥专项评估 ↗</button>
+        <button type="button" class="btn-outline-dark" style="height:40px;padding:0 18px;border-color:rgba(229,184,105,0.55);color:var(--gold);" onclick="openLeadModal('tier-enterprise', true)">联系 Bryant 专项评估 ↗</button>
       </div>
 
       <div class="process-contact-split" id="process">
@@ -1185,11 +1203,11 @@
 
         <aside class="contact-card">
           <div class="qr-box">
-            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标（标哥）企业微信二维码" loading="lazy" />
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标（Bryant Liu）企业微信二维码" loading="lazy" />
           </div>
           <div style="flex:1;min-width:210px;">
             <div style="font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.08em;" data-i18n="contactKicker">DIRECT CONTACT · 商务直连</div>
-            <h3 style="margin-top:4px;font-size:22px;font-weight:600;color:var(--white);" data-i18n="biaogeName">刘志标 · 标哥</h3>
+            <h3 style="margin-top:4px;font-size:22px;font-weight:600;color:var(--white);" data-i18n="biaogeName">刘志标 · Bryant Liu</h3>
             <div style="margin-top:4px;font-size:15px;font-weight:600;color:var(--emerald-bright);" class="num">17666555167</div>
             <div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" style="height:38px;padding:0 16px;font-size:13px;" onclick="openLeadModal('contact-card')" data-i18n="btnGetReport">免费获取调研 ↗</button>
@@ -1225,9 +1243,9 @@
         </a>
 
         <a class="founder-card" href="./v6-card-biaoge.html">
-          <div class="founder-photo-wrap"><img src="./assets/team-slice-biaoge.jpg" alt="标哥 · 刘志标" loading="lazy" /></div>
+          <div class="founder-photo-wrap"><img src="./assets/team-slice-biaoge.jpg" alt="刘志标 · Bryant Liu" loading="lazy" /></div>
           <div class="founder-body">
-            <div class="f-name"><span data-i18n="f1n">标哥 · 刘志标</span><span class="f-arr">↗</span></div>
+            <div class="f-name"><span data-i18n="f1n">刘志标 · Bryant Liu</span><span class="f-arr">↗</span></div>
             <div class="f-role" data-i18n="f1r">联合创始人 · 商务与增长</div>
             <p class="f-ped" data-i18n="f1p">负责流域出海选品诊断与大客户规模交付。</p>
           </div>
@@ -1328,7 +1346,7 @@
       <div data-i18n="copyright">© Flowfield 流域科技 2026 · 深圳市流域云图科技有限公司 · 严格保护客户商业机密</div>
       <div class="footer-bottom-links">
         <a href="./plg-research-sample.html?from=c" target="_blank" rel="noopener noreferrer" data-i18n="sampleLink">示例调研报告 ↗</a>
-        <a href="./v6-card-biaoge.html" data-i18n="biaogeCard">标哥名片</a>
+        <a href="./v6-card-biaoge.html" data-i18n="biaogeCard">Bryant 名片</a>
         <a href="https://yebi.flowfieldglobal.com" target="_blank" rel="noopener noreferrer">也比作品集 ↗</a>
       </div>
     </div>
@@ -1351,7 +1369,7 @@
             </div>
             <div style="display:flex;gap:10px;flex-wrap:wrap;">
               <button type="button" class="btn-primary" style="height:40px;padding:0 16px;" onclick="closeVideoModal();openLeadModal('video-lightbox')" data-i18n="btnGetReport">免费获取调研 ↗</button>
-              <a href="#services" onclick="closeVideoModal()" class="btn-outline-dark" style="height:40px;padding:0 14px;" data-i18n="contactBiaoge">联系标哥</a>
+              <a href="#services" onclick="closeVideoModal()" class="btn-outline-dark" style="height:40px;padding:0 14px;" data-i18n="contactBiaoge">联系 Bryant</a>
             </div>
           </div>
         </div>
@@ -1368,58 +1386,58 @@
       </div>
       <div class="modal-body">
         <div id="leadFormView">
-          <!-- TOP DUAL-MODE SWITCHER: Option 3 Elevated Right to Top! -->
-          <div class="lead-top-switch" role="tablist">
-            <button type="button" class="lead-sw-btn active" id="swEmailBtn" onclick="setLeadMode('email')" data-i18n="swEmail">1. 留邮箱 · 自动发调研报告</button>
-            <button type="button" class="lead-sw-btn urgent" id="swDirectBtn" onclick="setLeadMode('direct')" data-i18n="swDirect">2. 定制化需求 · 立即联系标哥 1v1 ↗</button>
-          </div>
+          <div class="lead-split-2col">
+            <!-- LEFT COLUMN: 1. Email Auto-Report -->
+            <div class="lead-col-left">
+              <div class="lead-col-k" data-i18n="col1K">1. 留邮箱 · 自动发调研报告</div>
+              <h3 style="margin-top:8px;font-size:19px;font-weight:700;line-height:1.3;" data-i18n="leadTitle">留邮箱，自动发送您的专属产品出海调研报告</h3>
+              <p style="margin-top:6px;font-size:13px;color:var(--white-2);line-height:1.58;" data-i18n="leadDesc">
+                填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发送到您邮箱。
+              </p>
+              <div id="leadRefBanner" class="lead-ref-pill" style="display:none;"></div>
 
-          <div id="leadDirectPane" class="lead-direct-top" style="display:none;">
-            <div class="qr-box" style="width:136px;height:136px;padding:6px;">
-              <img src="./assets/qr-biaoge-wecom.jpg" alt="标哥企业微信二维码" />
+              <form id="leadForm">
+                <div class="lead-field">
+                  <label class="lead-label" for="leadProduct" data-i18n="leadL1">1. 产品链接或品类名称</label>
+                  <input class="lead-input" id="leadProduct" required placeholder="例如：TikTok Shop / Amazon 链接，或「欧美连衣裙 / 宠物用品」" />
+                </div>
+                <div class="lead-field">
+                  <label class="lead-label" for="leadEmail" data-i18n="leadL2">2. 接收报告的邮箱（Email · 自动发送）</label>
+                  <input class="lead-input" id="leadEmail" type="email" required placeholder="name@company.com" />
+                </div>
+                <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
+                  <button type="submit" class="btn-primary" style="width:100%;" data-i18n="leadSubmit">提交并发送到我的邮箱 →</button>
+                  <a href="./plg-research-sample.html?from=c" target="_blank" rel="noopener noreferrer" style="text-align:center;font-size:13px;color:var(--emerald-bright);font-weight:600;" data-i18n="leadSample">先看看报告长什么样？免费试读示例报告 ↗</a>
+                </div>
+              </form>
             </div>
-            <div style="flex:1;min-width:200px;">
-              <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0.08em;" data-i18n="directTopK">FAST TRACK · 迫不及待直接沟通</div>
-              <div style="margin-top:4px;font-size:19px;font-weight:700;" data-i18n="biaogeName">刘志标 · 标哥</div>
-              <div style="margin-top:4px;font-size:14.5px;color:var(--emerald-bright);font-weight:600;" class="num">WeCom / 电话：17666555167</div>
-              <p style="margin-top:6px;font-size:12.5px;color:var(--white-2);line-height:1.55;" data-i18n="opt3Sub">定制化出片 / 预约看同品类实测样片，直接加企业微信最快</p>
-              <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
-                <button type="button" class="btn-primary" style="height:36px;padding:0 14px;font-size:12.5px;" onclick="copyNum()" data-i18n="btnCopyWx">复制微信号</button>
-                <a class="btn-outline-dark" style="height:36px;padding:0 12px;font-size:12.5px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+
+            <!-- RIGHT COLUMN: 2. Custom Needs — Direct 1v1 Contact Always Visible (Zero Extra Click!) -->
+            <div class="lead-col-right">
+              <div class="lead-col-k gold" data-i18n="col2K">2. 定制化需求 · 直接 1v1 沟通</div>
+              <div class="qr-box" style="width:160px;height:160px;padding:7px;margin:16px auto 12px;">
+                <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标 Bryant Liu 企业微信二维码" />
+              </div>
+              <div style="text-align:center;">
+                <div style="font-size:18px;font-weight:700;color:var(--white);" data-i18n="biaogeName">刘志标 · Bryant Liu</div>
+                <div style="margin-top:2px;font-size:12px;color:var(--gold);font-weight:600;" data-i18n="f1r">联合创始人 · 商务与增长</div>
+                <div style="margin-top:8px;font-size:14.5px;color:var(--emerald-bright);font-weight:700;" class="num">WeCom / 电话：17666555167</div>
+                <p style="margin-top:6px;font-size:12.5px;color:var(--white-2);line-height:1.55;" data-i18n="opt3Sub">定制化出片 / 预约看同品类实测样片，直接加企业微信最快</p>
+                <div style="margin-top:14px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
+                  <button type="button" class="btn-primary" style="height:36px;padding:0 16px;font-size:12.5px;" onclick="copyNum()" data-i18n="btnCopyWx">复制微信号</button>
+                  <a class="btn-outline-dark" style="height:36px;padding:0 14px;font-size:12.5px;" href="https://wa.me/8617666555167" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                </div>
               </div>
             </div>
-          </div>
-
-          <div id="leadEmailPane">
-            <h3 style="margin-top:16px;font-size:20px;font-weight:600;line-height:1.3;" data-i18n="leadTitle">留邮箱，自动发送您的专属产品出海调研报告</h3>
-            <p style="margin-top:6px;font-size:13.5px;color:var(--white-2);line-height:1.58;" data-i18n="leadDesc">
-              填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发送到您邮箱。
-            </p>
-            <div id="leadRefBanner" class="lead-ref-pill" style="display:none;"></div>
-
-            <form id="leadForm">
-              <div class="lead-field">
-                <label class="lead-label" for="leadProduct" data-i18n="leadL1">1. 产品链接或品类名称</label>
-                <input class="lead-input" id="leadProduct" required placeholder="例如：TikTok Shop / Amazon 链接，或「欧美连衣裙 / 宠物用品」" />
-              </div>
-              <div class="lead-field">
-                <label class="lead-label" for="leadEmail" data-i18n="leadL2">2. 接收报告的邮箱（Email · 自动发送）</label>
-                <input class="lead-input" id="leadEmail" type="email" required placeholder="name@company.com" />
-              </div>
-              <div style="margin-top:18px;display:flex;flex-direction:column;gap:10px;">
-                <button type="submit" class="btn-primary" style="width:100%;" data-i18n="leadSubmit">提交并发送到我的邮箱 →</button>
-                <a href="./plg-research-sample.html?from=c" target="_blank" rel="noopener noreferrer" style="text-align:center;font-size:13px;color:var(--emerald-bright);font-weight:600;" data-i18n="leadSample">先看看报告长什么样？免费试读示例报告 ↗</a>
-              </div>
-            </form>
           </div>
         </div>
 
         <div id="leadDoneView" style="display:none;text-align:center;">
           <div style="font-size:13px;font-weight:600;color:var(--emerald-bright);letter-spacing:0.08em;" data-i18n="doneTag">REQUEST RECEIVED · 已登记邮箱发送队列</div>
-          <h3 style="margin-top:8px;font-size:21px;font-weight:600;" data-i18n="doneTitle">报告将自动发至您的邮箱，定制化需求可扫码直联标哥</h3>
+          <h3 style="margin-top:8px;font-size:21px;font-weight:600;" data-i18n="doneTitle">报告将自动发至您的邮箱，定制化需求可扫码直联 Bryant</h3>
           <p id="doneSummary" style="margin-top:8px;font-size:13.5px;color:var(--white-2);line-height:1.6;"></p>
           <div class="qr-box" style="margin:18px auto 12px;width:154px;height:154px;">
-            <img src="./assets/qr-biaoge-wecom.jpg" alt="标哥企业微信二维码" />
+            <img src="./assets/qr-biaoge-wecom.jpg" alt="刘志标 Bryant Liu 企业微信二维码" />
           </div>
           <div style="margin-top:14px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
             <button type="button" class="btn-primary" style="height:40px;padding:0 16px;" id="copyLeadBriefBtn" data-i18n="copyBrief">复制需求发微信</button>
@@ -1482,7 +1500,7 @@
           </div>
         </div>
         <div style="margin-top:20px;display:flex;flex-direction:column;gap:10px;">
-          <a id="consoleJumpLink" class="btn-primary" href="https://flowfieldglobal.com/" target="_blank" rel="noopener noreferrer" data-i18n="consoleBtn1">进入客户交付看板 / 后台跳板 ↗</a>
+          <a id="consoleJumpLink" class="btn-primary" href="https://aigrowthplatform.stream" target="_blank" rel="noopener noreferrer" data-i18n="consoleBtn1">进入客户交付看板 / 后台跳板 ↗</a>
           <button type="button" class="btn-outline-dark" onclick="closeConsoleModal();openLeadModal('console')" data-i18n="consoleBtn2">新客户申请试用与专属调研 →</button>
         </div>
       </div>
@@ -1501,7 +1519,7 @@
 
   <script>
     /* ==================== PRODUCTION CONFIG (1-LINE CONSOLE URL SWAP FOR YEADON) ==================== */
-    const FLOWFIELD_CONSOLE_URL = "https://flowfieldglobal.com/";
+    const FLOWFIELD_CONSOLE_URL = "https://aigrowthplatform.stream";
     const consoleJumpEl = document.getElementById("consoleJumpLink");
     if (consoleJumpEl) consoleJumpEl.href = FLOWFIELD_CONSOLE_URL;
 
@@ -1516,13 +1534,13 @@
     const I18N = {
       zh: {
         brandCn: "流域科技", brandShort: "流域", navWork: "作品案例", navServices: "核心服务", navProcess: "交付流程", navTeam: "核心团队",
-        navCta: "免费获取调研 ↗", navConsole: "后台 ↗", navCards: "主创名片 ↗", navLead: "免费获取出海调研 ↗",
+        navCta: "免费获取调研 ↗", navConsole: "登录后台 ↗", navCards: "主创名片 ↗", navLead: "免费获取出海调研 ↗",
         footerCity: "Flowfield 流域科技 · 深圳", footerStats: "单季 4,388 万+ 播放 · 累计交付 58,936 条出海视频",
         heroTag: "SHENZHEN · 全球出海商业短视频团队", heroTitle: "把卖点，拍成买点。", heroTitleSub: "让好产品，说当地话。",
         heroSub: "单季 4,388 万+ 实测播放 · 累计交付 58,936 条出海视频。聚焦达人 UGC 种草、海外 AI 剧情带货与多语种本土化交付。",
         heroPrimaryCta: "免费获取专属调研 →", heroSecondaryCta: "查看实测成片 ↓",
         filmMeta: "OFFICIAL BRAND FILM · 1080P · 01:00", soundOff: "开启原声 · 01:00", soundOn: "关闭原声", btnFs: "全屏",
-        hookBarK: "FREE BRIEF · 留邮箱免费领同品类出海调研", hookSample: "先看示例报告 ↗", hookUrgent: "迫不及待？直接联系标哥 1v1 →", hookSubmit: "免费发送到邮箱 →",
+        hookBarK: "FREE BRIEF · 留邮箱免费领同品类出海调研", hookSample: "先看示例报告 ↗", hookUrgent: "定制化需求？直接 1v1 联系 Bryant →", hookSubmit: "免费发送到邮箱 →",
         workKicker: "01 / VERIFIED WORK · 实战战绩与成片展示", workH1: "真实后台数据与原片实测。", workH2: "每一帧都有据可查。", workCta: "免费获取同品类出海调研",
         p1l: "单季实测播放量（2026.09–11）", p2l: "达人归因订单（成交 72,523 件）", p3l: "累计制作出海视频（条）", p4v: "680万 PHP", p4l: "单季达人归因 GMV（约 ¥70.91 万）",
         tabUgc: "达人 UGC 种草", tabDrama: "海外剧情带货", tabLoc: "跨国本土化实证", tabCraft: "画质标准对比",
@@ -1551,9 +1569,9 @@
         st2k: "02 · 20 条打样", st2t: "小批实测锁画质", st2d: "编导逐帧确认，对齐质量等级",
         st3k: "03 · 200 条放量", st3t: "多账号多语种扩量", st3d: "数据复盘，复制跑爆方向",
         st4k: "04 · 500+ 稳态", st4t: "持续周期交付迭代", st4d: "同步交付看板追踪进度",
-        contactKicker: "DIRECT CONTACT · 商务直连", biaogeName: "刘志标 · 标哥", btnGetReport: "免费获取调研 ↗", btnCopyWx: "复制微信",
+        contactKicker: "DIRECT CONTACT · 商务直连", biaogeName: "刘志标 · Bryant Liu", btnGetReport: "免费获取调研 ↗", btnCopyWx: "复制微信",
         teamKicker: "03 / CORE TEAM · 核心主创与出版专著", teamH1: "五位合伙人，一线带队交付。", teamH2: "了解各自负责板块。", teamHub: "查看全员名片总览",
-        f1n: "标哥 · 刘志标", f1r: "联合创始人 · 商务与增长", f1p: "负责流域出海选品诊断与大客户规模交付。",
+        f1n: "刘志标 · Bryant Liu", f1r: "联合创始人 · 商务与增长", f1p: "负责流域出海选品诊断与大客户规模交付。",
         f2n: "明鉴", f2r: "CEO · 产品与自动化", f2p: "负责流域商业化流水线与跨国本土化架构。",
         f3n: "也比", f3r: "CCO · AIGC 编剧、导演", f3p: "领衔流域海外 AI 剧情带货短剧与品牌宣传片。",
         f4r: "TikTok 运营负责人", f4p: "负责流域达人 UGC 测爆与多账号矩阵放量。",
@@ -1564,13 +1582,13 @@
         bt4: "《多智能体协作系统：技术原理、框架解析与开发实战》", bt5: "《多智能体协作系统：设计模式、工程实践与实战进阶》",
         footerTagline: "把卖点，拍成买点。专注全球出海商业短视频、达人 UGC 种草与海外 AI 剧情带货。",
         footerCta: "免费获取出海调研 →", copyright: "© Flowfield 流域科技 2026 · 深圳市流域云图科技有限公司 · 严格保护客户商业机密",
-        sampleLink: "示例调研报告 ↗", biaogeCard: "标哥名片", contactBiaoge: "联系标哥",
+        sampleLink: "示例调研报告 ↗", biaogeCard: "Bryant 名片", contactBiaoge: "联系 Bryant",
         leadModalTag: "PRODUCT BRIEF · 免费获取专属出海调研", leadTitle: "留邮箱，自动发送您的专属产品出海调研报告",
         leadDesc: "只需填写产品与接收邮箱，我们整理好目标市场的爆款买点与同品类参考后直接发到您邮箱。",
         leadL1: "1. 产品链接或品类名称", leadL2: "2. 接收报告的邮箱（Email · 自动发送）",
         leadSubmit: "提交并发送到我的邮箱 →", leadSample: "先看看报告长什么样？免费试读示例报告 ↗",
-        swEmail: "1. 留邮箱 · 自动发调研报告", swDirect: "2. 定制化需求 · 立即联系标哥 1v1 ↗", directTopK: "FAST TRACK · 迫不及待直接沟通", opt3Title: "3. 迫不及待想直接沟通？点击主动联系标哥 1v1", opt3Sub: "定制化出片 / 预约看同品类实测样片，直接加企业微信最快",
-        doneTag: "REQUEST RECEIVED · 已登记邮箱发送队列", doneTitle: "报告将自动发至您的邮箱，定制化需求可扫码直联标哥", copyBrief: "复制需求发微信",
+        col1K: "1. 留邮箱 · 自动发调研报告", col2K: "2. 定制化需求 · 直接 1v1 沟通", swEmail: "1. 留邮箱 · 自动发调研报告", swDirect: "2. 定制化需求 · 立即联系 Bryant 1v1 ↗", directTopK: "FAST TRACK · 迫不及待直接沟通", opt3Title: "3. 迫不及待想直接沟通？点击主动联系 Bryant 1v1", opt3Sub: "定制化出片 / 预约看同品类实测样片，直接加企业微信最快",
+        doneTag: "REQUEST RECEIVED · 已登记邮箱发送队列", doneTitle: "报告将自动发至您的邮箱，定制化需求可扫码直联 Bryant", copyBrief: "复制需求发微信",
         consoleTag: "FLOWFIELD CONSOLE · 客户交付看板 & 内部后台入口", consoleTitle: "流域科技交付结果看板与工作台",
         consoleDesc: "已合作客户与团队成员由此跳板直达交付看板，实时查看打样进度、编导终审状态与成片下载链接。",
         ck1: "分级打样与批量追踪", ck2: "多语种成片在线审核", ck3: "云端打包与链接回填",
@@ -1578,13 +1596,13 @@
       },
       en: {
         brandCn: "GLOBAL", brandShort: "Global", navWork: "Work", navServices: "Services", navProcess: "Process", navTeam: "Team",
-        navCta: "Get Product Brief ↗", navConsole: "Console ↗", navCards: "Team Cards ↗", navLead: "Get Product Brief ↗",
+        navCta: "Get Product Brief ↗", navConsole: "Client Login ↗", navCards: "Team Cards ↗", navLead: "Get Product Brief ↗",
         footerCity: "Flowfield Global · Shenzhen HQ", footerStats: "43.88M Quarterly Views · 58,936 Commerce Videos Delivered",
         heroTag: "SHENZHEN · GLOBAL COMMERCE VIDEO STUDIO", heroTitle: "Turn Selling Points Into Reasons to Buy.", heroTitleSub: "Make Great Products Speak Local.",
         heroSub: "43.88M quarterly verified views · 58,936 overseas commerce videos delivered. Focused on Creator UGC, AI Story Micro-Dramas, and Multi-Market Localization.",
         heroPrimaryCta: "Get Free Product Brief →", heroSecondaryCta: "Watch Verified Work ↓",
         filmMeta: "OFFICIAL BRAND FILM (EN) · 1080P · 01:00", soundOff: "Unmute Reel · 01:00", soundOn: "Mute Audio", btnFs: "Fullscreen",
-        hookBarK: "FREE PRODUCT BRIEF · AUTO-DELIVERED TO YOUR EMAIL", hookSample: "Read Sample Report ↗", hookUrgent: "Custom project? Chat 1-on-1 with Billy →", hookSubmit: "Email My Free Brief →",
+        hookBarK: "FREE PRODUCT BRIEF · AUTO-DELIVERED TO YOUR EMAIL", hookSample: "Read Sample Report ↗", hookUrgent: "Custom project? Chat 1-on-1 with Bryant →", hookSubmit: "Email My Free Brief →",
         workKicker: "01 / VERIFIED WORK & RESULTS", workH1: "Verified backend metrics & real video output.", workH2: "Every frame is auditable.", workCta: "Request Niche Research",
         p1l: "Quarterly Verified Views (2026.09–11)", p2l: "Attributed Orders (72,523 Items Sold)", p3l: "Overseas Videos Produced", p4v: "6.8M PHP", p4l: "Quarterly Attributed GMV (~$100K)",
         tabUgc: "Creator UGC", tabDrama: "Story & Micro-Dramas", tabLoc: "Global Localization", tabCraft: "Visual Quality Compare",
@@ -1613,9 +1631,9 @@
         st2k: "02 · 20 PILOTS", st2t: "Visual & Quality Lock", st2d: "Director-reviewed frame by frame",
         st3k: "03 · 200 SCALE", st3t: "Multi-Market Rollout", st3d: "Data review & winning angle replication",
         st4k: "04 · 500+ STEADY", st4t: "Continuous Delivery", st4d: "Tracked cleanly via client delivery dashboard",
-        contactKicker: "DIRECT CONTACT", biaogeName: "Billy Liu (Biao Ge)", btnGetReport: "Get Free Brief ↗", btnCopyWx: "Copy Number",
+        contactKicker: "DIRECT CONTACT", biaogeName: "Bryant Liu", btnGetReport: "Get Free Brief ↗", btnCopyWx: "Copy Number",
         teamKicker: "03 / CORE TEAM & PUBLISHED BOOKS", teamH1: "Five founding partners on every delivery.", teamH2: "Explore each lead's focus.", teamHub: "All Founder Cards",
-        f1n: "Billy Liu", f1r: "Co-Founder · Business & Growth", f1p: "8-year Amazon & TikTok seller overseeing product fit & delivery.",
+        f1n: "Bryant Liu", f1r: "Co-Founder · Business & Growth", f1p: "8-year Amazon & TikTok seller overseeing product fit & delivery.",
         f2n: "Mingjian", f2r: "CEO · Product & Automation", f2p: "Ex-DiDi & ByteDance PM, RPA & AI automation specialist.",
         f3n: "Yebi", f3r: "CCO · AI Screenwriter & Director", f3p: "CCTV & Guangdong TV documentary crew; leads AI micro-dramas.",
         f4r: "Head of TikTok Operations", f4p: "Multi-million GMV operator leading UGC hook tests & matrix scale.",
@@ -1626,12 +1644,12 @@
         bt4: "Multi-Agent Collaboration: Principles & Frameworks", bt5: "Multi-Agent Collaboration: Patterns & Engineering",
         footerTagline: "Turn selling points into reasons to buy. Global creator UGC, AI story commerce, and localized production.",
         footerCta: "Get Product Brief →", copyright: "© Flowfield Global 2026 · Shenzhen Flowfield Cloud Studio · Client NDA Protected",
-        sampleLink: "Sample Report ↗", biaogeCard: "Billy's Card", contactBiaoge: "Contact Billy",
+        sampleLink: "Sample Report ↗", biaogeCard: "Bryant's Card", contactBiaoge: "Contact Bryant",
         leadModalTag: "PRODUCT BRIEF · AUTO-DELIVERED BY EMAIL", leadTitle: "Enter your email to receive a custom overseas video brief",
         leadDesc: "Share your product and email address—we'll send tailored hooks and niche references straight to your inbox.",
         leadL1: "1. Product Link or Category", leadL2: "2. Your Email (for automatic report delivery)",
         leadSubmit: "Send Brief to My Email →", leadSample: "Want a preview first? Read sample report ↗",
-        swEmail: "1. Email · Auto Brief", swDirect: "2. Custom Needs · Chat 1-on-1 with Billy ↗", directTopK: "FAST TRACK · DIRECT 1-ON-1", opt3Title: "3. Need an immediate 1-on-1 chat? Contact Billy directly", opt3Sub: "Custom project or private sample review — connect via WeCom / WhatsApp",
+        col1K: "1. Email · Auto Brief", col2K: "2. Custom Needs · Direct 1-on-1", swEmail: "1. Email · Auto Brief", swDirect: "2. Custom Needs · Chat 1-on-1 with Bryant ↗", directTopK: "FAST TRACK · DIRECT 1-ON-1", opt3Title: "3. Need an immediate 1-on-1 chat? Contact Bryant directly", opt3Sub: "Custom project or private sample review — connect via WeCom / WhatsApp",
         doneTag: "REQUEST RECEIVED · QUEUED FOR EMAIL DELIVERY", doneTitle: "Your brief is queued — scan below if you want an urgent 1-on-1", copyBrief: "Copy Brief Summary",
         consoleTag: "FLOWFIELD CONSOLE · CLIENT DASHBOARD & WORKSPACE", consoleTitle: "Client Delivery Dashboard & Production Console",
         consoleDesc: "Active clients and team members jump directly into the delivery board to review pilots, QA status, and batch downloads.",
@@ -1858,7 +1876,7 @@
       },
       biaoge: {
         photo: "./assets/team-slice-biaoge.jpg",
-        nameZh: "标哥 · 刘志标", nameEn: "Billy Liu (Biao Ge)",
+        nameZh: "刘志标 · Bryant Liu", nameEn: "Bryant Liu",
         roleZh: "联合创始人 · 商务与增长负责人", roleEn: "Co-Founder · Head of Business & Growth",
         sumZh: "8 年跨境卖家一线实战，服务上市品牌与出海大卖，统筹选品诊断、样片对接与规模交付。",
         sumEn: "8 years cross-border seller veteran serving listed brands and major sellers across Amazon & TikTok.",
@@ -1873,7 +1891,7 @@
           "Direct line: +86 17666555167 (WeCom / Phone / WhatsApp)"
         ],
         cardHref: "./v6-card-biaoge.html", cardTarget: "_self",
-        btnZh: "打开标哥完整电子名片 ↗", btnEn: "Open Billy's Full Card ↗"
+        btnZh: "打开Bryant完整电子名片 ↗", btnEn: "Open Bryant's Full Card ↗"
       },
       mingjian: {
         photo: "./assets/team-slice-mingjian.jpg",
@@ -1955,18 +1973,12 @@
     window.closeFounderModal = () => { founderModal.classList.remove("open"); document.body.style.overflow = ""; };
     founderModal.addEventListener("click", e => { if (e.target === founderModal) closeFounderModal(); });
 
-    window.setLeadMode = (mode) => {
-      const isDirect = mode === "direct";
-      document.getElementById("leadEmailPane").style.display = isDirect ? "none" : "block";
-      document.getElementById("leadDirectPane").style.display = isDirect ? "flex" : "none";
-      document.getElementById("swEmailBtn").classList.toggle("active", !isDirect);
-      document.getElementById("swDirectBtn").classList.toggle("active", isDirect);
-    };
+    window.setLeadMode = () => {};
     window.openLeadModal = (source, expandOpt3) => {
       lastLeadSource = source || "website";
       document.getElementById("leadFormView").style.display = "block";
       document.getElementById("leadDoneView").style.display = "none";
-      setLeadMode(expandOpt3 ? "direct" : "email");
+      
       const ref = getCpsRef();
       const banner = document.getElementById("leadRefBanner");
       if (ref) {
@@ -2020,7 +2032,7 @@
 
     document.getElementById("copyLeadBriefBtn").addEventListener("click", () => {
       navigator.clipboard?.writeText(lastLeadBriefText).catch(() => {});
-      showToast(LANG === "en" ? "Brief copied!" : "已复制需求摘要，可直接发给标哥");
+      showToast(LANG === "en" ? "Brief copied!" : "已复制需求摘要，可直接发给 Bryant");
     });
     document.addEventListener("keydown", e => { if (e.key === "Escape") { closeVideoModal(); closeLeadModal(); closeFounderModal(); closeConsoleModal(); toggleMenu(false); } });
 
@@ -2101,7 +2113,7 @@
     }
     window.copyNum = () => {
       navigator.clipboard?.writeText("17666555167").catch(() => {});
-      showToast(LANG === "en" ? "Copied: +86 17666555167" : "已复制标哥企业微信 / 电话：17666555167");
+      showToast(LANG === "en" ? "Copied: +86 17666555167" : "已复制企业微信 / 电话：17666555167");
     };
     document.getElementById("copyWxBtn").addEventListener("click", copyNum);
 
