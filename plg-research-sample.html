@@ -992,7 +992,7 @@
             </p>
             <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
               <a class="pill-cta" id="ctaBackSiteBtn" style="background:#1CD1A1;color:#070B0A;" href="./v8a-focus.html">返回官网填邮箱领调研 ↗</a>
-              <button type="button" class="pill-cta" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);" id="copyWxBtn">复制微信号：17666555167</button>
+              <button type="button" class="pill-cta" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);" id="copyWxBtn">复制微信号：+86 17666555167</button>
             </div>
           </div>
           <div class="qr-mini">
@@ -1471,8 +1471,8 @@
     document.getElementById("copyWxBtn").addEventListener("click", () => {
       navigator.clipboard?.writeText("17666555167").catch(() => {});
       const btn = document.getElementById("copyWxBtn");
-      btn.textContent = "已复制：17666555167 ✓";
-      setTimeout(() => { btn.textContent = "复制微信号：17666555167"; }, 2000);
+      btn.textContent = "已复制：+86 17666555167 ✓";
+      setTimeout(() => { btn.textContent = "复制微信号：+86 17666555167"; }, 2000);
     });
 
     renderTables();

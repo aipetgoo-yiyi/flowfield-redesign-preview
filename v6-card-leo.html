@@ -260,7 +260,7 @@
     </section>
 
     <footer class="card-footer">
-      <span class="num">WeCom / Phone: 17666555167</span>
+      <span class="num">WeCom / Phone: +86 17666555167</span>
       <div style="display:flex;gap:14px;">
         <a href="./v6-cards-hub.html" data-i18n="allHub">全员总览</a>
         <a id="footerHomeLink" href="./v7-wk.html" data-i18n="siteLink">访问官网 ↗</a>
@@ -274,7 +274,7 @@
       <div style="margin-top:6px;font-size:20px;font-weight:700;" data-i18n="qrTitle">Leo · Flowfield 流域科技</div>
       <div style="margin-top:6px;font-size:13px;color:var(--white-2);" data-i18n="qrSub">扫码添加商务企业微信，发「产品链接 + 市场」领专属调研</div>
       <div class="sheet-qr"><img src="./assets/qr-biaoge-wecom.jpg" alt="流域科技企业微信二维码" /></div>
-      <div style="font-size:16px;font-weight:600;color:var(--emerald-bright);" class="num">17666555167</div>
+      <div style="font-size:16px;font-weight:600;color:var(--emerald-bright);" class="num">+86 17666555167</div>
       <div class="sheet-actions">
         <button class="btn-emerald" style="height:40px;font-size:13.5px;" id="copyNumBtn" type="button" data-i18n="btnCopy">复制号码</button>
         <button class="btn-ghost" id="closeQrBtn" type="button" data-i18n="btnClose">关闭</button>
@@ -329,7 +329,7 @@
     sheet.addEventListener("click", e => { if (e.target === sheet) sheet.classList.remove("open"); });
     document.getElementById("copyNumBtn").addEventListener("click", () => {
       navigator.clipboard?.writeText("17666555167").catch(() => {});
-      showToast(LANG === "en" ? "Copied: +86 17666555167" : "已复制企业微信 / 电话：17666555167");
+      showToast(LANG === "en" ? "Copied: +86 17666555167" : "已复制企业微信 / 电话：+86 17666555167");
     });
 
     document.getElementById("saveVcfBtn").addEventListener("click", () => {
