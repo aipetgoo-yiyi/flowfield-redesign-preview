@@ -118,7 +118,7 @@
 <body>
   <main class="card-shell">
     <header class="top-bar">
-      <a class="brand-back" id="homeLink" href="./v7-wk.html">
+      <a class="brand-back" id="homeLink" href="./index.html">
         <svg width="20" height="20" viewBox="0 0 28 28" fill="none" aria-hidden="true"><path d="M4 20C8.5 13 12 8.5 16.5 8.5C20 8.5 21.8 11.8 24 15.5" stroke="#1CD1A1" stroke-width="2.6" stroke-linecap="round"/><path d="M4 24C9.5 19.5 13.5 16.5 18 16.5C20.5 16.5 22.5 18 24 19.5" stroke="#E5B869" stroke-width="1.8" stroke-linecap="round" opacity="0.85"/><circle cx="22" cy="7.5" r="2.2" fill="#E5B869"/></svg>
         <span>← Flowfield<span class="brand-plus">+</span> · <span data-i18n="backHome">官网首页</span></span>
       </a>
@@ -222,7 +222,7 @@
       </div>
       <div class="reel-caption">
         <span data-i18n="reelCap">把卖点，拍成买点 · 原声高清 01:00</span>
-        <a id="homeWorksLink" href="./v7-wk.html#work" data-i18n="moreWorks">去官网看全部案例 →</a>
+        <a id="homeWorksLink" href="./index.html#work" data-i18n="moreWorks">去官网看全部案例 →</a>
       </div>
     </section>
 
@@ -263,7 +263,7 @@
       <span class="num">WeCom / Phone: +86 17666555167</span>
       <div style="display:flex;gap:14px;">
         <a href="./v6-cards-hub.html" data-i18n="allHub">全员总览</a>
-        <a id="footerHomeLink" href="./v7-wk.html" data-i18n="siteLink">访问官网 ↗</a>
+        <a id="footerHomeLink" href="./index.html" data-i18n="siteLink">访问官网 ↗</a>
       </div>
     </footer>
   </main>
@@ -291,10 +291,10 @@
       try { localStorage.setItem("ff_cps_ref", ref.slice(0, 48)); } catch {}
       ["homeLink", "footerHomeLink"].forEach(id => {
         const el = document.getElementById(id);
-        if (el) el.href = `./v7-wk.html?ref=${encodeURIComponent(ref)}`;
+        if (el) el.href = `./index.html?ref=${encodeURIComponent(ref)}`;
       });
       const hw = document.getElementById("homeWorksLink");
-      if (hw) hw.href = `./v7-wk.html?ref=${encodeURIComponent(ref)}#work`;
+      if (hw) hw.href = `./index.html?ref=${encodeURIComponent(ref)}#work`;
     }
 
     let LANG = params.get("lang") === "en" ? "en" : "zh";
@@ -341,7 +341,7 @@
         "TITLE:TikTok 运营负责人 · 流域达人 UGC 专场总负责",
         "TEL;TYPE=CELL,VOICE:+8617666555167",
         "EMAIL:leo@flowfieldglobal.com",
-        "URL:https://aipetgoo-yiyi.github.io/flowfield-redesign-preview/v7-wk.html",
+        "URL:https://flowfieldglobal.com/",
         "NOTE:企业微信/电话 17666555167 | 全球出海商业短视频交付",
         "END:VCARD"
       ].join("\r\n");

@@ -411,7 +411,7 @@
       </div>
     </div>
     <div class="banner-right">
-      <a class="pill-back" id="backSiteBtn" href="./v8a-focus.html">← 返回官网</a>
+      <a class="pill-back" id="backSiteBtn" href="./index.html">← 返回官网</a>
       <button type="button" class="pill-cta" onclick="navTo('workflow')">定制我的专属调研 →</button>
       <button type="button" class="theme-btn" id="themeToggle" title="切换浅色 / 深色阅读模式" aria-label="切换浅色或深色主题">◐</button>
     </div>
@@ -991,7 +991,7 @@
               可回官网填邮箱自动接收报告；若有定制化出片、同品类实测样片或 FDE / 企业赋能需求，直接扫码 1v1 联系 Bryant最快。
             </p>
             <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
-              <a class="pill-cta" id="ctaBackSiteBtn" style="background:#1CD1A1;color:#070B0A;" href="./v8a-focus.html">返回官网填邮箱领调研 ↗</a>
+              <a class="pill-cta" id="ctaBackSiteBtn" style="background:#1CD1A1;color:#070B0A;" href="./index.html">返回官网填邮箱领调研 ↗</a>
               <button type="button" class="pill-cta" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.3);" id="copyWxBtn">复制微信号：+86 17666555167</button>
             </div>
           </div>
@@ -1089,7 +1089,7 @@
     (function syncBackLinks() {
       const q = new URLSearchParams(window.location.search);
       const from = (q.get("from") || "").toLowerCase();
-      const map = { a: "./v8a-focus.html", b: "./v8b-full.html", c: "./v8c-showcase.html", hub: "./v8-compare.html" };
+      const map = { a: "./index.html", b: "./v8b-full.html", c: "./v8c-showcase.html", hub: "./v8-compare.html" };
       let target = map[from] || "";
       if (!target && document.referrer) {
         if (document.referrer.includes("v8b-full")) target = "./v8b-full.html";
